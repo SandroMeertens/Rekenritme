@@ -179,7 +179,6 @@ p.bonus{display:table}
       <div class="dayHead"><div class="lesRij"><button class="arrow" id="dPrev" aria-label="Vorige les">‹</button><p class="kick2" id="dWhen"></p><button class="arrow" id="dNextL" aria-label="Volgende les">›</button></div><h1 id="dDoel"></h1><p class="nodigRij" id="dNodig"></p></div>
       <div class="dCheck" id="dCheck" hidden></div>
       <ol class="plan" id="plan"></ol>
-      <div class="dayFoot"><button class="go xl" id="dDone">Les klaar · naar de volgende les</button></div>
       <section class="season" aria-label="Voortgang door het jaar"><h2>Jouw rekenseizoen</h2><div class="blokken" id="season"></div></section>
     </div>
     <div id="vScores" hidden>
@@ -983,20 +982,21 @@ function datumCheck(){const el=$("dCheck");if(!el)return;
 function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").textContent=`Vandaag · blok ${b} · week ${Math.ceil(n/5)} · les ${n}`;$("dDoel").textContent=p.doel||p.al[1];
  const dn=gedaan();
  const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><span class="n"><b>${d?"✓":i}</b>${esc(kop)}</span><h3>${D(tit)}</h3><p>${esc(txt)}</p><div class="pcFoot"><div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:`<span class="geenKn">${off?"Niet van toepassing":"Op papier \u00b7 geen bord nodig"}</span>`}${extra||""}${d?'<span class="ok">gedaan</span>':""}</div></div></li>`};
- const t=p.al[3]==="toets";let h=card(1,"Ronde 1 · opwarmer · 10 min",p.al[1],`${t?6:8} flitssommen (${FLITS} sec), daarna ${wvName(p.al[3])}.`,"Start","pc1",0,`<button class="mini" id="pc1k">Maar 5 minuten? Korte ronde</button>`,"Wisbordje en stift");
+ const t=p.al[3]==="toets";let h=card(1,"Ronde 1 · opwarmer · 10 min",p.al[1],`${t?6:8} flitssommen (${FLITS} sec), daarna ${wvName(p.al[3])}.`,"Start","pc1",0,"","Wisbordje en stift");
  h+=p.spel?card(2,"Ronde 2 · hoofdspel · ± 15 min",p.spel,kort(C[p.spel][3]),C[p.spel][4]?"Start":"",`pc2`,0,0,C[p.spel][2]):card(2,"Ronde 2 · hoofdspel · ± 15 min","Geen spel vandaag","Vandaag is het een toetsdag of er past geen spel.","","pc2",1);
  h+=p.zelf?card(3,"Ronde 3 · zelf werken · ± 20 min",p.zelf,kort(C[p.zelf][3]),C[p.zelf][4]?"Op het bord":"","pc3",0,0,C[p.zelf][2]):card(3,"Ronde 3 · zelf werken · ± 20 min","Werk uit het werkboek","Bij deze les past geen zelfstandig spel.","","pc3",1);
  $("plan").innerHTML=h;
- {const nd=["wisbordje en stift",p.spel?C[p.spel][2]:"",p.zelf?C[p.zelf][2]:""].join(", ").toLowerCase()
-   .split(/\s*,\s*|\s+en\s+/).map(x=>x.trim().replace(/^(een|de|het)\s+/,"")).filter(Boolean);
-  const uit=[];for(const x of nd){if(uit.some(y=>y.includes(x)))continue;const i=uit.findIndex(y=>x.includes(y));if(i>=0)uit[i]=x;else uit.push(x)}
+ {const klein=x=>/^[A-Z][a-z]/.test(x)?x[0].toLowerCase()+x.slice(1):x;
+  const nd=["Wisbordje en stift",p.spel?C[p.spel][2]:"",p.zelf?C[p.zelf][2]:""].join(", ")
+   .split(/\s*,\s*|\s+en\s+/).map(x=>klein(x.trim().replace(/^(een|de|het)\s+/i,""))).filter(Boolean);
+  const uit=[];for(const x of nd){const l=x.toLowerCase();if(uit.some(y=>y.toLowerCase().includes(l)))continue;
+   const i=uit.findIndex(y=>l.includes(y.toLowerCase()));if(i>=0)uit[i]=x;else uit.push(x)}
   $("dNodig").textContent="Nodig: "+uit.join(" · ").replace(/^./,c=>c.toUpperCase())}
  $("pc1").onclick=()=>{autoSel(p.lw,p.al[0]);lastMode="home";flow=1;startAuto()};
- if($("pc1k"))$("pc1k").onclick=()=>{autoSel(p.lw,p.al[0]);lastMode="home";flow=1;startAuto(true)};
  if($("pc2"))$("pc2").onclick=()=>{flow=2;startSpel(p.spel,p.entry)};if($("pc3"))$("pc3").onclick=()=>{flow=3;startSpel(p.zelf,p.entry)};
  for(const li of $("plan").querySelectorAll("li.klein"))li.addEventListener("click",e=>{if(e.target.closest("button"))return;OPEN=+li.dataset.i;renderDay()});
  datumCheck();
- const nx=[1,2,3].find(i=>!dn.has(i)&&$("pc"+i)&&$("pc"+i).tagName==="BUTTON");$("dDone").textContent=nx?"Les klaar · naar de volgende les":"Alles gedaan · naar de volgende les";$("dDone").className=nx?"terugKn klaarKn":"go klaarKn";if(nx)setTimeout(()=>{try{$("pc"+nx).focus({preventScroll:true})}catch(e){}},0)}
+ const nx=[1,2,3].find(i=>!dn.has(i)&&$("pc"+i)&&$("pc"+i).tagName==="BUTTON");if(nx)setTimeout(()=>{try{$("pc"+nx).focus({preventScroll:true})}catch(e){}},0)}
 let flow=0;
 function gedaan(){try{const o=JSON.parse(store.get("rs-done")||"{}");return new Set(o.d===dag?o.s:[])}catch(e){return new Set()}}
 function markeer(i){const s=gedaan();s.add(i);store.set("rs-done",JSON.stringify({d:dag,s:[...s]}))}
@@ -1005,7 +1005,7 @@ $("gNext").onclick=()=>volgendeStap();
 const vandaagStr=()=>new Date().toISOString().slice(0,10);
 function zetDag(d){dag=d;OPEN=0;store.set("rs-dag",dag);store.set("rs-datum",vandaagStr());renderDay()}
 const stap=(d,s)=>{let[b,n]=[Math.floor(d/100),d%100];n+=s;if(n>20){b++;n=1}if(n<1){b--;n=20}b=Math.max(1,Math.min(9,b));return b*100+n};
-$("dPrev").onclick=()=>zetDag(stap(dag,-1));$("dNextL").onclick=()=>zetDag(stap(dag,1));$("dDone").onclick=()=>{zetDag(stap(dag,1));window.scrollTo(0,0)};
+$("dPrev").onclick=()=>zetDag(stap(dag,-1));$("dNextL").onclick=()=>zetDag(stap(dag,1));
 // ---------- niveau
 
 function setNiv(n){n=[1,2,3].includes(n)?n:2;FLITS=[10,8,6][n-1];NIV=n;for(const b of document.querySelectorAll("#niv button"))b.setAttribute("aria-pressed",+b.dataset.n===n);
@@ -1404,7 +1404,7 @@ const TEAMUIT=[
 const HELP=[
  ["Het spel start niet","Niet elk spel draait op het digibord. Staat er geen Start-knop, dan speel je het met het materiaal bij Nodig; de uitleg staat op de kaart."],
  ["De sommen zijn te moeilijk of te makkelijk","Zet het niveau onder <b>Meer \u2192 Niveau</b> een stap hoger of lager. Dat verandert de snelheid en de zwaarte."],
- ["Ik heb maar vijf minuten","Gebruik <b>Maar 5 minuten? Korte ronde</b> op de kaart van ronde 1."],
+ ["Ik heb maar vijf minuten","Doe alleen ronde 1. De opwarmer staat los van de rest van de les."],
  ["Ik weet niet of ik op de goede les sta","De app vraagt het als er dagen tussen zitten. Twijfel je, kijk dan bij <b>Weekoverzicht</b> of blader met <b>Vorige les</b> en <b>Volgende les</b>."]];
 const kaartLijst=(arr,kop)=>`<h2 class="uitKop">${esc(kop)}</h2><ol class="plan uitPlan">${arr.map((u,i)=>`<li class="pc"><span class="n"><b>${i+1}</b>${esc(u[0])}${u.length>2?" \u00b7 "+esc(u[1]):""}</span><p>${u.length>2?u[2]:u[1]}</p></li>`).join("")}</ol>`;
 function uitView(){$("uitBody").innerHTML=`<p class="mtext">Alles wat je nodig hebt om deze rekenles te draaien, ook als je de klas niet kent.</p>
@@ -1694,9 +1694,10 @@ body.autoOn .paar.pop .kolom{background:#eaf7ef;border-color:var(--grn)}
 body.autoOn .paar.pop .kSom{color:#14532d}
 body.autoOn .pop .big{color:#14532d}
 /* Pauze: duidelijk zichtbaar op het bord */
-body.paused .aStage{opacity:.25}
-body.paused .stage::after{content:"PAUZE";position:absolute;inset:0;display:grid;place-items:center;
- font-family:Lexend,sans-serif;font-size:clamp(40px,7vw,120px);color:var(--yel);letter-spacing:.06em;pointer-events:none}
+body.paused .aStage{opacity:0}
+body.paused .stage::after{content:"PAUZE";position:absolute;inset:0;z-index:40;display:grid;place-items:center;
+ background:var(--bg);border-radius:var(--r3);font-family:Lexend,sans-serif;font-weight:800;
+ font-size:clamp(32px,4.4vw,72px);color:var(--mut);letter-spacing:.3em;text-indent:.3em;pointer-events:none}
 .stage{position:relative}
 /* Uitlegknop telt mee tijdens de les */
 body.autoOn #gBeurt{border:2px solid var(--yel);color:var(--yel);font-weight:700;min-height:44px}
