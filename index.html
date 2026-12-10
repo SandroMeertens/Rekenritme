@@ -600,7 +600,7 @@ function alle(){const o=$("fOnd").value,i=$("fInz").value,d=$("fDig").value,q=($
 $("blok").onchange=()=>{fillLes();show()};$("les").onchange=show;
 for(const id of["fOnd","fInz","fDig"])$(id).onchange=alle;
 if($("fZoek")){$("fZoek").oninput=alle;$("fZoek").onsearch=alle};
-function setMode(m){stopRun();document.body.classList.remove("playing");document.body.classList.remove("autoOn");$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);for(const[b,v,k]of[["mHome","vHome","home"],["mLes","vLes","les"],["mAuto","vAuto","auto"],["mAlle","vAlle","alle"],["mTiles","vTiles","tiles"],["nMuur","vMuur","muur"],["nScores","vScores","scores"],["nUit","vUitleg","uitleg"],["nKaart","vKaarten","kaarten"],["nWeek","vWeek","week"]]){if(k!=="home")$(b).setAttribute("aria-pressed",m===k);$(v).hidden=m!==k}$("modeBar").hidden=m!=="les"&&m!=="auto"&&m!=="alle"&&m!=="tiles";$("modeKop").hidden=$("modeBar").hidden;$("nKies").setAttribute("aria-pressed",m!=="home");$("legend").hidden=m!=="les"&&m!=="alle";if(m==="home")renderDay();$("uitleg").className="uitleg";if(m==="alle"){cur=null;alle()}if(m==="les")show();window.scrollTo(0,0)}
+function setMode(m){stopRun();document.body.classList.remove("playing");document.body.classList.remove("autoOn");document.body.classList.remove("uitLes");$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);for(const[b,v,k]of[["mHome","vHome","home"],["mLes","vLes","les"],["mAuto","vAuto","auto"],["mAlle","vAlle","alle"],["mTiles","vTiles","tiles"],["nMuur","vMuur","muur"],["nScores","vScores","scores"],["nUit","vUitleg","uitleg"],["nKaart","vKaarten","kaarten"],["nWeek","vWeek","week"]]){if(k!=="home")$(b).setAttribute("aria-pressed",m===k);$(v).hidden=m!==k}$("modeBar").hidden=m!=="les"&&m!=="auto"&&m!=="alle"&&m!=="tiles";$("modeKop").hidden=$("modeBar").hidden;$("nKies").setAttribute("aria-pressed",m!=="home");$("legend").hidden=m!=="les"&&m!=="alle";if(m==="home")renderDay();$("uitleg").className="uitleg";if(m==="alle"){cur=null;alle()}if(m==="les")show();window.scrollTo(0,0)}
 $("mHome").onclick=()=>setMode("home");$("nToday").onclick=()=>setMode("home");$("nKies").onclick=()=>{lastMode="les";setMode("les")};$("mTiles").onclick=()=>{lastMode="tiles";setMode("tiles")};
 $("nSet").onclick=()=>{const o=$("setPanel").hidden;$("setPanel").hidden=!o;$("nSet").setAttribute("aria-expanded",o)};
 if($("nMeer")&&$("meerG"))$("nMeer").onclick=()=>{const o=$("meerG").hidden;$("meerG").hidden=!o;$("nMeer").setAttribute("aria-expanded",o)};$("mLes").onclick=()=>setMode("les");$("mAlle").onclick=()=>setMode("alle");$("mAuto").onclick=()=>setMode("auto");$("gBack").onclick=()=>setMode(lastMode);
@@ -961,7 +961,7 @@ function planVoor(b,n){const E=L.filter(x=>x[0]===b);const inR=(x,a,z)=>{const[p
  const lw=(b-1)*4+Math.ceil(n/5),al=A[lw-1][1].find(x=>x[0]===n)||A[lw-1][1][0];
  const doel=entry&&!soort?entry[2]:soort?(soort+(entry?": "+entry[2]:"")):"";
  return{b,n,lw,al,entry,spel,zelf,doel}}
-function startSpel(n,entry){cur=entry||null;setHead(n,kort(C[n][3]));lastMode="home";if(C[n][4])open(C[n][4])}
+function startSpel(n,entry){cur=entry||null;setHead(n,kort(C[n][3]));lastMode="home";document.body.classList.add("uitLes");if(C[n][4])open(C[n][4])}
 const kort=s=>String(s).replace(/^(Vervangt[^.]*\.|Versie zonder kist\.|Geen spel uit het boek:)\s*/,"").replace(/\s*Nodig:[^.]*\.?\s*$/i,"");
 let OPEN=0,voetOpen=false,datumOk=false;
 const DAGEN=["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
@@ -1091,7 +1091,7 @@ const _renderDay2=renderDay;renderDay=function(){_renderDay2();
 $("nStand").onclick=()=>{voetOpen=!voetOpen;$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);$("nStand").setAttribute("aria-pressed",voetOpen?"true":"false");setMode("home");
  if(voetOpen)setTimeout(()=>{const w=document.querySelector("#vHome .homeFoot");if(w)w.scrollIntoView({behavior:"smooth",block:"start"})},60)};
 // spel automatisch aan bij de start van een les
-const _startAuto=startAuto;startAuto=function(k){KORT=k===true;if($("score").hidden&&TM.length)spelAan(true);_startAuto()};
+const _startAuto=startAuto;startAuto=function(k){KORT=k===true;_startAuto()};
 // na ronde 3 eerst het podium
 const _volgende=volgendeStap;volgendeStap=function(){if(flow===3){markeer(3);podium();return}_volgende()};
 
@@ -1734,6 +1734,7 @@ body.autoOn #gBeurt{border:2px solid var(--yel);color:var(--yel);font-weight:700
 .mRij{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end}
 .mRij>.nb,.mRij>.seg{align-self:flex-end}
 .mLab{color:var(--mut);font-size:13px}
+body.uitLes #tabs,body.uitLes #modeBar,body.uitLes #modeKop{display:none}
 .gTools .mRij{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;align-items:stretch}
 .gTools .mRij .nb{border:1px solid var(--line);background:var(--card);text-align:left;padding:10px 12px;font-size:15px;box-shadow:var(--s1)}
 .gTools .mRij .nb:hover{border-color:var(--sh)}
