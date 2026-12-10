@@ -181,7 +181,7 @@ p.bonus{display:table}
 <header class="top">
   <div class="wrap">
     <div id="vHome">
-      <div class="dayHead"><h1 id="dDoel"></h1><div class="lesRij"><button class="arrow" id="dPrev" aria-label="Vorige les">‹</button><p class="kick2" id="dWhen"></p><span class="lesTag" id="dType" hidden></span><button class="arrow" id="dNextL" aria-label="Volgende les">›</button></div></div>
+      <div class="dayHead"><h1 id="dDoel"></h1><div class="lesRij"><button class="arrow" id="dPrev" aria-label="Vorige les">‹</button><p class="kick2" id="dWhen"></p><button class="arrow" id="dNextL" aria-label="Volgende les">›</button></div></div>
       <div class="dCheck" id="dCheck" hidden></div>
       <ol class="plan" id="plan"></ol>
       <section class="season" aria-label="Voortgang door het jaar"><h2>Jouw rekenseizoen</h2><div class="blokken" id="season"></div></section>
@@ -955,15 +955,15 @@ function autoVoorLes(b,n){const w=(b-1)*4+Math.ceil(n/5);const l=A[w-1][1].find(
 let dag=+store.get("rs-dag")||101;
 const dagBL=()=>[Math.floor(dag/100),dag%100];
 const rng=s=>{const m=String(s).match(/\d+/g).map(Number);return[m[0],m[m.length-1]]};
-function planVoor(b,n){const E=L.filter(x=>x[0]===b);const inR=(x,a,z)=>{const[p,q]=rng(x[1]);return q>=a&&p<=z};let en=E.filter(x=>inR(x,n,n)),soort="";
- if(!en.length){if(n%5===0&&n<20){en=E.filter(x=>inR(x,n-4,n-1));soort="Test jezelf"}else if(n===13||n===14){en=E.filter(x=>inR(x,1,12));soort=n===13?"Doen-les":"Klaar voor de toets"}else if(n>=16&&n<=18){const w=n-15;en=E.filter(x=>inR(x,w*5-4,w*5-1));soort=`Herhalen week ${w}`}else if(n>=19){soort="Toets"}}
+function planVoor(b,n){const E=L.filter(x=>x[0]===b);const inR=(x,a,z)=>{const[p,q]=rng(x[1]);return q>=a&&p<=z};const isDoen=x=>{const[p0,q0]=rng(x[1]);return p0===13&&q0===13};let en=E.filter(x=>inR(x,n,n)),soort="";
+ if(!en.length){if(n%5===0&&n<20){en=E.filter(x=>inR(x,n-4,n-1)&&!isDoen(x));soort="Test jezelf"}else if(n===13||n===14){en=E.filter(x=>inR(x,1,12));soort=n===13?"Doen-les":"Klaar voor de toets"}else if(n>=16&&n<=18){const w=n-15;en=E.filter(x=>inR(x,w*5-4,w*5-1)&&!isDoen(x));soort=`Herhalen week ${w}`}else if(n>=19){soort="Toets"}}
  if(!en.length&&n<19&&!soort){const wk=Math.ceil(n/5);const prev=E.filter(x=>{const[q1,q2]=rng(x[1]);return Math.ceil(q1/5)===wk&&q2<n});if(prev.length)en=[prev[prev.length-1]]}
  if(!en.length&&n<19)en=E;
  const pickR=a=>a.length?a[n%a.length]:null;const entry=pickR(en);
  const playable=x=>C[x]&&C[x][4];let spel=null,zelf=null;
  if(entry&&n<19){const ca=[...entry[4],...entry[3]];spel=ca.find(playable)||ca[0]||null;zelf=entry[5].find(x=>x!==spel)||[...entry[3],...entry[4]].find(x=>x!==spel&&C[x]&&C[x][1]==="Zelfstandig")||null}
  const lw=(b-1)*4+Math.ceil(n/5),al=A[lw-1][1].find(x=>x[0]===n)||A[lw-1][1][0];
- const doel=entry&&!soort?entry[2]:soort?(soort+(entry?": "+entry[2]:"")):"";
+ const doel=entry?entry[2]:(soort==="Toets"?"Laten zien wat je in het vorige blok hebt geleerd":soort);
  return{b,n,lw,al,entry,spel,zelf,doel}}
 function startSpel(n,entry){cur=entry||null;setHead(n,kort(C[n][3]));lastMode="home";document.body.classList.add("uitLes");if(C[n][4])open(C[n][4])}
 const kort=s=>String(s).replace(/^(Vervangt[^.]*\.|Versie zonder kist\.|Geen spel uit het boek:)\s*/,"").replace(/\s*Nodig:[^.]*\.?\s*$/i,"");
@@ -995,8 +995,7 @@ function passDoel(){const h=$("dDoel"),k=h&&h.parentElement;if(!h)return;
  if(krimp(17))return;
  h.style.whiteSpace="normal"}
 addEventListener("resize",()=>{try{passDoel()}catch(e){}});
-function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").textContent=`Vandaag · blok ${b} · week ${Math.ceil(n/5)} · les ${n}`;{const rd=p.doel||p.al[1];const mt=rd.match(/^(Doen-les|Test jezelf|Klaar voor de toets|Herhalen|Toets)\s*[:\u00b7-]\s*(.+)$/);
-  $("dType").hidden=!mt;if(mt){$("dType").textContent=mt[1];$("dDoel").textContent=mt[2].replace(/^./,c=>c.toUpperCase())}else $("dDoel").textContent=rd;passDoel()}
+function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").textContent=`B${b} · W${Math.ceil(n/5)} · L${n}`;{$("dDoel").textContent=(p.doel||p.al[1]).replace(/^./,c=>c.toUpperCase());passDoel()}
  const dn=gedaan();
  const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><span class="n"><b>${d?"✓":i}</b>${esc(kop)}</span><h3>${D(tit)}</h3><p>${esc(txt)}</p><div class="pcFoot"><div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:`<span class="geenKn">${off?"Niet van toepassing":"Op papier \u00b7 geen bord nodig"}</span>`}${extra||""}${d?'<span class="ok">gedaan</span>':""}</div></div></li>`};
  const t=p.al[3]==="toets";let h=card(1,"Ronde 1 · opwarmer · 10 min",p.al[1],`${t?6:8} flitssommen (${FLITS} sec), daarna ${wvName(p.al[3])}.`,"Start","pc1",0,"","Wisbordje en stift");
