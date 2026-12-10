@@ -1,8 +1,8 @@
-# Rekenarena 8
+# Rekenritme 8
 
 Een digibord-app voor de rekenles in groep 8: tien minuten automatiseren, een spel bij het doel van de les, en zelfstandig werk — gekoppeld aan **De wereld in getallen 5.1**.
 
-**Open de app:** https://sandromeertens.github.io/Rekenarena/
+**Open de app:** https://sandromeertens.github.io/Rekenritme/
 
 ## Wat het doet
 

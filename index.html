@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rekenspellen groep 8</title>
-<meta name="claude:search" content="Rekenarena 8: digibord-app en klassengame voor rekenen in groep 8, gekoppeld aan De wereld in getallen 5.1. De app kiest per les wat je doet: tien minuten automatiseren met flitssommen en een bordjes-omhoog-moment, een rekenspel bij het doel, en een zelfstandig spel. Verder teams met punten en een podium, spellen uit het Rekenspellenboek zonder spelkist, een Bareka-rekenmuurtje en een meting op klasniveau na elke tempotoets.">
+<title>Rekenritme groep 8</title>
+<meta name="claude:search" content="Rekenritme 8: digibord-app en klassengame voor rekenen in groep 8, gekoppeld aan De wereld in getallen 5.1. De app kiest per les wat je doet: tien minuten automatiseren met flitssommen en een bordjes-omhoog-moment, een rekenspel bij het doel, en een zelfstandig spel. Verder teams met punten en een podium, spellen uit het Rekenspellenboek zonder spelkist, een Bareka-rekenmuurtje en een meting op klasniveau na elke tempotoets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: een rekenarena voor groep 8: stoer, snel, leesbaar vanaf de achterste rij.
+/* VOICE: Rekenritme, groep 8: rustig, helder, leesbaar op het digibord vanaf de achterste rij.
    IDEA: een spelshow op ruitjespapier: elk spel is een speelbord met een dikke rand en een harde schaduw.
    PICTURE: het speelveld zelf, met enorme cijfers; op de startpagina de les van vandaag en tien speltegels.
    COLOUR and TYPE: methode-blauw met diagonale strepen, rood voor antwoorden, geel voor punten; Lexend 800.
@@ -136,7 +136,7 @@ p.bonus{display:table}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <nav class="nav"><div class="wrap navIn">
-  <button class="brand" id="mHome" aria-label="Naar de startpagina"><i style="font-style:normal">Reken<b>arena</b></i><span>8</span></button>
+  <button class="brand" id="mHome" aria-label="Naar de startpagina"><i style="font-style:normal">Reken<b>ritme</b></i><span>8</span></button>
   <div class="nr"><button class="nb" id="nToday">Vandaag</button><button class="nb" id="nSet" aria-expanded="false">Meer</button></div>
 </div>
 <div class="setPanel" id="setPanel" hidden><div class="wrap setIn">
@@ -1535,7 +1535,7 @@ setNiv(+store.get("rs-niv")||2);setMode("home");
 }
 </script>
 <style>
-/* Spelshow-laag: arena, spots, goud, LED */
+/* Spellaag: speelveld, nadruk en stand */
 
 body{background:var(--bg);min-height:100vh}
 body::before,body::after{content:"";position:fixed;top:-10vh;width:34vw;height:120vh;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,220,120,.22),rgba(255,220,120,0) 75%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);filter:blur(2px);mix-blend-mode:screen;animation:spot 9s ease-in-out infinite alternate}
