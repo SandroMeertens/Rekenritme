@@ -48,7 +48,7 @@ button.xl{font-size:24px;padding:12px 34px;border-radius:var(--r1)}
 .nb[aria-pressed=true]{border-color:var(--yel);background:rgba(22,33,62,.14)}
 .seg{display:flex;border:2px solid rgba(22,33,62,.6);border-radius:var(--r1);overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent;color:var(--ink);font-size:15px;padding:6px 12px;min-height:40px}
-.seg button[aria-pressed=true]{background:var(--yel);color:var(--sh);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--yel);font-weight:700}
 .top{background:transparent;color:var(--ink);padding:26px 0 30px}
 body:not(.playing) .top{min-height:calc(100vh - 64px)}body.playing .top{display:none}body:not(.playing) main{display:none}
 .home{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:stretch}
@@ -71,7 +71,7 @@ body:not(.playing) .top{min-height:calc(100vh - 64px)}body.playing .top{display:
 
 .meerG{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .meerG[hidden]{display:none}
-.dayHead{display:flex;align-items:center;gap:14px}
+.dayHead{display:block}
 .dayHead>div{flex:1}
 .kick2{margin:0;font-weight:700;color:var(--yel);font-size:16px}
 .dayHead h1{margin:2px 0 0;font-size:clamp(26px,3.6vw,46px);line-height:1.08;font-weight:800;text-wrap:balance}
@@ -79,10 +79,20 @@ body:not(.playing) .top{min-height:calc(100vh - 64px)}body.playing .top{display:
 .plan{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .pc{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--s2);border-radius:var(--r3);padding:20px;display:flex;flex-direction:column;gap:8px}
 .pc .n{display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:700;font-size:15px}
-.pc .n b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px}
+.pc .n b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card2);color:var(--mut);font-size:14px}
 .pc h3{margin:0;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
 .pc p{margin:0;color:var(--mut);font-size:16px}
-.pc .go{margin-top:auto;align-self:flex-start;font-size:20px;padding:10px 26px}
+.pc .go{font-size:19px;padding:10px 24px}
+.lesRij{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.lesRij .arrow{width:34px;height:34px;padding:0;border-radius:50%;font-size:18px;line-height:1}
+.lesRij .kick2{margin:0}
+.nodigRij{margin:8px 0 0;color:var(--mut);font-size:15px;display:block;width:100%}
+.toetsBan{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r2);color:var(--mut);font-size:15px}
+.toetsBan b{color:var(--ink)}
+.pcFoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.pc .pcNodig{font-size:14px;color:var(--mut);margin:0;min-height:20px}
+.pc .acts{display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-height:49px}
+.geenKn{font-size:15px;color:var(--mut)}
 .pc.off{opacity:.6;box-shadow:none}
 .dayFoot{margin-top:24px;display:flex;align-items:center;gap:12px}
 .dayFoot .go{flex:1;justify-content:center}
@@ -140,11 +150,12 @@ p.bonus{display:table}
   <div class="nr"><button class="nb" id="nToday">Vandaag</button><button class="nb" id="nSet" aria-expanded="false">Meer</button></div>
 </div>
 <div class="setPanel" id="setPanel" hidden><div class="wrap setIn">
-  <section class="mGroep"><h3>Lesgereedschap</h3><div class="mRij">
+  <section class="mGroep gTools"><h3>Lesgereedschap</h3><div class="mRij">
     <button class="nb" id="nKies" aria-pressed="false">Zelf kiezen</button>
     <button class="nb" id="nScores" aria-pressed="false">Tempotoets</button>
     <button class="nb" id="nMuur" aria-pressed="false">Bareka-muurtje</button>
     <button class="nb" id="nWeek" aria-pressed="false">Weekoverzicht</button>
+    <button class="nb" id="nStand" aria-pressed="false">Standen &amp; seizoen</button>
     <button class="nb" id="nKaart" aria-pressed="false">Spelkaarten</button>
     <button class="nb" id="nUit" aria-pressed="false">Uitleg &amp; handleiding</button>
   </div></section>
@@ -165,9 +176,8 @@ p.bonus{display:table}
 <header class="top">
   <div class="wrap">
     <div id="vHome">
-      <div class="dayHead"><div><p class="kick2" id="dWhen"></p><h1 id="dDoel"></h1></div><div class="lesNav"><button class="arrow" id="dPrev">‹ Vorige les</button><button class="arrow" id="dNextL">Volgende les ›</button></div></div>
+      <div class="dayHead"><div class="lesRij"><button class="arrow" id="dPrev" aria-label="Vorige les">‹</button><p class="kick2" id="dWhen"></p><button class="arrow" id="dNextL" aria-label="Volgende les">›</button></div><h1 id="dDoel"></h1><p class="nodigRij" id="dNodig"></p></div>
       <div class="dCheck" id="dCheck" hidden></div>
-      <p class="uitlegRegel">Werk de drie rondes van boven naar beneden af. Druk op <b>Start</b> en volg het scherm — de app regelt de sommen, de tijd en de beurten.</p>
       <ol class="plan" id="plan"></ol>
       <div class="dayFoot"><button class="go xl" id="dDone">Les klaar · naar de volgende les</button><button class="mini wkLink" id="dWeek">Weekoverzicht van deze week · om te printen</button></div>
       <section class="season" aria-label="Voortgang door het jaar"><h2>Jouw rekenseizoen</h2><div class="blokken" id="season"></div></section>
@@ -972,11 +982,15 @@ function datumCheck(){const el=$("dCheck");if(!el)return;
  $("dcNext").onclick=()=>{datumOk=true;zetDag(stap(dag,w))}}
 function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").textContent=`Vandaag · blok ${b} · week ${Math.ceil(n/5)} · les ${n}`;$("dDoel").textContent=p.doel||p.al[1];
  const dn=gedaan();
- const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><span class="n"><b>${d?"✓":i}</b>${esc(kop)}</span><h3>${D(tit)}</h3><p>${esc(txt)}</p>${nodig?`<p class="pcNodig"><b>Nodig:</b> ${esc(nodig)}</p>`:""}${d?`<span class="ok">Gedaan</span>`:""}${(btn||extra)?`<div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:""}${extra||""}</div>`:""}</li>`};
+ const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><span class="n"><b>${d?"✓":i}</b>${esc(kop)}</span><h3>${D(tit)}</h3><p>${esc(txt)}</p><div class="pcFoot"><div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:`<span class="geenKn">${off?"Niet van toepassing":"Op papier \u00b7 geen bord nodig"}</span>`}${extra||""}${d?'<span class="ok">gedaan</span>':""}</div></div></li>`};
  const t=p.al[3]==="toets";let h=card(1,"Ronde 1 · opwarmer · 10 min",p.al[1],`${t?6:8} flitssommen (${FLITS} sec), daarna ${wvName(p.al[3])}.`,"Start","pc1",0,`<button class="mini" id="pc1k">Maar 5 minuten? Korte ronde</button>`,"Wisbordje en stift");
  h+=p.spel?card(2,"Ronde 2 · hoofdspel · ± 15 min",p.spel,kort(C[p.spel][3]),C[p.spel][4]?"Start":"",`pc2`,0,0,C[p.spel][2]):card(2,"Ronde 2 · hoofdspel · ± 15 min","Geen spel vandaag","Vandaag is het een toetsdag of er past geen spel.","","pc2",1);
  h+=p.zelf?card(3,"Ronde 3 · solo-missie · ± 20 min",p.zelf,kort(C[p.zelf][3]),C[p.zelf][4]?"Op het bord":"","pc3",0,0,C[p.zelf][2]):card(3,"Ronde 3 · solo-missie · ± 20 min","Werk uit het werkboek","Bij deze les past geen zelfstandig spel.","","pc3",1);
  $("plan").innerHTML=h;
+ {const nd=["wisbordje en stift",p.spel?C[p.spel][2]:"",p.zelf?C[p.zelf][2]:""].join(", ").toLowerCase()
+   .split(/\s*,\s*|\s+en\s+/).map(x=>x.trim().replace(/^(een|de|het)\s+/,"")).filter(Boolean);
+  const uit=[];for(const x of nd){if(uit.some(y=>y.includes(x)))continue;const i=uit.findIndex(y=>x.includes(y));if(i>=0)uit[i]=x;else uit.push(x)}
+  $("dNodig").textContent="Nodig: "+uit.join(" · ").replace(/^./,c=>c.toUpperCase())}
  $("pc1").onclick=()=>{autoSel(p.lw,p.al[0]);lastMode="home";flow=1;startAuto()};
  if($("pc1k"))$("pc1k").onclick=()=>{autoSel(p.lw,p.al[0]);lastMode="home";flow=1;startAuto(true)};
  if($("pc2"))$("pc2").onclick=()=>{flow=2;startSpel(p.spel,p.entry)};if($("pc3"))$("pc3").onclick=()=>{flow=3;startSpel(p.zelf,p.entry)};
@@ -1074,6 +1088,8 @@ const _renderDay2=renderDay;renderDay=function(){_renderDay2();
    bar.innerHTML=`<span>Blok ${bb} · week ${wkk}/4</span><span class="dim">${esc(stand)}</span><em>${voetOpen?"verberg":"toon"}</em>`;
    bar.setAttribute("aria-expanded",voetOpen?"true":"false");
    bar.onclick=()=>{voetOpen=!voetOpen;renderDay()};wrap.hidden=!voetOpen}}};
+$("nStand").onclick=()=>{voetOpen=!voetOpen;$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);$("nStand").setAttribute("aria-pressed",voetOpen?"true":"false");setMode("home");
+ if(voetOpen)setTimeout(()=>{const w=document.querySelector("#vHome .homeFoot");if(w)w.scrollIntoView({behavior:"smooth",block:"start"})},60)};
 // spel automatisch aan bij de start van een les
 const _startAuto=startAuto;startAuto=function(k){KORT=k===true;if($("score").hidden&&TM.length)spelAan(true);_startAuto()};
 // na ronde 3 eerst het podium
@@ -1360,7 +1376,6 @@ function seasonDraw(){const[b,n]=dagBL(),lw=(b-1)*4+Math.ceil(n/5),wk=((lw-1)%4)
   h+=`<div class="blk${af?" af":nu?" nu":""}" title="Blok ${k}"><b>${af?"\u2713":k}</b>${nu?`<span class="blkW">week ${wk}/4</span>`:`<span class="blkW">blok ${k}</span>`}</div>`}
  $("season").innerHTML=h}
 const _renderDay=renderDay;renderDay=function(){_renderDay();const[b,n]=dagBL(),p=planVoor(b,n);
- const lis=$("plan").querySelectorAll(".pc");const names=["auto",p.spel,p.zelf];lis.forEach((li,i)=>{const nm=names[i];li.querySelector(".n").insertAdjacentHTML("afterend",nm?illVan(nm):ILL.boek)});
  const d=zwakste();if(d&&lis[0])lis[0].querySelector("p").insertAdjacentHTML("afterend",`<span class="mbadge">+ muurtje-ronde ${esc(d[0])}: ${esc(d[1])}</span>`);seasonDraw()};
 
 function stil(){parts.length=0;try{cx.clearRect(0,0,cv.width,cv.height)}catch(e){}}
@@ -1369,7 +1384,7 @@ const _rs3=runStep;runStep=function(){_rs3();const st=RS[ri];if(!st)return;const
  else if(st.dur&&st.dur!==5)stil()};
 const _rd3=renderDay;renderDay=function(){_rd3();const[b,n]=dagBL();const oud=document.querySelector(".toetsBan");if(oud)oud.remove();
  if(toetsLes(n)){const k=sleutel(b,n),m=MT[k];
-  $("plan").insertAdjacentHTML("afterend",`<div class="hLes toetsBan"><span><b>Tempotoets vandaag</b> · ${m?m.h+" van de "+m.m+" haalden de norm":"tel na afloop hoeveel kinderen de norm haalden"}</span><button class="go" id="banSc">${m?"Aanpassen":"Meting invoeren"}</button></div>`);
+  $("plan").insertAdjacentHTML("afterend",`<div class="toetsBan"><span><b>Tempotoets vandaag</b> · ${m?m.h+" van de "+m.m+" haalden de norm":"tel na afloop hoeveel kinderen de norm haalden"}</span><button class="mini" id="banSc">${m?"Aanpassen":"Meting invoeren"}</button></div>`);
   $("banSc").onclick=()=>{SCKEY=k;setMode("scores");scoreView()}}};
 // ---------- uitleg en spelkaarten
 const UIT=[["Klaarzetten","30 seconden","Wisbordje en stift voor iedereen op tafel. De app staat op Vandaag. Klik op Start bij ronde 1."],
@@ -1561,10 +1576,11 @@ body:not(.playing) .top{min-height:calc(100vh - 64px)}
 .arrow{border-color:rgba(22,33,62,.35);border-radius:50%;width:52px;height:52px}
 .plan{gap:22px;margin-top:26px}
 .pc{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--s2);border-radius:var(--r3);padding:22px 22px 24px;position:relative;overflow:hidden;transition:transform .2s}
-.pc:hover{transform:translateY(-4px)}
-.pc::after{content:"";position:absolute;inset:-40% -40% auto auto;width:220px;height:220px;background:radial-gradient(circle,rgba(31,78,216,.18),transparent 70%)}
+
+
 .pc .n{color:var(--mut);font-family:Lexend,sans-serif;font-weight:500;font-size:14px;letter-spacing:.01em}
-.pc .n b{background:linear-gradient(180deg,#2f61e8,var(--yel));color:#fff;box-shadow:var(--glow)}
+.pc .n b{background:var(--card2);color:var(--mut);box-shadow:none;width:26px;height:26px;font-size:14px;font-weight:700}
+.pc.done .n b{background:var(--grn);color:#fff}
 .pc p{color:var(--mut)}
 .pc .ill{width:84px;height:84px;margin:4px 0 2px}
 .pc .go{background:linear-gradient(180deg,#2f61e8,var(--yel));border:0;color:#fff;box-shadow:var(--s1);font-family:Lexend,sans-serif;font-weight:700;letter-spacing:-.02em;letter-spacing:.04em}
@@ -1656,7 +1672,7 @@ p.nodig{margin-bottom:12px}
 @media(max-width:1000px){#vHome .plan{grid-template-columns:minmax(0,1fr)}}
 .uitlegRegel{margin:18px 0 0;color:var(--mut);font-size:15px;max-width:72ch}
 .uitlegRegel b{color:var(--ink)}
-.samenvat{display:flex;align-items:center;gap:14px;width:100%;margin-top:18px;background:transparent;border:1px solid var(--line);color:var(--mut);font-size:14px;justify-content:flex-start;min-height:42px;padding:6px 14px}
+.samenvat{display:none;align-items:center;gap:14px;width:100%;margin-top:18px;background:transparent;border:1px solid var(--line);color:var(--mut);font-size:14px;justify-content:flex-start;min-height:42px;padding:6px 14px}
 .samenvat .dim{color:var(--mut);opacity:.8}
 .samenvat em{margin-left:auto;font-style:normal;color:var(--yel);font-weight:600}
 .homeFoot[hidden]{display:none}
@@ -1720,6 +1736,12 @@ body.autoOn #gBeurt{border:2px solid var(--yel);color:var(--yel);font-weight:700
 .mRij{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end}
 .mRij>.nb,.mRij>.seg{align-self:flex-end}
 .mLab{color:var(--mut);font-size:13px}
+.gTools .mRij{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;align-items:stretch}
+.gTools .mRij .nb{border:1px solid var(--line);background:var(--card);text-align:left;padding:10px 12px;font-size:15px;box-shadow:var(--s1)}
+.gTools .mRij .nb:hover{border-color:var(--sh)}
+.gTools .mRij .nb[aria-pressed=true]{border-color:var(--yel);background:var(--card2)}
+.setIn .nb[aria-pressed=true]{border-color:var(--sh);background:var(--card2)}
+.setIn .mRij>.nb{border:1px solid var(--line);background:var(--card);padding:10px 12px;font-size:15px;box-shadow:var(--s1)}
 .mStat{opacity:.9;font-size:13px;color:var(--mut);align-self:center;padding:0 2px}
 .mStat.ok{color:var(--grn)}
 @media(max-width:700px){.setIn{grid-template-columns:1fr;gap:14px}}
