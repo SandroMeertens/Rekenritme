@@ -83,7 +83,7 @@ body:not(.playing) .top{min-height:calc(100vh - 64px)}body.playing .top{display:
 .pc h3{margin:0;font-size:clamp(20px,1.9vw,25px);line-height:1.2;font-weight:600;letter-spacing:-.01em}
 .pc p{margin:0;color:var(--mut);font-size:16px}
 .pc .go{font-size:19px;padding:10px 24px}
-.lesRij{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.lesRij{display:flex;align-items:center;gap:10px;margin-top:10px}
 .lesRij .arrow{width:34px;height:34px;padding:0;border-radius:50%;font-size:18px;line-height:1}
 .lesRij .kick2{margin:0}
 .nodigRij{margin:8px 0 0;color:var(--mut);font-size:15px;display:block;width:100%}
@@ -177,7 +177,7 @@ p.bonus{display:table}
 <header class="top">
   <div class="wrap">
     <div id="vHome">
-      <div class="dayHead"><div class="lesRij"><button class="arrow" id="dPrev" aria-label="Vorige les">‹</button><p class="kick2" id="dWhen"></p><span class="lesTag" id="dType" hidden></span><button class="arrow" id="dNextL" aria-label="Volgende les">›</button></div><h1 id="dDoel"></h1><p class="nodigRij" id="dNodig"></p></div>
+      <div class="dayHead"><h1 id="dDoel"></h1><div class="lesRij"><button class="arrow" id="dPrev" aria-label="Vorige les">‹</button><p class="kick2" id="dWhen"></p><span class="lesTag" id="dType" hidden></span><button class="arrow" id="dNextL" aria-label="Volgende les">›</button></div></div>
       <div class="dCheck" id="dCheck" hidden></div>
       <ol class="plan" id="plan"></ol>
       <section class="season" aria-label="Voortgang door het jaar"><h2>Jouw rekenseizoen</h2><div class="blokken" id="season"></div></section>
@@ -980,20 +980,20 @@ function datumCheck(){const el=$("dCheck");if(!el)return;
  el.hidden=false;
  $("dcJa").onclick=()=>{datumOk=true;store.set("rs-datum",nu);renderDay()};
  $("dcNext").onclick=()=>{datumOk=true;zetDag(stap(dag,w))}}
+// het doel past altijd op één regel: kleiner maken tot het past
+function passDoel(){const h=$("dDoel");if(!h)return;h.style.whiteSpace="nowrap";h.style.fontSize="";
+ let fs=parseFloat(getComputedStyle(h).fontSize);
+ while(h.scrollWidth>h.clientWidth+1&&fs>17){fs-=.5;h.style.fontSize=fs+"px"}
+ if(h.scrollWidth>h.clientWidth+1){h.style.whiteSpace="normal"}}
+addEventListener("resize",()=>{try{passDoel()}catch(e){}});
 function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").textContent=`Vandaag · blok ${b} · week ${Math.ceil(n/5)} · les ${n}`;{const rd=p.doel||p.al[1];const mt=rd.match(/^(Doen-les|Test jezelf|Klaar voor de toets|Herhalen|Toets)\s*[:\u00b7-]\s*(.+)$/);
-  $("dType").hidden=!mt;if(mt){$("dType").textContent=mt[1];$("dDoel").textContent=mt[2].replace(/^./,c=>c.toUpperCase())}else $("dDoel").textContent=rd;}
+  $("dType").hidden=!mt;if(mt){$("dType").textContent=mt[1];$("dDoel").textContent=mt[2].replace(/^./,c=>c.toUpperCase())}else $("dDoel").textContent=rd;passDoel()}
  const dn=gedaan();
  const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><span class="n"><b>${d?"✓":i}</b>${esc(kop)}</span><h3>${D(tit)}</h3><p>${esc(txt)}</p><div class="pcFoot"><div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:`<span class="geenKn">${off?"Niet van toepassing":"Op papier \u00b7 geen bord nodig"}</span>`}${extra||""}${d?'<span class="ok">gedaan</span>':""}</div></div></li>`};
  const t=p.al[3]==="toets";let h=card(1,"Ronde 1 · opwarmer · 10 min",p.al[1],`${t?6:8} flitssommen (${FLITS} sec), daarna ${wvName(p.al[3])}.`,"Start","pc1",0,"","Wisbordje en stift");
  h+=p.spel?card(2,"Ronde 2 · hoofdspel · ± 15 min",p.spel,kort(C[p.spel][3]),C[p.spel][4]?"Start":"",`pc2`,0,0,C[p.spel][2]):card(2,"Ronde 2 · hoofdspel · ± 15 min","Geen spel vandaag","Vandaag is het een toetsdag of er past geen spel.","","pc2",1);
  h+=p.zelf?card(3,"Ronde 3 · zelf werken · ± 20 min",p.zelf,kort(C[p.zelf][3]),C[p.zelf][4]?"Op het bord":"","pc3",0,0,C[p.zelf][2]):card(3,"Ronde 3 · zelf werken · ± 20 min","Werk uit het werkboek","Bij deze les past geen zelfstandig spel.","","pc3",1);
  $("plan").innerHTML=h;
- {const klein=x=>/^[A-Z][a-z]/.test(x)?x[0].toLowerCase()+x.slice(1):x;
-  const nd=["Wisbordje en stift",p.spel?C[p.spel][2]:"",p.zelf?C[p.zelf][2]:""].join(", ")
-   .split(/\s*,\s*|\s+en\s+/).map(x=>klein(x.trim().replace(/^(een|de|het)\s+/i,""))).filter(Boolean);
-  const uit=[];for(const x of nd){const l=x.toLowerCase();if(uit.some(y=>y.toLowerCase().includes(l)))continue;
-   const i=uit.findIndex(y=>l.includes(y.toLowerCase()));if(i>=0)uit[i]=x;else uit.push(x)}
-  $("dNodig").textContent="Nodig: "+uit.join(" · ").replace(/^./,c=>c.toUpperCase())}
  $("pc1").onclick=()=>{autoSel(p.lw,p.al[0]);lastMode="home";flow=1;startAuto()};
  if($("pc2"))$("pc2").onclick=()=>{flow=2;startSpel(p.spel,p.entry)};if($("pc3"))$("pc3").onclick=()=>{flow=3;startSpel(p.zelf,p.entry)};
  for(const li of $("plan").querySelectorAll("li.klein"))li.addEventListener("click",e=>{if(e.target.closest("button"))return;OPEN=+li.dataset.i;renderDay()});
@@ -1574,7 +1574,7 @@ claude-share{display:inline-block}
 
 body:not(.playing) .top{min-height:calc(100vh - 64px)}
 .kick2{color:var(--yel);letter-spacing:.06em;font-size:14px}
-.dayHead h1{font-family:Lexend,sans-serif;font-weight:600;letter-spacing:-.01em;font-size:clamp(23px,2.5vw,34px);max-width:30ch;}
+.dayHead h1{font-family:Lexend,sans-serif;font-weight:600;letter-spacing:-.01em;font-size:clamp(23px,2.5vw,34px);max-width:100%;margin-top:0;white-space:nowrap;overflow:hidden;}
 .arrow{border-color:rgba(22,33,62,.35);border-radius:50%;width:52px;height:52px}
 .plan{gap:22px;margin-top:26px}
 .pc{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--s2);border-radius:var(--r3);padding:22px 22px 24px;position:relative;overflow:hidden;transition:transform .2s}
