@@ -71,8 +71,12 @@ body:not(.playing) .top{min-height:calc(100vh - 64px)}body.playing .top{display:
 
 .meerG{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .meerG[hidden]{display:none}
-.dayHead{display:block}
-.dayHead>div{flex:1}
+.dayHead{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}
+.dayHead>h1{flex:1 1 320px;min-width:0}
+.dayHead>.lesRij{flex:0 0 auto;margin-left:auto}
+.dayHead.kopWrap{gap:10px 0}
+.dayHead.kopWrap>h1{flex:1 1 100%}
+.dayHead.kopWrap>.lesRij{margin-left:0}
 .kick2{margin:0;font-weight:700;color:var(--yel);font-size:16px}
 .dayHead h1{margin:2px 0 0;font-size:clamp(26px,3.6vw,46px);line-height:1.08;font-weight:800;text-wrap:balance}
 .arrow{background:transparent;color:var(--ink);border:2px solid rgba(22,33,62,.5);font-size:28px;line-height:1;width:48px;padding:0}
@@ -83,7 +87,7 @@ body:not(.playing) .top{min-height:calc(100vh - 64px)}body.playing .top{display:
 .pc h3{margin:0;font-size:clamp(20px,1.9vw,25px);line-height:1.2;font-weight:600;letter-spacing:-.01em}
 .pc p{margin:0;color:var(--mut);font-size:16px}
 .pc .go{font-size:19px;padding:10px 24px}
-.lesRij{display:flex;align-items:center;gap:10px;margin-top:10px}
+.lesRij{display:flex;align-items:center;gap:10px;margin:0}
 .lesRij .arrow{width:34px;height:34px;padding:0;border-radius:50%;font-size:18px;line-height:1}
 .lesRij .kick2{margin:0}
 .nodigRij{margin:8px 0 0;color:var(--mut);font-size:15px;display:block;width:100%}
@@ -981,10 +985,15 @@ function datumCheck(){const el=$("dCheck");if(!el)return;
  $("dcJa").onclick=()=>{datumOk=true;store.set("rs-datum",nu);renderDay()};
  $("dcNext").onclick=()=>{datumOk=true;zetDag(stap(dag,w))}}
 // het doel past altijd op één regel: kleiner maken tot het past
-function passDoel(){const h=$("dDoel");if(!h)return;h.style.whiteSpace="nowrap";h.style.fontSize="";
- let fs=parseFloat(getComputedStyle(h).fontSize);
- while(h.scrollWidth>h.clientWidth+1&&fs>17){fs-=.5;h.style.fontSize=fs+"px"}
- if(h.scrollWidth>h.clientWidth+1){h.style.whiteSpace="normal"}}
+function passDoel(){const h=$("dDoel"),k=h&&h.parentElement;if(!h)return;
+ const krimp=min=>{let fs=parseFloat(getComputedStyle(h).fontSize);
+  while(h.scrollWidth>h.clientWidth+1&&fs>min){fs-=.5;h.style.fontSize=fs+"px"}
+  return h.scrollWidth<=h.clientWidth+1};
+ h.style.whiteSpace="nowrap";h.style.fontSize="";k.classList.remove("kopWrap");
+ if(krimp(26))return;                      // past naast de lesregel
+ k.classList.add("kopWrap");h.style.fontSize="";  // lesregel eronder, doel weer groot
+ if(krimp(17))return;
+ h.style.whiteSpace="normal"}
 addEventListener("resize",()=>{try{passDoel()}catch(e){}});
 function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").textContent=`Vandaag · blok ${b} · week ${Math.ceil(n/5)} · les ${n}`;{const rd=p.doel||p.al[1];const mt=rd.match(/^(Doen-les|Test jezelf|Klaar voor de toets|Herhalen|Toets)\s*[:\u00b7-]\s*(.+)$/);
   $("dType").hidden=!mt;if(mt){$("dType").textContent=mt[1];$("dDoel").textContent=mt[2].replace(/^./,c=>c.toUpperCase())}else $("dDoel").textContent=rd;passDoel()}
@@ -1685,7 +1694,6 @@ p.nodig{margin-bottom:12px}
 .terugKn::before{content:"\2190";margin-right:8px}
 .klaarKn::before{content:none}
 .dayFoot .klaarKn{flex:0 0 auto;min-height:46px;padding:8px 24px;border-radius:var(--r1)}
-.dayHead{display:block}
 .lesNav{display:flex;gap:8px;flex:0 0 auto}
 .lesNav .arrow{width:auto;height:auto;border-radius:var(--r1);font-size:14px;font-weight:600;padding:8px 14px;min-height:40px;color:var(--mut);border:1px solid var(--line)}
 .lesNav .arrow:hover{color:var(--ink);border-color:var(--yel)}
