@@ -80,13 +80,14 @@ body:not(.playing) .top{min-height:calc(100vh - 64px)}body.playing .top{display:
 .pc{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--s2);border-radius:var(--r3);padding:20px;display:flex;flex-direction:column;gap:8px}
 .pc .n{display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:700;font-size:15px}
 .pc .n b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card2);color:var(--mut);font-size:14px}
-.pc h3{margin:0;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
+.pc h3{margin:0;font-size:clamp(20px,1.9vw,25px);line-height:1.2;font-weight:600;letter-spacing:-.01em}
 .pc p{margin:0;color:var(--mut);font-size:16px}
 .pc .go{font-size:19px;padding:10px 24px}
 .lesRij{display:flex;align-items:center;gap:10px;margin-bottom:2px}
 .lesRij .arrow{width:34px;height:34px;padding:0;border-radius:50%;font-size:18px;line-height:1}
 .lesRij .kick2{margin:0}
 .nodigRij{margin:8px 0 0;color:var(--mut);font-size:15px;display:block;width:100%}
+.lesTag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:var(--rp);padding:3px 10px}
 .toetsBan{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r2);color:var(--mut);font-size:15px}
 .toetsBan b{color:var(--ink)}
 .pcFoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
@@ -176,7 +177,7 @@ p.bonus{display:table}
 <header class="top">
   <div class="wrap">
     <div id="vHome">
-      <div class="dayHead"><div class="lesRij"><button class="arrow" id="dPrev" aria-label="Vorige les">‹</button><p class="kick2" id="dWhen"></p><button class="arrow" id="dNextL" aria-label="Volgende les">›</button></div><h1 id="dDoel"></h1><p class="nodigRij" id="dNodig"></p></div>
+      <div class="dayHead"><div class="lesRij"><button class="arrow" id="dPrev" aria-label="Vorige les">‹</button><p class="kick2" id="dWhen"></p><span class="lesTag" id="dType" hidden></span><button class="arrow" id="dNextL" aria-label="Volgende les">›</button></div><h1 id="dDoel"></h1><p class="nodigRij" id="dNodig"></p></div>
       <div class="dCheck" id="dCheck" hidden></div>
       <ol class="plan" id="plan"></ol>
       <section class="season" aria-label="Voortgang door het jaar"><h2>Jouw rekenseizoen</h2><div class="blokken" id="season"></div></section>
@@ -979,7 +980,8 @@ function datumCheck(){const el=$("dCheck");if(!el)return;
  el.hidden=false;
  $("dcJa").onclick=()=>{datumOk=true;store.set("rs-datum",nu);renderDay()};
  $("dcNext").onclick=()=>{datumOk=true;zetDag(stap(dag,w))}}
-function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").textContent=`Vandaag · blok ${b} · week ${Math.ceil(n/5)} · les ${n}`;$("dDoel").textContent=p.doel||p.al[1];
+function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").textContent=`Vandaag · blok ${b} · week ${Math.ceil(n/5)} · les ${n}`;{const rd=p.doel||p.al[1];const mt=rd.match(/^(Doen-les|Test jezelf|Klaar voor de toets|Herhalen|Toets)\s*[:\u00b7-]\s*(.+)$/);
+  $("dType").hidden=!mt;if(mt){$("dType").textContent=mt[1];$("dDoel").textContent=mt[2].replace(/^./,c=>c.toUpperCase())}else $("dDoel").textContent=rd;}
  const dn=gedaan();
  const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><span class="n"><b>${d?"✓":i}</b>${esc(kop)}</span><h3>${D(tit)}</h3><p>${esc(txt)}</p><div class="pcFoot"><div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:`<span class="geenKn">${off?"Niet van toepassing":"Op papier \u00b7 geen bord nodig"}</span>`}${extra||""}${d?'<span class="ok">gedaan</span>':""}</div></div></li>`};
  const t=p.al[3]==="toets";let h=card(1,"Ronde 1 · opwarmer · 10 min",p.al[1],`${t?6:8} flitssommen (${FLITS} sec), daarna ${wvName(p.al[3])}.`,"Start","pc1",0,"","Wisbordje en stift");
@@ -996,7 +998,7 @@ function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").textContent=`
  if($("pc2"))$("pc2").onclick=()=>{flow=2;startSpel(p.spel,p.entry)};if($("pc3"))$("pc3").onclick=()=>{flow=3;startSpel(p.zelf,p.entry)};
  for(const li of $("plan").querySelectorAll("li.klein"))li.addEventListener("click",e=>{if(e.target.closest("button"))return;OPEN=+li.dataset.i;renderDay()});
  datumCheck();
- const nx=[1,2,3].find(i=>!dn.has(i)&&$("pc"+i)&&$("pc"+i).tagName==="BUTTON");if(nx)setTimeout(()=>{try{$("pc"+nx).focus({preventScroll:true})}catch(e){}},0)}
+ const nx=[1,2,3].find(i=>!dn.has(i)&&$("pc"+i)&&$("pc"+i).tagName==="BUTTON");}
 let flow=0;
 function gedaan(){try{const o=JSON.parse(store.get("rs-done")||"{}");return new Set(o.d===dag?o.s:[])}catch(e){return new Set()}}
 function markeer(i){const s=gedaan();s.add(i);store.set("rs-done",JSON.stringify({d:dag,s:[...s]}))}
@@ -1572,7 +1574,7 @@ claude-share{display:inline-block}
 
 body:not(.playing) .top{min-height:calc(100vh - 64px)}
 .kick2{color:var(--yel);letter-spacing:.06em;font-size:14px}
-.dayHead h1{font-family:Lexend,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:clamp(26px,3.4vw,44px);}
+.dayHead h1{font-family:Lexend,sans-serif;font-weight:600;letter-spacing:-.01em;font-size:clamp(23px,2.5vw,34px);max-width:30ch;}
 .arrow{border-color:rgba(22,33,62,.35);border-radius:50%;width:52px;height:52px}
 .plan{gap:22px;margin-top:26px}
 .pc{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--s2);border-radius:var(--r3);padding:22px 22px 24px;position:relative;overflow:hidden;transition:transform .2s}
@@ -1683,7 +1685,7 @@ p.nodig{margin-bottom:12px}
 .terugKn::before{content:"\2190";margin-right:8px}
 .klaarKn::before{content:none}
 .dayFoot .klaarKn{flex:0 0 auto;min-height:46px;padding:8px 24px;border-radius:var(--r1)}
-.dayHead{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.dayHead{display:block}
 .lesNav{display:flex;gap:8px;flex:0 0 auto}
 .lesNav .arrow{width:auto;height:auto;border-radius:var(--r1);font-size:14px;font-weight:600;padding:8px 14px;min-height:40px;color:var(--mut);border:1px solid var(--line)}
 .lesNav .arrow:hover{color:var(--ink);border-color:var(--yel)}
