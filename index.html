@@ -705,7 +705,7 @@ function alle(){const o=$("fOnd").value,i=$("fInz").value,d=$("fDig").value,q=($
 $("blok").onchange=()=>{fillLes();show()};$("les").onchange=show;
 for(const id of["fOnd","fInz","fDig"])$(id).onchange=alle;
 if($("fZoek")){$("fZoek").oninput=alle;$("fZoek").onsearch=alle};
-function setMode(m){stopRun();document.body.classList.remove("playing");document.body.classList.remove("autoOn");document.body.classList.remove("uitLes");{const g=$("gRegels");if(g)g.hidden=true}$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);for(const[b,v,k]of[["mHome","vHome","home"],["mLes","vLes","les"],["mAuto","vAuto","auto"],["mAlle","vAlle","alle"],["mTiles","vTiles","tiles"],["nMuur","vMuur","muur"],["nScores","vScores","scores"],["nUit","vUitleg","uitleg"],["nKaart","vKaarten","kaarten"],["nWeek","vWeek","week"]]){if(k!=="home")$(b).setAttribute("aria-pressed",m===k);$(v).hidden=m!==k}$("modeBar").hidden=m!=="les"&&m!=="auto"&&m!=="alle"&&m!=="tiles";$("modeKop").hidden=$("modeBar").hidden;$("nKies").setAttribute("aria-pressed",m!=="home");$("legend").hidden=m!=="les"&&m!=="alle";if(m==="home")renderDay();$("uitleg").className="uitleg";if(m==="alle"){cur=null;alle()}if(m==="les")show();window.scrollTo(0,0)}
+function setMode(m){stopRun();{const t=$("nToday");if(t)t.setAttribute("aria-current",m==="home"?"page":"false")}document.body.classList.remove("playing");document.body.classList.remove("autoOn");document.body.classList.remove("uitLes");{const g=$("gRegels");if(g)g.hidden=true}$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);for(const[b,v,k]of[["mHome","vHome","home"],["mLes","vLes","les"],["mAuto","vAuto","auto"],["mAlle","vAlle","alle"],["mTiles","vTiles","tiles"],["nMuur","vMuur","muur"],["nScores","vScores","scores"],["nUit","vUitleg","uitleg"],["nKaart","vKaarten","kaarten"],["nWeek","vWeek","week"]]){if(k!=="home")$(b).setAttribute("aria-pressed",m===k);$(v).hidden=m!==k}$("modeBar").hidden=m!=="les"&&m!=="auto"&&m!=="alle"&&m!=="tiles";$("modeKop").hidden=$("modeBar").hidden;$("nKies").setAttribute("aria-pressed",m!=="home");$("legend").hidden=m!=="les"&&m!=="alle";if(m==="home")renderDay();$("uitleg").className="uitleg";if(m==="alle"){cur=null;alle()}if(m==="les")show();window.scrollTo(0,0)}
 $("mHome").onclick=()=>setMode("home");$("nToday").onclick=()=>setMode("home");$("nKies").onclick=()=>{lastMode="les";setMode("les")};$("mTiles").onclick=()=>{lastMode="tiles";setMode("tiles")};
 $("nSet").onclick=()=>{const o=$("setPanel").hidden;$("setPanel").hidden=!o;$("nSet").setAttribute("aria-expanded",o)};
 $("mLes").onclick=()=>setMode("les");$("mAlle").onclick=()=>setMode("alle");$("mAuto").onclick=()=>setMode("auto");$("gBack").onclick=()=>setMode(lastMode);
@@ -1019,7 +1019,7 @@ schat:["Schat de deling",lv=>{const d=lv==="P"?rnd(102,499):rnd(lv==="F"?11:13,l
 };
 $("qType").innerHTML=Object.keys(Q).map(k=>`<option value="${k}">${Q[k][0]}</option>`).join("");
 let qCur=null,qN=0;
-function qNew(){qCur=Q[$("qType").value][1]($("qLev").value);qN++;$("qQ").innerHTML=qCur.q;$("qHelp").innerHTML=qCur.h||"";$("qA").innerHTML="&nbsp;";$("qTop").textContent=Q[$("qType").value][0];$("qCount").innerHTML=NIV>=2&&qN%4===0?`<span class="bonus">Som ${qN} · Bonus ★ dubbele punten</span>`:`Som ${qN}`}
+function qNew(){qCur=Q[$("qType").value][1]($("qLev").value);qN++;$("qQ").innerHTML=qCur.q;$("qHelp").innerHTML=qCur.h||"";$("qA").innerHTML="&nbsp;";$("qTop").textContent=Q[$("qType").value][0];{const g=($("gTitle").textContent||"").toLowerCase().trim();$("qTop").hidden=!!g&&Q[$("qType").value][0].toLowerCase().startsWith(g)}$("qCount").innerHTML=NIV>=2&&qN%4===0?`<span class="bonus">Som ${qN} · Bonus ★ dubbele punten</span>`:`Som ${qN}`}
 $("qNext").onclick=qNew;$("qShow").onclick=()=>{$("qA").innerHTML=qCur.a};$("qType").onchange=()=>{qN=0;qNew()};$("qLev").onchange=qNew;qNew();
 
 // ---------- strokenbord
@@ -1322,13 +1322,23 @@ function passDoel(){const h=$("dDoel"),k=h&&h.parentElement;if(!h)return;
  if(krimp(17))return;
  h.style.whiteSpace="normal"}
 addEventListener("resize",()=>{try{passDoel()}catch(e){}});
+const PCICO=['<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/>',
+ '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'];
+function pcVersier(){const lis=[...document.querySelectorAll("#plan .pc")];let volg=false;
+ lis.forEach((li,i)=>{const n=li.querySelector(".n");if(!n||n.dataset.v)return;n.dataset.v=1;
+  const b=n.querySelector("b");
+  b.insertAdjacentHTML("afterend",`<svg class="pcIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PCICO[i]||PCICO[0]}</svg>`);
+  for(const t of [...n.childNodes])if(t.nodeType===3){const m=t.textContent.match(/^(.*?)\s*·\s*(±?\s*\d+\s*min)\s*$/);
+   if(m){t.textContent=m[1];n.insertAdjacentHTML("beforeend",`<span class="pcMin">${m[2]}</span>`)}}
+  if(!volg&&!li.classList.contains("done")&&!li.classList.contains("off")){li.classList.add("volgende");volg=true}})}
 function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").textContent=`B${b} · W${Math.ceil(n/5)} · L${n}`;{$("dDoel").textContent=(p.doel||p.al[1]).replace(/^./,c=>c.toUpperCase());passDoel()}
  const dn=gedaan();
  const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><span class="n"><b>${d?"✓":i}</b>${esc(kop)}</span><h3>${D(tit)}</h3><p>${esc(txt)}</p><div class="pcFoot"><div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:`<span class="geenKn">${off?"Niet van toepassing":"Op papier \u00b7 geen bord nodig"}</span>`}${extra||""}${d?'<span class="ok">gedaan</span>':""}</div></div></li>`};
  const t=p.al[3]==="toets";let h=card(1,"Ronde 1 · opwarmer · 10 min",p.al[1],`${t?6:8} flitssommen (${FLITS} sec), daarna ${wvName(p.al[3])}.`,"Start","pc1",0,"","Wisbordje en stift");
  h+=p.spel?card(2,"Ronde 2 · hoofdspel · ± 15 min",p.spel,kort(C[p.spel][3]),C[p.spel][4]?"Start":"",`pc2`,0,0,C[p.spel][2]):card(2,"Ronde 2 · hoofdspel · ± 15 min",p.n===13?"Doen-les uit het boek":"Les uit het boek",p.n===13?"Vandaag doe je de doen-les van deze week uit De wereld in getallen.":p.n>=19?"Toetsdag: de toets gaat voor.":"Werk deze les uit het boek; er hoort geen spel bij.","","pc2",1);
  h+=p.zelf?card(3,"Ronde 3 · zelf werken · ± 20 min",p.zelf,kort(C[p.zelf][3]),C[p.zelf][4]?"Op het bord":"","pc3",0,0,C[p.zelf][2]):card(3,"Ronde 3 · zelf werken · ± 20 min","Werk uit het werkboek",p.n>=19?"Toetsdag: de kinderen maken de toets.":"De kinderen werken zelfstandig verder in het werkboek.","","pc3",1);
- $("plan").innerHTML=h;
+ $("plan").innerHTML=h;pcVersier();
  $("pc1").onclick=()=>{autoSel(p.lw,p.al[0]);lastMode="home";flow=1;startAuto()};
  if($("pc2"))$("pc2").onclick=()=>{flow=2;startSpel(p.spel,p.entry)};if($("pc3"))$("pc3").onclick=()=>{flow=3;startSpel(p.zelf,p.entry)};
  for(const li of $("plan").querySelectorAll("li.klein"))li.addEventListener("click",e=>{if(e.target.closest("button"))return;OPEN=+li.dataset.i;renderDay()});
@@ -2301,6 +2311,80 @@ body.scoreOn main{padding-bottom:190px}
 .verh{max-width:820px;margin:10px auto;font-size:clamp(18px,2.3vw,26px);line-height:1.45;color:var(--ink);text-align:center}
 @media(max-width:700px){.man{flex-direction:column;gap:2px}.man b{min-width:0}}
 @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+/* ============ VORMGEVING · rustig, licht, één accentkleur ============ */
+body{background:radial-gradient(1400px 520px at 50% -160px,#e6edfd 0%,rgba(230,237,253,0) 70%),var(--bg) !important}
+body::before,body::after{display:none !important}
+
+/* navigatie */
+.nav{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav .nb{border-radius:var(--rp);padding:8px 16px;font-weight:600;color:var(--mut);border:0;background:transparent}
+.nav .nb:hover{background:var(--card2);color:var(--ink)}
+.nav .nb[aria-current="page"],.nav .nb[aria-expanded="true"]{background:#e8eefc;color:var(--yel)}
+
+/* Vandaag: kop als rustige band */
+#vHome .dayHead{margin-top:22px;padding:26px 30px 24px;border-radius:var(--r3);
+ background:linear-gradient(135deg,#ffffff 0%,#eef3ff 100%);border:1px solid #dfe6f7;box-shadow:0 1px 2px rgba(22,33,62,.05),0 12px 32px -18px rgba(31,78,216,.35)}
+#vHome .dayHead::before{content:"Doel van vandaag";flex-basis:100%;order:-1;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--yel);margin-bottom:-6px}
+#vHome .dayHead>h1{font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.lesRij .arrow{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:var(--s1)}
+.lesRij .arrow:hover{border-color:var(--yel);color:var(--yel)}
+.lesRij .kick2{font-weight:700;letter-spacing:.04em;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--rp);padding:6px 14px}
+
+/* rondekaarten */
+#vHome .plan{gap:20px;margin-top:22px}
+#vHome .pc{border-radius:var(--r3);border:1px solid var(--line);box-shadow:0 1px 2px rgba(22,33,62,.05),0 10px 28px -20px rgba(22,33,62,.4);
+ padding:22px 24px 24px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+#vHome .pc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:transparent}
+#vHome .pc.volgende::before{background:var(--yel)}
+#vHome .pc.volgende{border-color:#c7d4f5;box-shadow:0 1px 2px rgba(22,33,62,.05),0 16px 36px -18px rgba(31,78,216,.45)}
+#vHome .pc:hover{border-color:#c7d4f5}
+#vHome .pc .n{gap:10px;color:var(--mut);font-weight:600;font-size:14px}
+#vHome .pc .n b{width:30px;height:30px;font-size:15px;background:#eef1f7;color:var(--mut)}
+#vHome .pc.volgende .n b{background:var(--yel);color:#fff}
+#vHome .pc.done .n b{background:var(--grn);color:#fff}
+#vHome .pc.done{background:linear-gradient(180deg,#fff,#f1faf4);border-color:#bfe3cb}
+#vHome .pc.done::before{background:var(--grn)}
+.pcIco{width:22px;height:22px;color:var(--yel);flex:0 0 auto}
+.pc.done .pcIco{color:var(--grn)}
+.pcMin{margin-left:auto;font-size:12px;font-weight:700;color:var(--mut);background:#eef1f7;border-radius:var(--rp);padding:3px 10px;white-space:nowrap}
+#vHome .pc h3{font-size:clamp(21px,1.9vw,26px);font-weight:700;letter-spacing:-.015em;margin-top:4px}
+#vHome .pc p{line-height:1.5}
+#vHome .pcFoot{border-top:1px dashed var(--line)}
+#vHome .pc .go{border-radius:var(--rp);padding:11px 28px;box-shadow:0 6px 16px -8px rgba(31,78,216,.7)}
+#vHome .pc .go:hover{filter:brightness(1.06)}
+
+/* spelscherm: rustige kop met gelijke knoppen */
+.gHead{gap:10px 12px;padding-top:18px}
+.gHead h2{font-weight:700 !important;letter-spacing:-.02em !important;margin-right:6px !important}
+#gBack,#gBeurt,#gReg{border-radius:var(--rp);border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:15px;min-height:40px;padding:0 16px;box-shadow:var(--s1)}
+#gBack:hover,#gBeurt:hover,#gReg:hover{border-color:var(--yel);color:var(--yel)}
+#gNext{border-radius:var(--rp)}
+#gRule{color:var(--mut)}
+
+/* het speelveld: wit, ruim, het spel in het midden */
+.stage{background-image:none !important;background:#fff !important;border:1px solid var(--line) !important;border-radius:28px !important;
+ box-shadow:0 1px 2px rgba(22,33,62,.05),0 24px 48px -28px rgba(22,33,62,.35) !important}
+body.playing:not(.autoOn) .stage{min-height:min(64vh,660px);display:flex;flex-direction:column;justify-content:center;padding:28px clamp(18px,3vw,40px) !important}
+.stage>.set{position:absolute;top:14px;right:14px;z-index:5;margin:0}
+.stage>.set>summary{border-radius:var(--rp);background:#fff;border:1px solid var(--line);font-size:13px;min-height:34px;padding:0 12px}
+.stage>.set[open]{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:var(--s3);max-width:min(92%,620px)}
+.stage>.set[open]>summary{border:0;padding:0 2px;box-shadow:none}
+.stage .row.center button{border-radius:var(--rp);min-height:46px;padding:0 22px}
+.stage .sub{color:var(--mut)}
+p.keys{opacity:.7}
+
+body.playing .nav .nb[aria-current="page"]{background:transparent;color:var(--mut)}
+body.playing:not(.autoOn) .stage .big{font-size:clamp(64px,9vw,150px)}
+body.playing:not(.autoOn) .stage .big.mid{font-size:clamp(44px,6vw,104px)}
+#vHome .pc{min-height:clamp(250px,34vh,380px)}
+#vHome .pc h3{font-size:clamp(22px,2vw,28px)}
+#vHome .pc p{font-size:clamp(15px,1.15vw,18px)}
+
+.plVeld svg{width:min(38vh,100%,440px) !important}
+#p-polder .big{margin:4px 0}
+body.paused .stage::after{border-radius:28px}
+#vHome .dayHead>h1{font-size:clamp(26px,2.8vw,42px)}
 </style>
 </body>
 </html>
