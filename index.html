@@ -100,9 +100,25 @@ body:not(.playing) .top{min-height:calc(100vh - 64px)}body.playing .top{display:
 .mcKn:hover{border-color:var(--sh)}
 .mcKn.mcOk{background:#eaf7ef;border-color:var(--grn);color:#14532d}
 .mcKn.mcMis{background:#fdecec;border-color:var(--red);color:#7f1d1d}
+.mcKn:disabled{opacity:.55;cursor:default}
+.mcKn.mcOk:disabled,.mcKn.mcMis:disabled{opacity:1}
+.mcNr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card2);color:var(--mut);font-size:14px;margin-right:10px;vertical-align:middle}
+#mcToel{margin:-4px 0 6px;font-size:clamp(16px,1.8vw,22px)}
+#mcVraag .fr{font-size:.66em}
 #hpKies .mcKn{min-height:62px;font-size:clamp(20px,2.2vw,28px)}
+#hpKies .mcKn.nu{background:var(--yel);border-color:var(--yel);color:#fff}
+#hpKies .mcKn.af{opacity:.45}
+#hpKies .mcKn.af.nu{opacity:.8}
+.klap{animation:klapOpen .28s ease-out}
+@keyframes klapOpen{from{transform:scaleY(.2);opacity:0}to{transform:scaleY(1);opacity:1}}
+#plSvg rect.vb{fill:var(--yel);fill-opacity:.4}
+#plSvg rect.vb.nee{fill:var(--red);fill-opacity:.3}
 #hpOpdr{font-size:clamp(34px,5vw,76px);display:flex;align-items:center;justify-content:center;gap:.25em;flex-wrap:wrap;min-height:1.2em}
 #hpOpdr .fr{font-size:.7em}
+#hpAnt{font-size:clamp(22px,2.6vw,34px);color:var(--ink)}
+#hpAnt .fr{font-size:.8em}
+.wenk{text-align:center;color:var(--mut);font-size:clamp(15px,1.7vw,21px);margin:18px 0 0}
+body.autoOn .wenk{font-size:clamp(16px,1.6vw,26px);margin-top:26px}
 .regels{margin:4px 0 14px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);box-shadow:var(--s1);max-width:62ch}
 .regels h3{margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .regels ol{margin:0 0 10px;padding-left:22px}
@@ -414,7 +430,8 @@ body.scoreOn main{padding-bottom:120px}
         <option value="tafel">Tafels en deeltafels</option></select></label>
     </div></details>
     <p class="sub" style="margin-top:18px">Welk antwoord is goed?</p>
-    <div class="big" id="mcVraag">…</div>
+    <div class="big mid" id="mcVraag">…</div>
+    <p class="sub" id="mcToel"></p>
     <div class="aGrid" id="mcOpties" style="--c:2;max-width:760px;margin:18px auto"></div>
     <p class="sub" id="mcUit"></p>
     <div class="row center"><button class="go" id="mcNew">Volgende vraag</button></div>
@@ -706,7 +723,9 @@ $("hTiles").onclick=e=>{const b=e.target.closest(".gt");if(b){cur=null;lastMode=
 let headSet=false;const REGELS={"Multiple choice":[["Het bord toont een som met vier antwoorden.","Iedereen kiest in stilte; op jouw teken wijst de klas tegelijk aan.","Een kind klikt het antwoord aan en legt uit waarom de andere drie fout zijn."],"Laat vooral de bijna-goede antwoorden bespreken; daar zit het leren.","Kiezen en uitleggen."],"Kommahapperen":[["Op het bord staat een happertje met acht nummers.","Een kind kiest een nummer; daaronder komt een kommagetal tevoorschijn.","De klas schrijft de breuk op het wisbordje, daarna klik je op Laat zien."],"Kies steeds een ander kind om een nummer te noemen.","Omrekenen en tonen."],"Breukenhapperen (1)":[["Op het bord staat een happertje met acht nummers.","Bij elk nummer komt een gekleurde strook tevoorschijn.","Welk deel is gekleurd? Schrijf de breuk op je wisbordje."],"Vraag door: kan die breuk ook korter?","Kijken, benoemen en opschrijven."],"Breukenhapperen (2)":[["Op het bord staat een happertje met acht nummers.","Bij elk nummer komt een opdracht als twee derde van 12.","Reken uit op je wisbordje; daarna klik je op Laat zien."],"Laat een kind vertellen hoe hij het uitrekende.","Rekenen en uitleggen."],"Mijn kommagetal":[["Het bord toont één kommagetal.","Schrijf op je wisbordje zoveel mogelijk dingen die dit getal kan betekenen.","Rondlopen en ideeën uitwisselen met maatjes."],"Klik op Ideeën tonen als de klas vastloopt, niet eerder.","Bedenken, opschrijven en uitwisselen."],"Inpolderen":[["Verdeel de klas in twee groepen; het bord is het ruitjesveld.","Een groep gooit twee getallen en klikt linksboven waar die rechthoek komt.","Om de beurt. Wie heeft aan het eind de meeste vakjes ingepolderd?"],"Gooi mee en vraag bij elke beurt hoeveel vakjes die rechthoek groot is.","Plaats kiezen en de oppervlakte uitrekenen."],"Breuken draaien":[["Iedereen staat naast zijn stoel en kijkt naar het bord.","Het bord noemt een draai: een half, een kwart of driekwart rondje.","Op jouw teken draait iedereen tegelijk. Je neus is de wijzer."],"Tel af en vraagt daarna: waar wijs je nu naar?","Draaien en de nieuwe richting noemen."],"Hoe laat is het?":[["Iedereen staat en begint met de neus op 12 uur.","Het bord noemt een draai van een half, kwart of driekwart rondje.","Na elke draai zegt de klas hoe laat het is."],"Tel af en laat een kind het antwoord uitleggen.","Draaien en de tijd hardop noemen."],"Breukentafelrace":[["Leg de wisbordjes van de breukentafel door elkaar op een tafel.","Start de timer op het bord.","Groepjes leggen elk bordje terug bij het goede voorwerp."],"Zet de timer en kijkt aan het eind samen na.","In groepjes zo snel mogelijk sorteren."],"Samen 1":[["Ieder kind tekent een figuur, kleurt een deel en schrijft de breuk erbij.","Rondlopen en een maatje zoeken met wie je samen precies 1 bent.","Daarna op het bord: aanvullen tot 1 op het wisbordje."],"Loop rond en vraagt: hoe weet je dat jullie samen 1 zijn?","Tekenen, zoeken en uitleggen."],"Wat hoort de patiënt?":[["Twee kinderen voor de klas: een dokter en een patiënt.","De dokter noemt het hele getal, de patiënt hoort maar een deel.","De klas schrijft op welk deel de patiënt níet hoort."],"Wijs de twee rollen aan en wisselt na een paar beurten.","Meerekenen op het wisbordje."],"Ordenrace breuken":[["Maak groepjes van drie of vier.","Het bord toont vijf breuken.","Elk groepje zet ze zo snel mogelijk op volgorde op het wisbordje."],"Laat het snelste groepje uitleggen hoe ze het deden.","Overleggen en ordenen."],"Wat kost het?":[["Het bord toont een prijs en een deel, bijvoorbeeld twee derde van € 24.","Iedereen rekent uit wat je betaalt.","Daarna schrijf je de som erbij die je gebruikt hebt."],"Vergelijk twee manieren van uitrekenen.","Rekenen en de som opschrijven."],"Wat antwoordt de patiënt?":[["Twee kinderen voor de klas: een dokter en een patiënt.","De dokter noemt een getal, de patiënt antwoordt met een derde, kwart of vijfde daarvan.","De klas rekent mee op het wisbordje."],"Wissel de rollen en laat de klas controleren.","Meerekenen en de patiënt verbeteren."],"Strokenbord":[["Op het bord staan twaalf stroken onder elkaar.","Kleur samen delen van een strook.","Zoek welke breuken even groot zijn."],"Kleur op het bord wat de klas aanwijst.","Meekijken, aanwijzen en benoemen."],"Codenaam":[["Ieder tekent een breuk op de voorkant van een kaartje.","Achterop schrijf je dezelfde breuk met een andere naam.","Rondlopen en elkaars codenaam raden."],"Loop rond en vraagt hoe ze het weten.","Tekenen, ruilen en raden."],"Raad de toverstrook":[["Op het bord staan twee breuken, bijvoorbeeld een half en een vijfde.","Zoek een strook waar ze allebei precies in passen.","Teken die toverstrook op je wisbordje."],"Laat zien dat dit de gemeenschappelijke noemer is.","Zoeken, tekenen en uitleggen."],"Hoeveel strook verschil?":[["Kies samen twee breuken.","Zoek een strook waar ze allebei in passen.","Bepaal hoeveel de breuken schelen."],"Kleur mee op het bord.","Rekenen op het wisbordje."],"Breuk min breuk":[["Op het bord staat een aftreksom met ongelijke noemers.","Zoek eerst samen een strook waar beide breuken in passen.","Trek daarna af en schrijf de uitkomst op."],"Laat het strokenbord meekijken.","Rekenen en uitleggen."],"De som van Jasja":[["Ieder bedenkt zelf een breukensom.","Ruil met een maatje en los elkaars som op.","Zoek samen de handigste noemer."],"Kies twee sommen uit om klassikaal te bespreken.","Bedenken, ruilen en oplossen."],"Breuk keer breuk":[["Op het bord staat een som als een half keer drie kwart.","Reken het eerst uit als deel van een deel.","Controleer met teller keer teller, noemer keer noemer."],"Laat de twee manieren naast elkaar zien.","Rekenen op het wisbordje."],"Breuk door breuk":[["Op het bord staat een deelsom met breuken.","Vraag jezelf af: hoe vaak past de ene breuk in de andere?","Controleer met de rekenregel."],"Teken het zo nodig als stroken.","Rekenen en uitleggen."],"Tafel van 1":[["Je tafelblad is de getallenlijn van 0 tot 1.","Het bord noemt een getal, bijvoorbeeld 0,5 of 0,99.","Iedereen wijst die plek aan op het eigen tafelblad."],"Loop rond en vraagt waarom daar.","Aanwijzen en uitleggen."],"Tikkie treuzel":[["Iedereen staat in een kring.","Het bord toont het startgetal en de sprong.","Het eerste kind zegt het volgende getal en tikt het volgende kind aan."],"Druk op Volgende om het antwoord te laten zien.","Doortellen en doortikken."],"Tikkie turbo":[["Iedereen staat in een kring.","Het bord toont het startgetal en de grote sprong, bijvoorbeeld 1,25.","Om de beurt het volgende getal zeggen en het volgende kind aantikken."],"Druk op Volgende om te controleren; laat de klas daarna zelf een rij bedenken.","Doortellen met grote sprongen."],"Kommaballen":[["Iedereen staat in een kring, jij geeft een bal.","Wie de bal krijgt, zegt het volgende getal en gooit door.","Kom je precies op een heel getal, dan ga je zitten."],"Houd het bord bij; bij een heel getal kleurt het rood.","Doortellen, gooien en op tijd gaan zitten."],"Ordenrace kommagetallen":[["Maak groepjes van drie of vier.","Het bord toont vijf kommagetallen.","Zet ze zo snel mogelijk op volgorde op het wisbordje."],"Laat het snelste groepje uitleggen hoe ze vergeleken.","Overleggen en ordenen."],"Raad mijn kommagetal":[["Het bord denkt aan een geheim getal.","De klas raadt; het bord zegt hoger of lager.","Slim raden is steeds het midden kiezen."],"Houd bij hoeveel beurten het kost; daarna in tweetallen.","Raden en redeneren."],"In zo min mogelijk beurten":[["Klas tegen jou.","De klas raadt het geheime getal, het bord zegt hoger of lager.","Jullie tellen samen hoeveel beurten het kost."],"Daag uit: kan het in minder beurten?","Overleggen welk getal slim is."],"Kommagetal keer 10, 100, 1000":[["Het bord toont een som.","Schrijf het antwoord op je wisbordje.","Formuleer samen de regel: wat gebeurt er met de komma?"],"Schrijf de regel op het bord zodra de klas hem vindt.","Rekenen en de regel verwoorden."],"Kommagetal delen door 10, 100, 1000":[["Het bord toont een deelsom.","Schrijf het antwoord op je wisbordje.","Vergelijk met de regel voor keer 10, 100 en 1000."],"Laat de twee regels naast elkaar zien.","Rekenen en vergelijken."],"Kommasnelweg":[["Ieder tekent vier vakjes naast elkaar op het wisbordje.","Het bord trekt een kommagetal; zet het meteen in een vakje of sla het over.","Overslaan mag drie keer. Wie heeft als eerste vier getallen op volgorde?"],"Trek de getallen en houdt het aantal keren overslaan bij.","Kiezen waar het getal past."],"Dicht-dichter-dichtst":[["Het bord noemt een doelgetal.","Het bord trekt vier cijfers.","Maak daarmee een kommagetal zo dicht mogelijk bij het doel."],"Laat twee kinderen hun keuze uitleggen.","Cijfers slim neerzetten."],"Kommagetal keer kommagetal":[["Het bord toont een som met twee kommagetallen.","Schat eerst wat er ongeveer uitkomt.","Reken daarna precies uit en zet de komma."],"Vraag waarom 0,1 keer 0,1 niet 0,1 is.","Schatten, rekenen en uitleggen."],"Product schatten, komma plakken":[["Het bord toont een som met kommagetallen.","Schat eerst wat er ongeveer uitkomt.","Reken zonder komma en plak de komma op de goede plek."],"Laat de schatting op het bord zetten vóór het rekenen.","Schatten en controleren."],"Drie namen":[["Het bord toont een breuk, een kommagetal of een procent.","Schrijf de twee andere namen op je wisbordje.","Bordjes tegelijk omhoog."],"Laat een kind uitleggen hoe hij omrekende.","Omrekenen en tonen."],"Kortingsronde":[["Het bord toont een prijs met een korting.","Reken de nieuwe prijs uit.","Daarna andersom: bij welke oude prijs hoort dit?"],"Vergelijk twee rekenmanieren op het bord.","Rekenen op het wisbordje."],"Ballen met getallen":[["Op het bord staan losse getallen.","Maak daar zoveel mogelijk sommen mee.","Daarna gooi je een bal: de vanger noemt een uitkomst, de klas raadt de som."],"Gooi de eerste bal en houdt het tempo erin.","Sommen maken, vangen en raden."],"Deelbaar? Sta op!":[["Het bord toont een getal en een deler.","Is het deelbaar? Ga staan. Niet deelbaar? Blijf zitten.","Daarna laat het bord het antwoord zien."],"Tel af zodat iedereen tegelijk kiest.","Beslissen en gaan staan."],"Tafelbingo":[["Teken een rooster van vier bij vier op je wisbordje.","Vul zestien uitkomsten van de tafels in.","Het bord trekt keersommen; streep de uitkomst door. Een rij vol is bingo."],"Trek de sommen en controleert de bingo.","Invullen en doorstrepen."],"Schat de deling":[["Het bord toont een deelsom.","Schat eerst de uitkomst en schrijf de schatting op.","Reken daarna precies uit en vergelijk."],"Vraag wie dichtbij zat en hoe die schatte.","Schatten en narekenen."]};
 let REGAAN=store.get("rs-regels")!=="0";
 function toonRegels(naam){const box=$("gRegels"),knop=$("gReg"),r=REGELS[naam];
- if(!r){box.hidden=true;knop.hidden=true;return}
+ const los=$("gRule");
+ if(!r){box.hidden=true;knop.hidden=true;if(los)los.hidden=false;return}
+ if(los)los.hidden=REGAAN;
  knop.hidden=false;knop.textContent=REGAAN?"Spelregels verbergen":"Spelregels";
  box.hidden=!REGAAN;
  box.innerHTML=`<h3>Zo speel je het</h3><ol>${r[0].map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
@@ -718,10 +737,16 @@ const TABS=["auto","tel","pat","raad","tafel","draai","quiz","strook","trek","ba
 
 // ---------- Multiple choice: het bord maakt de vraag en de foute antwoorden
 const MCBRON={k10:()=>GEN.x3()(),omzet:()=>GEN.kp(["A","B"])(),proc:()=>GEN.pc?GEN.pc({p:[10,20,25,50]})():GEN.x3()(),tafel:()=>GEN.t([3,4,6,7,8,9])()};
-let mcGoed="";
+let mcGoed="",mcOpen=false,mcG=0,mcT=0;
 function mcNew(){
  let v; try{v=MCBRON[$("mcSrt").value]()}catch(e){v=GEN.t([3,4,6,7,8,9])()}
- const vraag=String(v.q).replace(/\s*=\s*…\s*$/,""), goed=String(v.a);
+ let vraag=String(v.q), goed=String(v.a), toel="";
+ const sp=vraag.match(/^(.*?)\s*=\s*…\s*(.*)$/);
+ if(sp){vraag=sp[1].trim();const rest=sp[2].trim();
+  if(rest){const h=rest.replace(/^\(|\)$/g,"").trim();toel="Schrijf het "+(h==="%"?"als procent":"als "+h)}}
+ const th=vraag.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+ if(!toel&&th){vraag=th[1].trim();toel="Schrijf het als "+th[2]}
+ vraag=vraag.replace(/(\d+)\/(\d+)/g,(m,a,b)=>frm(+a,+b));
  mcGoed=goed;
  const fout=new Set();
  // het goede antwoord uit elkaar halen: voorvoegsel, getal, achtervoegsel
@@ -734,16 +759,22 @@ function mcNew(){
  if(m){const t=+m[1],d=+m[2];for(const x of [`${d}/${t}`,`${t+1}/${d}`,`${t}/${d+1}`,`${t*2}/${d}`]){if(fout.size>=3)break;if(x!==goed)fout.add(x)}}
  let i=0; while(fout.size<3){fout.add(goed+" ".repeat(++i));}
  const alles=shuffle([goed,...[...fout].slice(0,3)]);
- $("mcVraag").innerHTML=vraag;
- $("mcUit").textContent="";
- $("mcOpties").innerHTML=alles.map(x=>`<button class="mcKn" data-a="${esc(x)}">${esc(x)}</button>`).join("");
+ $("mcVraag").innerHTML=vraag;$("mcToel").textContent=toel;
+ $("mcUit").textContent="";mcOpen=true;
+ const mooi=t=>esc(t).replace(/(\d+)\/(\d+)/g,(m,a,b)=>frm(+a,+b));
+ $("mcOpties").innerHTML=alles.map((x,i)=>`<button class="mcKn" data-a="${esc(x)}"><span class="mcNr">${i+1}</span>${mooi(x)}</button>`).join("");
  for(const b of $("mcOpties").querySelectorAll("button")) b.onclick=()=>mcKies(b);
 }
-function mcKies(b){const goed=b.dataset.a===mcGoed;
+function mcKies(b){if(!mcOpen)return;const goed=b.dataset.a===mcGoed;
  b.classList.add(goed?"mcOk":"mcMis");
- if(goed){sfx("ding");$("mcUit").textContent="Goed. Leg uit hoe je het weet."}
- else{sfx("mis");$("mcUit").textContent="Niet dit antwoord. Waarom lijkt het er wel op?"}
- if(goed)for(const x of $("mcOpties").querySelectorAll("button"))x.disabled=true;
+ if(goed){sfx("ding");mcG++;mcT++;mcOpen=false;
+  for(const x of $("mcOpties").querySelectorAll("button"))x.disabled=true;
+  $("mcUit").textContent=`Goed. Leg uit hoe je het weet. · ${mcG} van ${mcT} goed`}
+ else{sfx("mis");mcT++;b.disabled=true;
+  $("mcUit").textContent="Niet dit antwoord. Waarom lijkt het er wel op? Probeer nog eens.";
+  const over=[...$("mcOpties").querySelectorAll("button")].filter(x=>!x.disabled);
+  if(over.length===1){over[0].classList.add("mcOk");over[0].disabled=true;mcOpen=false;
+   $("mcUit").textContent=`Dit was het goede antwoord. · ${mcG} van ${mcT} goed`}}
 }
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -760,15 +791,21 @@ const HAPPERS={
 let hpSoort="komma",hpVak=[],hpNu=null;
 function hpNew(soort){if(soort)hpSoort=soort;
  hpVak=Array.from({length:8},()=>HAPPERS[hpSoort]());hpNu=null;
- $("hpKies").innerHTML=hpVak.map((_,i)=>`<button class="mcKn" data-i="${i}">${i+1}</button>`).join("");
+ $("hpKies").innerHTML=hpVak.map((_,i)=>`<button class="mcKn flap" data-i="${i}">${i+1}</button>`).join("");
  for(const b of $("hpKies").querySelectorAll("button"))b.onclick=()=>hpOpen(+b.dataset.i,b);
  $("hpOpdr").innerHTML="";$("hpAnt").hidden=true;$("hpSub").textContent="Kies een nummer van de happer.";
 }
 function hpOpen(i,b){hpNu=hpVak[i];
- for(const x of $("hpKies").querySelectorAll("button"))x.classList.toggle("mcOk",x===b);
+ for(const x of $("hpKies").querySelectorAll("button"))x.classList.remove("nu");
+ b.classList.add("nu");
+ $("hpOpdr").classList.remove("klap");void $("hpOpdr").offsetWidth;$("hpOpdr").classList.add("klap");
  $("hpOpdr").innerHTML=hpNu.op;$("hpAnt").hidden=true;$("hpAnt").innerHTML="";
- $("hpSub").textContent=`Flapje ${i+1}. Los samen op.`}
-function hpShow(){if(!hpNu)return;$("hpAnt").hidden=false;$("hpAnt").innerHTML="Antwoord: <b>"+hpNu.ant+"</b>";sfx("ding")}
+ const over=hpVak.length-$("hpKies").querySelectorAll(".af").length;
+ $("hpSub").textContent=`Flapje ${i+1}. Los samen op.`;sfx("ding")}
+function hpShow(){if(!hpNu)return;$("hpAnt").hidden=false;$("hpAnt").innerHTML="Antwoord: <b>"+hpNu.ant+"</b>";sfx("ding");
+ const b=$("hpKies").querySelector(".nu");if(b){b.classList.add("af");b.disabled=true}
+ const af=$("hpKies").querySelectorAll(".af").length;
+ $("hpSub").textContent=af>=hpVak.length?"Alle flapjes gedaan. Klik op Nieuwe happer.":`${af} van de ${hpVak.length} flapjes gedaan.`}
 
 // ---------- Mijn kommagetal
 const KJIDEE=v=>[`${nl(v*100)} cent, dus € ${nl(v)}`,
@@ -777,16 +814,23 @@ const KJIDEE=v=>[`${nl(v*100)} cent, dus € ${nl(v)}`,
  `${nl(v)} meter is ${nl(v*100)} centimeter`,
  `iets meer dan ${nl(Math.floor(v))}`];
 let kjV=0.75;
-function kjNew(){kjV=rnd(5,395)/100;$("kjGetal").textContent=nl(kjV);$("kjIdee").hidden=true;
- $("kjIdee").innerHTML=KJIDEE(kjV).map(x=>`<li>${esc(x)}</li>`).join("")}
-function kjShow(){$("kjIdee").hidden=false;sfx("ding")}
+let kjN=0;
+function kjNew(){kjV=rnd(5,395)/100;kjN=0;$("kjGetal").textContent=nl(kjV);$("kjIdee").hidden=true;
+ $("kjIdee").innerHTML="";$("kjShow").textContent="Idee tonen"}
+function kjShow(){const alle=KJIDEE(kjV);if(kjN>=alle.length){$("kjShow").disabled=true;return}
+ $("kjIdee").hidden=false;$("kjIdee").insertAdjacentHTML("beforeend",`<li>${esc(alle[kjN])}</li>`);
+ kjN++;sfx("ding");$("kjShow").textContent=kjN>=alle.length?"Alle ideeën staan er":"Nog een idee";
+ if(kjN>=alle.length)$("kjShow").disabled=true}
 
 // ---------- Inpolderen
 const PLN=12;let plVeld=[],plBeurt=0,plDob=null,plNamen=["Groep 1","Groep 2"];
 function plNieuw(){plVeld=Array.from({length:PLN},()=>Array(PLN).fill(0));plBeurt=0;plDob=null;
  $("plDob").textContent="– × –";plTeken();plStand()}
 function plGooien(){plDob=[rnd(1,6),rnd(1,6)];$("plDob").textContent=`${plDob[0]} × ${plDob[1]}`;
- $("plSub").textContent=`${plNamen[plBeurt]}: klik linksboven waar de rechthoek van ${plDob[0]} bij ${plDob[1]} komt.`;sfx("ding")}
+ if(!plKan()){const t=[0,0];for(const r of plVeld)for(const v of r)if(v)t[v-1]++;
+  const w=t[0]===t[1]?"Gelijkspel!":`${plNamen[t[0]>t[1]?0:1]} heeft gewonnen.`;
+  $("plSub").textContent=`Deze rechthoek past nergens meer. ${w}`;plDob=null;$("plDob").textContent="– × –";sfx("mis");return}
+ $("plSub").textContent=`${plNamen[plBeurt]}: klik linksboven waar de rechthoek van ${plDob[0]} bij ${plDob[1]} komt. Dat zijn ${plDob[0]*plDob[1]} vakjes.`;sfx("ding")}
 function plPlaats(r,k){if(!plDob)return;
  let[h,b]=plDob;
  const past=(h,b)=>{if(r+h>PLN||k+b>PLN)return false;
@@ -804,13 +848,28 @@ function plTeken(){const sv=$("plSvg"),c=40;
  for(let r=0;r<PLN;r++)for(let k=0;k<PLN;k++){const v=plVeld[r][k];
   o+=`<rect x="${k*c}" y="${r*c}" width="${c}" height="${c}" fill="${v===1?"#1f4ed8":v===2?"#15803d":"#fff"}" fill-opacity="${v?".75":"1"}" stroke="#d7dced" stroke-width="1" data-r="${r}" data-k="${k}" style="cursor:pointer"/>`}
  sv.innerHTML=o;
- sv.onclick=e=>{const t=e.target;if(t.dataset&&t.dataset.r!==undefined)plPlaats(+t.dataset.r,+t.dataset.k)}}
+ sv.onclick=e=>{const t=e.target;if(t.dataset&&t.dataset.r!==undefined)plPlaats(+t.dataset.r,+t.dataset.k)};
+ sv.onmousemove=e=>{const t=e.target;if(!plDob||!t.dataset||t.dataset.r===undefined)return;plPreview(+t.dataset.r,+t.dataset.k)};
+ sv.onmouseleave=()=>{for(const r of sv.querySelectorAll(".vb"))r.classList.remove("vb","nee")}}
+function plMaat(r,k,h,b){if(r+h>PLN||k+b>PLN)return false;
+ for(let i=0;i<h;i++)for(let j=0;j<b;j++)if(plVeld[r+i][k+j])return false;return true}
+function plPreview(r,k){const sv=$("plSvg");for(const x of sv.querySelectorAll(".vb"))x.classList.remove("vb","nee");
+ let[h,b]=plDob,kan=plMaat(r,k,h,b);
+ if(!kan&&plMaat(r,k,b,h)){[h,b]=[b,h];kan=true}
+ for(let i=0;i<h;i++)for(let j=0;j<b;j++){if(r+i>=PLN||k+j>=PLN)continue;
+  const el=sv.querySelector(`rect[data-r="${r+i}"][data-k="${k+j}"]`);
+  if(el)el.classList.add("vb",...(kan?[]:["nee"]))}}
+function plKan(){if(!plDob)return true;const[h,b]=plDob;
+ for(let r=0;r<PLN;r++)for(let k=0;k<PLN;k++)if(plMaat(r,k,h,b)||plMaat(r,k,b,h))return true;return false}
 
 function tab(t){if(t!=="auto")stopRun();document.body.classList.add("playing");document.body.classList.toggle("autoOn",t==="auto");setTimeout(nextBtn,0);if(!headSet)setHead(GM[t][0],GM[t][1]);headSet=false;window.scrollTo(0,0);for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.t===t);for(const s of TABS)$("p-"+s).hidden=s!==t;if(t==="raad")raadDraw();if(t==="tafel")tafDraw();if(t==="polder"){if(!plVeld.length)plNieuw();else plTeken()}if(t==="keuze"&&!mcGoed)mcNew();if(t==="happer"&&!hpVak.length)hpNew();if(t==="kaartje")kjNew()}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.t)};
 $("mcNew").onclick=mcNew;$("mcSrt").onchange=mcNew;
+addEventListener("keydown",e=>{if($("p-keuze").hidden)return;
+ if(e.key>="1"&&e.key<="4"){const b=$("mcOpties").querySelectorAll("button")[+e.key-1];if(b&&!b.disabled)b.click()}
+ else if(e.key==="Enter"){mcNew()}});
 $("hpNew").onclick=()=>hpNew();$("hpShow").onclick=hpShow;
-$("kjNew").onclick=kjNew;$("kjShow").onclick=kjShow;
+$("kjNew").onclick=()=>{$("kjShow").disabled=false;kjNew()};$("kjShow").onclick=kjShow;
 $("plGooi").onclick=plGooien;$("plNieuw").onclick=plNieuw;
 $("plBeurt").onclick=()=>{plBeurt=1-plBeurt;plDob=null;$("plDob").textContent="– × –";$("plSub").textContent=`${plNamen[plBeurt]} is aan de beurt. Gooi de dobbelstenen.`};
 
@@ -1546,8 +1605,10 @@ function flitsPaar(gen){const ez=fGen(gen);const S=uniq(gen,3).sort((a,b)=>zwaar
  const k=uniq(gen,4).sort((x,y)=>zwaar(x)-zwaar(y));const F=k[0],S2=k[k.length-1];
  return(F&&S2&&F.a!==S2.a&&zwaar(S2)-zwaar(F)>=KLOOF)?[F,S2]:[null,S2||F]}
 const kolom=(lab,s,toon,cls)=>`<div class="kolom ${cls}"><span class="kLab">${lab}</span><div class="kSom">${toon?vol(s):zonder(s)}</div></div>`;
-function somHtml(f,s,toon){if(!PLUS||!f||!s)return (toon?`<div class="pop">${big(vol(s||f))}</div>`:big(zonder(s||f)));
- return `<div class="paar${toon?" pop":""}">${kolom("\u2605 basis",f,toon,"b")}${kolom("\u2605\u2605 plus",s,toon,"p")}</div>`}
+const FLITSWENK=`<p class="wenk">Schrijf het antwoord op je wisbordje. Balk leeg? Bordjes omhoog.</p>`;
+function somHtml(f,s,toon){const w=toon?"":FLITSWENK;
+ if(!PLUS||!f||!s)return (toon?`<div class="pop">${big(vol(s||f))}</div>`:big(zonder(s||f))+w);
+ return `<div class="paar${toon?" pop":""}">${kolom("\u2605 basis",f,toon,"b")}${kolom("\u2605\u2605 plus",s,toon,"p")}</div>`+w}
 
 // ---------- toetsenbord en presenter
 const curTab=()=>TABS.find(t=>!$("p-"+t).hidden);
