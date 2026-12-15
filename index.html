@@ -94,6 +94,7 @@ body:not(.playing) .top{min-height:calc(100vh - 64px)}body.playing .top{display:
 .pc p{margin:0;color:var(--mut);font-size:16px}
 .pc .go{font-size:19px;padding:10px 24px}
 .lesRij{display:flex;align-items:center;gap:10px;margin:0}
+.wkSoort{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:var(--rp);padding:2px 9px;background:var(--card)}
 .lesRij .arrow{width:34px;height:34px;padding:0;border-radius:50%;font-size:18px;line-height:1}
 .lesRij .kick2{margin:0}
 
@@ -166,6 +167,9 @@ p.bonus{display:table}
     <button class="nb" id="nMuur" aria-pressed="false">Bareka-muurtje</button>
     <button class="nb" id="nWeek" aria-pressed="false">Weekoverzicht</button>
     <button class="nb" id="nStand" aria-pressed="false">Standen &amp; seizoen</button>
+    <button class="nb" id="nBewaar">Gegevens bewaren</button>
+    <button class="nb" id="nTerug">Gegevens terugzetten</button>
+    <input type="file" id="nBestand" accept="application/json,.json" hidden>
     <button class="nb" id="nKaart" aria-pressed="false">Spelkaarten</button>
     <button class="nb" id="nUit" aria-pressed="false">Uitleg &amp; handleiding</button>
   </div></section>
@@ -467,12 +471,12 @@ const C={
 "Breukentafel":[B,"Les","Wisbordjes, spullen uit de klas","Zoek breuken in spullen uit de klas: een reep, een doos stiften, een raam. Zet een wisbordje met de breuk ernaast.",null,12],
 "Breukentafelrace":[B,"Automatiseren","Wisbordjes, timer","Haal de wisbordjes van de Breukentafel. Zet de klas ze binnen de tijd weer bij het goede voorwerp?",["tijd"],13],
 "Samen 1":[B,"Zelfstandig","Wisbordje","Teken een figuur, kleur een deel en schrijf de breuk erbij. Zoek een maatje met wie je samen precies 1 bent. Op het digibord: wisbordjesronde Aanvullen tot 1.",["quiz","compl"],16],
-"Breukenhapperen (1)":[B,"Zelfstandig","A4 vouwen","Vouw een happertje met 8 tekeningen: welk deel is gekleurd? Kraak elkaars code en los de opdracht op.",null,17],
+"Breukenhapperen (1)":[B,"Zelfstandig","een vel A4","Vouw een happertje met 8 tekeningen: welk deel is gekleurd? Kraak elkaars code en los de opdracht op.",null,17],
 "Wat hoort de patiënt?":[B,"Automatiseren","Digibord","De patiënt hoort maar een deel. Welk deel hoort hij níet? Aanvullen tot 1.",["pat","niet"],24],
 "Ordenrace breuken":[B,"Automatiseren","Digibord, wisbordje per groepje","Vervangt Breukenrace (1), (2) en (3). Het digibord toont 5 breuken. Welk groepje zet ze het snelst goed op volgorde?",["quiz","ordB"],26],
 "Wat kost het?":[B,"Les","Digibord, wisbordje","Een taart kost € 24. Wat betaal je voor ⅔ deel? En welke som hoort erbij?",["quiz","van"],28],
 "Wat antwoordt de patiënt?":[B,"Automatiseren","Digibord","De dokter noemt een getal, de patiënt antwoordt met ⅓ (of ¼, ⅕) daarvan. Ook in tweetallen.",["pat","van"],29],
-"Breukenhapperen (2)":[B,"Zelfstandig","A4 vouwen","Happertje met 'deel van'-opdrachten, zoals ⅔ van 12 snoepjes.",null,31],
+"Breukenhapperen (2)":[B,"Zelfstandig","een vel A4","Happertje met 'deel van'-opdrachten, zoals ⅔ van 12 snoepjes.",null,31],
 "Breukenmannetje":[B,"Les","Ruitjespapier, kleurpotloden","Teken een figuur van vierkantjes en halve vierkantjes in vier kleuren. Welk deel is rood, blauw, wit en bruin? Ruil met een maatje.",null,36],
 "Strokenbord":[B,"Les","Digibord","Vervangt strokenbord, breukenwaaier en breukenstokken (Weg van breuken, Families zoeken). Twaalf stroken; kleur delen en ontdek welke breuken even groot zijn.",["strook"],45],
 "Codenaam":[B,"Zelfstandig","Wisbordje","Tekening met breuk op de voorkant, dezelfde breuk met een andere naam achterop. Rondlopen en elkaars codenaam raden.",["quiz","gelijk"],48],
@@ -507,7 +511,7 @@ const C={
 "Multiple choice":[K,"Zelfstandig","Wisbordje","Maak een meerkeuzevraag bij een kommasom, met slimme foute antwoorden. Ruil met een maatje.",null,103],
 "Product schatten, komma plakken":[K,"Les","Wisbordje, digibord","Eerst schatten wat er ongeveer uitkomt, dan de komma op de goede plek zetten.",["quiz","plak"],104],
 "Komma's hangen, breuken vangen":[G,"Les","A4","Vouw een getallenlijn van 0 tot 1 en zet kommagetallen en breuken op de goede plek.",null,110],
-"Kommahapperen":[G,"Zelfstandig","A4 vouwen","Happertje: kommagetal op de flap, breuk eronder. In tweetallen spelen.",null,112],
+"Kommahapperen":[G,"Zelfstandig","een vel A4","Happertje: kommagetal op de flap, breuk eronder. In tweetallen spelen.",null,112],
 "Drie namen":[G,"Automatiseren","Digibord, wisbordje","Vervangt Tetterretet en Uit de rekken trekken. Het bord toont een breuk, kommagetal of procent; schrijf de andere twee namen op.",["quiz","omzet"],115],
 "Kortingsronde":[G,"Automatiseren","Digibord, wisbordje","Geen spel uit het boek: korting, nieuwe prijs en oude prijs uitrekenen.",["quiz","proc"],null],
 "Inpolderen":[H,"Les","Ruitjespapier, 2 dobbelstenen","Dobbel twee getallen en teken die rechthoek op ruitjespapier. Wie heeft na 10 minuten de grootste aaneengesloten rechthoek?",null,120],
@@ -963,16 +967,31 @@ const rng=s=>{const m=String(s).match(/\d+/g).map(Number);return[m[0],m[m.length
 // er een uit de automatiseerlijn van die week: iedereen blijft oefenen.
 const ZELFPOOL={[B]:["Samen 1","Codenaam","Breukenhapperen (1)","Breukenhapperen (2)"],
  [K]:["Mijn kommagetal","Kommasnelweg","Dicht-dichter-dichtst","Multiple choice","Kommahapperen"],
- [G]:["Kommahapperen","Multiple choice","Codenaam"],[H]:["Tafelbingo","Multiple choice"]};
+ [G]:["Kommahapperen","Samen 1","Multiple choice","Codenaam"],
+ [H]:["Tafelbingo","Dicht-dichter-dichtst","Multiple choice","Codenaam"]};
 const ZELFALG=["Tafelbingo","Multiple choice","Codenaam"];
 function weekSpel(lw){const w=A[lw-1];const nm=w&&w[2];return nm&&C[nm]?nm:null}
 // digibordspellen om te automatiseren, per domein; zo is het niet elke dag hetzelfde spel
 const AUTOPOOL=(()=>{const m={};for(const k in C){const r=C[k];if(r[1]==="Automatiseren"&&r[4]){(m[r[0]]=m[r[0]]||[]).push(k)}}return m})();
 function spelVoor(lw,n){const ws=weekSpel(lw);if(!ws)return null;const dom=C[ws][0];
  const rij=[ws,...(AUTOPOOL[dom]||[]).filter(x=>x!==ws)];return rij[n%rij.length]}
-function zelfVoor(lw,n,spel){const ws=weekSpel(lw),dom=ws?C[ws][0]:null;
- let k=(dom&&ZELFPOOL[dom]||ZELFALG).filter(x=>C[x]&&x!==spel);
- return k.length?k[n%k.length]:null}
+// Eén keer per sessie een eerlijke verdeling maken: steeds het spel dat tot nu toe
+// het minst aan de beurt is geweest. Zo komt geen spel er twintig keer vaker uit.
+let ZELFMAP=null;
+function zelfKand(lw,spel){const ws=weekSpel(lw),dom=ws?C[ws][0]:null;
+ return (dom&&ZELFPOOL[dom]||ZELFALG).filter(x=>C[x]&&x!==spel)}
+function zelfBouw(){const m={},tel={};
+ for(let b=1;b<=9;b++)for(let l=1;l<=18;l++){if(l===13)continue;
+  const lw=(b-1)*4+Math.ceil(l/5),al=A[lw-1];if(!al)continue;
+  const rij=L.filter(x=>x[0]===b),uit=[];
+  let k=zelfKand(lw,null);if(!k.length)continue;
+  let beste=k[0],min=Infinity;
+  for(const x of k){const t=tel[x]||0;if(t<min){min=t;beste=x}}
+  tel[beste]=(tel[beste]||0)+1;m[b*100+l]=beste}
+ return m}
+function zelfVoor(lw,n,spel,b){if(!ZELFMAP)ZELFMAP=zelfBouw();
+ const g=ZELFMAP[(b||1)*100+n];if(g&&g!==spel)return g;
+ const k=zelfKand(lw,spel);return k.length?k[n%k.length]:null}
 function planVoor(b,n){const E=L.filter(x=>x[0]===b);const inR=(x,a,z)=>{const[p,q]=rng(x[1]);return q>=a&&p<=z};const isDoen=x=>{const[p0,q0]=rng(x[1]);return p0===13&&q0===13};let en=E.filter(x=>inR(x,n,n)),soort="";
  if(!en.length){if(n%5===0&&n<20){en=E.filter(x=>inR(x,n-4,n-1)&&!isDoen(x));soort="Test jezelf"}else if(n===13||n===14){en=E.filter(x=>inR(x,1,12));soort=n===13?"Doen-les":"Klaar voor de toets"}else if(n>=16&&n<=18){const w=n-15;en=E.filter(x=>inR(x,w*5-4,w*5-1)&&!isDoen(x));soort=`Herhalen week ${w}`}else if(n>=19){soort="Toets"}}
  if(!en.length&&n<19&&!soort){const wk=Math.ceil(n/5);const prev=E.filter(x=>{const[q1,q2]=rng(x[1]);return Math.ceil(q1/5)===wk&&q2<n});if(prev.length)en=[prev[prev.length-1]]}
@@ -982,9 +1001,11 @@ function planVoor(b,n){const E=L.filter(x=>x[0]===b);const inR=(x,a,z)=>{const[p
  if(entry&&n<19){const ca=[...entry[4],...entry[3]];spel=ca.find(playable)||ca[0]||null;zelf=entry[5].find(x=>x!==spel)||[...entry[3],...entry[4]].find(x=>x!==spel&&C[x]&&C[x][1]==="Zelfstandig")||null}
  const lw=(b-1)*4+Math.ceil(n/5),al=A[lw-1][1].find(x=>x[0]===n)||A[lw-1][1][0];
  const doen=n===13;
- if(n<19&&!doen){if(!spel)spel=spelVoor(lw,n);if(!zelf)zelf=zelfVoor(lw,n,spel)}
- const doel=entry?entry[2]:(soort==="Toets"?"Laten zien wat je in het vorige blok hebt geleerd":soort);
- return{b,n,lw,al,entry,spel,zelf,doel}}
+ if(n<19&&!doen){if(!spel)spel=spelVoor(lw,n);if(!zelf)zelf=zelfVoor(lw,n,spel,b)}
+ let doel=entry?entry[2]:(soort==="Toets"?"Laten zien wat je in het vorige blok hebt geleerd":soort);
+ const mv=doel.match(/^(Doen-les|Test jezelf|Klaar voor de toets|Herhalen|Toets)\s*:\s*(.+)$/);
+ if(mv){if(!soort)soort=mv[1];doel=mv[2].replace(/^./,c=>c.toUpperCase())}
+ return{b,n,lw,al,entry,spel,zelf,doel,soort}}
 function startSpel(n,entry){cur=entry||null;setHead(n,kort(C[n][3]));lastMode="home";document.body.classList.add("uitLes");if(C[n][4])open(C[n][4])}
 const kort=s=>String(s).replace(/^(Vervangt[^.]*\.|Versie zonder kist\.|Geen spel uit het boek:)\s*/,"").replace(/\s*Nodig:[^.]*\.?\s*$/i,"");
 let OPEN=0,voetOpen=false,datumOk=false;
@@ -1118,6 +1139,21 @@ const _renderDay2=renderDay;renderDay=function(){_renderDay2();
    bar.innerHTML=`<span>Blok ${bb} · week ${wkk}/4</span><span class="dim">${esc(stand)}</span><em>${voetOpen?"verberg":"toon"}</em>`;
    bar.setAttribute("aria-expanded",voetOpen?"true":"false");
    bar.onclick=()=>{voetOpen=!voetOpen;renderDay()};wrap.hidden=!voetOpen}}};
+// Alles wat de app van de klas weet in één bestandje, voor als de browser wordt gewist
+function gegevensUit(){const o={app:"Rekenritme",versie:1,gemaakt:new Date().toISOString()};
+ for(const k of SLEUTELS){const v=store.get(k);if(v!==null&&v!==undefined)o[k]=v}return o}
+$("nBewaar").onclick=async()=>{const d=new Date().toISOString().slice(0,10);
+ const w=await bewaarBestand(`Rekenritme gegevens ${d}.json`,JSON.stringify(gegevensUit(),null,1),"application/json");
+ syncMeld(w?"Gegevens bewaard":"Opslaan lukte niet",!!w)};
+$("nTerug").onclick=()=>$("nBestand").click();
+$("nBestand").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{try{const o=JSON.parse(r.result);
+   if(!o||o.app!=="Rekenritme")throw 0;
+   let k2=0;for(const k of SLEUTELS)if(o[k]!==undefined){store.set(k,o[k]);k2++}
+   syncMeld(k2+" onderdelen teruggezet",true);setTimeout(()=>location.reload(),900)}
+  catch(err){syncMeld("Dat is geen bewaarbestand van Rekenritme",false)}};
+ r.readAsText(f);e.target.value=""};
 $("nStand").onclick=()=>{voetOpen=!voetOpen;$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);$("nStand").setAttribute("aria-pressed",voetOpen?"true":"false");setMode("home");
  if(voetOpen)setTimeout(()=>{const w=document.querySelector("#vHome .homeFoot");if(w)w.scrollIntoView({behavior:"smooth",block:"start"})},60)};
 // spel automatisch aan bij de start van een les
@@ -1314,7 +1350,18 @@ const BANK={"t|2,5,10":[[{q:"2 × 5",a:"10"},{q:"5 × 6",a:"30"}],[{q:"10 × 2",
 "af3|":[[{q:"2,4 ≈ … (heel getal)",a:"2"},{q:"7,6 ≈ … (heel getal)",a:"8"}],[{q:"3,1 ≈ … (heel getal)",a:"3"},{q:"8,5 ≈ … (heel getal)",a:"9"}],[{q:"1,29 ≈ … (heel getal)",a:"1"},{q:"7,62 ≈ … (heel getal)",a:"8"}],[{q:"5,5 ≈ … (heel getal)",a:"6"},{q:"9,5 ≈ … (heel getal)",a:"10"}],[{q:"4,8 ≈ … (heel getal)",a:"5"},{q:"11,5 ≈ … (heel getal)",a:"12"}],[{q:"7,2 ≈ … (heel getal)",a:"7"},{q:"2,49 ≈ … (heel getal)",a:"2"}],[{q:"12,5 ≈ … (heel getal)",a:"13"},{q:"8,75 ≈ … (heel getal)",a:"9"}],[{q:"9,9 ≈ … (heel getal)",a:"10"},{q:"10,5 ≈ … (heel getal)",a:"11"}]],
 "h1|":[[{q:"4/2 = …",a:"2"},{q:"12/3 = …",a:"4"}],[{q:"6/2 = …",a:"3"},{q:"20/4 = …",a:"5"}],[{q:"6/3 = …",a:"2"},{q:"30/5 = …",a:"6"}],[{q:"8/2 = …",a:"4"},{q:"30/6 = …",a:"5"}],[{q:"12/4 = …",a:"3"},{q:"42/7 = …",a:"6"}],[{q:"10/5 = …",a:"2"},{q:"32/8 = …",a:"4"}],[{q:"15/3 = …",a:"5"},{q:"48/8 = …",a:"6"}],[{q:"16/4 = …",a:"4"},{q:"36/6 = …",a:"6"}]],
 "h2|":[[{q:"3/2 = …",a:"1 1/2"},{q:"17/5 = …",a:"3 2/5"}],[{q:"5/2 = …",a:"2 1/2"},{q:"17/6 = …",a:"2 5/6"}],[{q:"7/4 = …",a:"1 3/4"},{q:"31/7 = …",a:"4 3/7"}],[{q:"11/3 = …",a:"3 2/3"},{q:"21/8 = …",a:"2 5/8"}],[{q:"9/4 = …",a:"2 1/4"},{q:"27/7 = …",a:"3 6/7"}],[{q:"7/5 = …",a:"1 2/5"},{q:"29/6 = …",a:"4 5/6"}],[{q:"15/4 = …",a:"3 3/4"},{q:"18/7 = …",a:"2 4/7"}],[{q:"7/3 = …",a:"2 1/3"},{q:"39/8 = …",a:"4 7/8"}]],
-"h3|":[[{q:"1 1/2 = …/2",a:"3/2"},{q:"3 2/5 = …/5",a:"17/5"}],[{q:"2 1/2 = …/2",a:"5/2"},{q:"2 5/6 = …/6",a:"17/6"}],[{q:"1 3/4 = …/4",a:"7/4"},{q:"4 3/7 = …/7",a:"31/7"}],[{q:"3 2/3 = …/3",a:"11/3"},{q:"2 5/8 = …/8",a:"21/8"}],[{q:"2 1/4 = …/4",a:"9/4"},{q:"3 6/7 = …/7",a:"27/7"}],[{q:"1 2/5 = …/5",a:"7/5"},{q:"4 5/6 = …/6",a:"29/6"}],[{q:"3 3/4 = …/4",a:"15/4"},{q:"2 4/7 = …/7",a:"18/7"}],[{q:"2 1/3 = …/3",a:"7/3"},{q:"4 7/8 = …/8",a:"39/8"}]]};
+"h3|":[[{q:"1 1/2 = …/2",a:"3/2"},{q:"3 2/5 = …/5",a:"17/5"}],[{q:"2 1/2 = …/2",a:"5/2"},{q:"2 5/6 = …/6",a:"17/6"}],[{q:"1 3/4 = …/4",a:"7/4"},{q:"4 3/7 = …/7",a:"31/7"}],[{q:"3 2/3 = …/3",a:"11/3"},{q:"2 5/8 = …/8",a:"21/8"}],[{q:"2 1/4 = …/4",a:"9/4"},{q:"3 6/7 = …/7",a:"27/7"}],[{q:"1 2/5 = …/5",a:"7/5"},{q:"4 5/6 = …/6",a:"29/6"}],[{q:"3 3/4 = …/4",a:"15/4"},{q:"2 4/7 = …/7",a:"18/7"}],[{q:"2 1/3 = …/3",a:"7/3"},{q:"4 7/8 = …/8",a:"39/8"}]],
+"x1|":[[{q:"7 × 10",a:"70"},{q:"45 × 100",a:"4.500"}],[{q:"23 × 10",a:"230"},{q:"68 × 100",a:"6.800"}],[{q:"9 × 100",a:"900"},{q:"126 × 100",a:"12.600"}],[{q:"54 × 10",a:"540"},{q:"7 × 1.000",a:"7.000"}],[{q:"86 × 10",a:"860"},{q:"230 × 100",a:"23.000"}],[{q:"12 × 100",a:"1.200"},{q:"45 × 1.000",a:"45.000"}],[{q:"305 × 10",a:"3.050"},{q:"89 × 1.000",a:"89.000"}],[{q:"60 × 100",a:"6.000"},{q:"174 × 1.000",a:"174.000"}]],
+"x3|":[[{q:"0,4 × 10",a:"4"},{q:"0,25 × 100",a:"25"}],[{q:"1,6 × 10",a:"16"},{q:"0,78 × 100",a:"78"}],[{q:"0,9 × 100",a:"90"},{q:"1,25 × 100",a:"125"}],[{q:"2,3 × 10",a:"23"},{q:"0,06 × 1.000",a:"60"}],[{q:"7,5 × 10",a:"75"},{q:"0,34 × 1.000",a:"340"}],[{q:"0,8 × 100",a:"80"},{q:"2,05 × 100",a:"205"}],[{q:"12,5 × 10",a:"125"},{q:"0,99 × 1.000",a:"990"}],[{q:"3,6 × 100",a:"360"},{q:"0,07 × 1.000",a:"70"}]],
+"x4|":[[{q:"80 : 10",a:"8"},{q:"450 : 100",a:"4,5"}],[{q:"35 : 10",a:"3,5"},{q:"1.200 : 100",a:"12"}],[{q:"7,2 : 10",a:"0,72"},{q:"90 : 100",a:"0,9"}],[{q:"640 : 10",a:"64"},{q:"2.500 : 100",a:"25"}],[{q:"9 : 10",a:"0,9"},{q:"4,5 : 100",a:"0,045"}],[{q:"125 : 10",a:"12,5"},{q:"760 : 100",a:"7,6"}],[{q:"3,6 : 10",a:"0,36"},{q:"1.850 : 100",a:"18,5"}],[{q:"250 : 10",a:"25"},{q:"9,9 : 100",a:"0,099"}]],
+"o1|":[[{q:"12 + 15",a:"27"},{q:"37 + 48",a:"85"}],[{q:"23 + 14",a:"37"},{q:"46 + 39",a:"85"}],[{q:"31 + 22",a:"53"},{q:"58 + 27",a:"85"}],[{q:"16 + 33",a:"49"},{q:"44 + 49",a:"93"}],[{q:"25 + 21",a:"46"},{q:"67 + 28",a:"95"}],[{q:"42 + 17",a:"59"},{q:"39 + 56",a:"95"}],[{q:"34 + 25",a:"59"},{q:"48 + 47",a:"95"}],[{q:"18 + 41",a:"59"},{q:"57 + 36",a:"93"}]],
+"o2|":[[{q:"45 − 12",a:"33"},{q:"72 − 48",a:"24"}],[{q:"58 − 23",a:"35"},{q:"84 − 37",a:"47"}],[{q:"67 − 31",a:"36"},{q:"91 − 56",a:"35"}],[{q:"39 − 14",a:"25"},{q:"76 − 49",a:"27"}],[{q:"52 − 26",a:"26"},{q:"83 − 45",a:"38"}],[{q:"64 − 19",a:"45"},{q:"95 − 67",a:"28"}],[{q:"48 − 33",a:"15"},{q:"71 − 38",a:"33"}],[{q:"75 − 22",a:"53"},{q:"92 − 58",a:"34"}]],
+"o3|":[[{q:"40 + … = 100",a:"60"},{q:"370 + … = 1.000",a:"630"}],[{q:"25 + … = 100",a:"75"},{q:"480 + … = 1.000",a:"520"}],[{q:"65 + … = 100",a:"35"},{q:"240 + … = 1.000",a:"760"}],[{q:"18 + … = 100",a:"82"},{q:"650 + … = 1.000",a:"350"}],[{q:"72 + … = 100",a:"28"},{q:"830 + … = 1.000",a:"170"}],[{q:"37 + … = 100",a:"63"},{q:"160 + … = 1.000",a:"840"}],[{q:"84 + … = 100",a:"16"},{q:"590 + … = 1.000",a:"410"}],[{q:"56 + … = 100",a:"44"},{q:"720 + … = 1.000",a:"280"}]],
+"k3|":[[{q:"1,2 + 0,05",a:"1,25"},{q:"3,7 + 0,48",a:"4,18"}],[{q:"2 + 0,25",a:"2,25"},{q:"1,6 + 0,79",a:"2,39"}],[{q:"3,4 − 0,4",a:"3"},{q:"3,13 − 0,63",a:"2,5"}],[{q:"1,5 + 0,5",a:"2"},{q:"3,8 + 0,95",a:"4,75"}],[{q:"2,6 − 0,1",a:"2,5"},{q:"2,37 − 0,47",a:"1,9"}],[{q:"4 + 0,75",a:"4,75"},{q:"2,7 + 0,88",a:"3,58"}],[{q:"2 − 0,2",a:"1,8"},{q:"4,14 − 0,54",a:"3,6"}],[{q:"3,5 + 0,25",a:"3,75"},{q:"2,9 + 0,66",a:"3,56"}]],
+"v3|":[[{q:"het dubbele van 1,5 = …",a:"3"},{q:"het dubbele van 3,7 = …",a:"7,4"}],[{q:"de helft van 5 = …",a:"2,5"},{q:"de helft van 9,2 = …",a:"4,6"}],[{q:"het dubbele van 2 = …",a:"4"},{q:"het dubbele van 8,5 = …",a:"17"}],[{q:"de helft van 7 = …",a:"3,5"},{q:"de helft van 12,6 = …",a:"6,3"}],[{q:"het dubbele van 4 = …",a:"8"},{q:"het dubbele van 7,4 = …",a:"14,8"}],[{q:"de helft van 9 = …",a:"4,5"},{q:"de helft van 18,4 = …",a:"9,2"}],[{q:"het dubbele van 3 = …",a:"6"},{q:"het dubbele van 5,8 = …",a:"11,6"}],[{q:"de helft van 11 = …",a:"5,5"},{q:"de helft van 13,8 = …",a:"6,9"}]],
+"ta|":[[{q:"6 × … = 18",a:"3"},{q:"7 × … = 56",a:"8"}],[{q:"6 × … = 30",a:"5"},{q:"8 × … = 56",a:"7"}],[{q:"7 × … = 28",a:"4"},{q:"9 × … = 72",a:"8"}],[{q:"6 × … = 42",a:"7"},{q:"8 × … = 72",a:"9"}],[{q:"8 × … = 24",a:"3"},{q:"7 × … = 63",a:"9"}],[{q:"7 × … = 42",a:"6"},{q:"9 × … = 63",a:"7"}],[{q:"6 × … = 54",a:"9"},{q:"8 × … = 64",a:"8"}],[{q:"9 × … = 36",a:"4"},{q:"9 × … = 81",a:"9"}]],
+"ti3|":[[{q:"75 min = …",a:"1 uur en 15 min"},{q:"135 min = …",a:"2 uur en 15 min"}],[{q:"90 sec = …",a:"1 min en 30 sec"},{q:"145 sec = …",a:"2 min en 25 sec"}],[{q:"100 min = …",a:"1 uur en 40 min"},{q:"168 min = …",a:"2 uur en 48 min"}],[{q:"80 sec = …",a:"1 min en 20 sec"},{q:"195 sec = …",a:"3 min en 15 sec"}],[{q:"65 min = …",a:"1 uur en 5 min"},{q:"152 min = …",a:"2 uur en 32 min"}],[{q:"110 sec = …",a:"1 min en 50 sec"},{q:"187 sec = …",a:"3 min en 7 sec"}],[{q:"95 min = …",a:"1 uur en 35 min"},{q:"174 min = …",a:"2 uur en 54 min"}],[{q:"125 sec = …",a:"2 min en 5 sec"},{q:"199 sec = …",a:"3 min en 19 sec"}]],
+"gn|":[[{q:"1/2 en 1/3 → …",a:"3/6 en 2/6"},{q:"2/3 en 3/4 → …",a:"8/12 en 9/12"}],[{q:"1/2 en 1/4 → …",a:"2/4 en 1/4"},{q:"3/4 en 2/6 → …",a:"9/12 en 4/12"}],[{q:"1/3 en 1/6 → …",a:"2/6 en 1/6"},{q:"2/5 en 3/4 → …",a:"8/20 en 15/20"}],[{q:"2/3 en 1/2 → …",a:"4/6 en 3/6"},{q:"5/6 en 3/8 → …",a:"20/24 en 9/24"}],[{q:"1/4 en 1/6 → …",a:"3/12 en 2/12"},{q:"3/4 en 5/6 → …",a:"9/12 en 10/12"}],[{q:"1/2 en 2/5 → …",a:"5/10 en 4/10"},{q:"2/3 en 5/8 → …",a:"16/24 en 15/24"}],[{q:"1/3 en 1/4 → …",a:"4/12 en 3/12"},{q:"4/5 en 3/6 → …",a:"24/30 en 15/30"}],[{q:"3/4 en 1/3 → …",a:"9/12 en 4/12"},{q:"5/8 en 2/3 → …",a:"15/24 en 16/24"}]]};
 const bankKey=gen=>gen&&gen.fam?gen.fam+"|"+(Array.isArray(gen.par)?gen.par.join(","):""):null;
 function bankParen(gen,n){const k=bankKey(gen),b=k&&BANK[k];if(!b)return null;
  const uit=[];for(let i=0;i<n;i++){const pr=b[i%b.length];const gp=feitGat(pr[0],pr[1]);
@@ -1488,7 +1535,7 @@ function weekLessen(){const[b,n]=dagBL();const w=Math.ceil(n/5),eerste=(w-1)*5+1
  return{b,w,out}}
 function wkGroep(out){const g=[];
  for(const o of out){const vorig=g[g.length-1];
-  const zelfde=vorig&&(vorig.p.doel||vorig.p.al[1])===(o.p.doel||o.p.al[1])&&vorig.p.spel===o.p.spel&&vorig.p.zelf===o.p.zelf;
+  const zelfde=vorig&&(vorig.p.doel||vorig.p.al[1])===(o.p.doel||o.p.al[1])&&vorig.p.soort===o.p.soort&&vorig.p.spel===o.p.spel&&vorig.p.zelf===o.p.zelf;
   if(zelfde){vorig.tot=o.n;vorig.lab=`Les ${vorig.van}\u2013${o.n}`}
   else g.push({p:o.p,van:o.n,tot:o.n,lab:`Les ${o.n}`})}
  return g}
@@ -1501,22 +1548,22 @@ async function bewaarBestand(naam,inhoud,type){
  return null}
 function weekNodig(out){const s=new Set();
  out.forEach(o=>[o.p.spel,o.p.zelf].forEach(n=>{const r=n&&C[n];if(r&&r[2])String(r[2]).split(/,\s*/).forEach(x=>{x=x.trim().toLowerCase();if(x)s.add(x)})}));
- const a=[...s];return a.length?a.join(", ").replace(/^./,c=>c.toUpperCase())+".":"Niets bijzonders."}
+ const a=[...s].sort();return a.length?a.join(", ").replace(/^./,c=>c.toUpperCase())+".":"Niets bijzonders."}
 function weekView(){const{b,w,out}=weekLessen();
  $("wkKick").textContent=`Blok ${b} · week ${w} · les ${out[0].n} t/m ${out[out.length-1].n} · uitgedraaid op ${datumTekst(vandaagStr())}`;
- $("wkTitel").textContent=A[out[0].p.lw-1][0];
+ $("wkTitel").textContent="Automatiseren: "+A[out[0].p.lw-1][0].replace(/^./,c=>c.toLowerCase());
  $("weekBody").innerHTML=`<p class="mtext">Vijf lessen op een rij: wat er geflitst wordt en welk spel erbij hoort. Print het en leg het in je dagklapper.</p>
  <p class="mtext nodig"><b>Nodig deze week:</b> ${esc(weekNodig(out))}</p>
  <div class="row"><button class="go" id="wkDown">Download om te printen</button><button id="wkCopy">Kopieer als tekst</button><span id="wkMeld" class="mtext"></span></div>
  <div class="wkLijst">${wkGroep(out).map(o=>{const p=o.p;
-  return `<div class="wkLes"><div class="wkKop"><b>${esc(o.lab)}</b><span>${esc(p.doel||p.al[1])}</span></div>
+  return `<div class="wkLes"><div class="wkKop"><b>${esc(o.lab)}</b>${p.soort?`<em class="wkSoort">${esc(p.soort)}</em>`:""}<span>${esc(p.doel||p.al[1])}</span></div>
   <ol class="wkR"><li><em>10 min</em> ${esc(p.al[1])} · ${esc(wvName(p.al[3]))}</li>
-  <li><em>± 15 min</em> ${p.spel?esc(p.spel):"geen spel · werk uit de methode"}</li>
-  <li><em>± 20 min</em> ${p.zelf?esc(p.zelf):"werk uit het werkboek"}</li></ol></div>`}).join("")}</div>`;
+  <li><em>± 15 min</em> ${p.spel?esc(p.spel):(p.n===13?"Doen-les uit het boek":"Werk uit de methode")}</li>
+  <li><em>± 20 min</em> ${p.zelf?esc(p.zelf):"Werk uit het werkboek"}</li></ol></div>`}).join("")}</div>`;
  $("wkDown").onclick=weekDownload;$("wkCopy").onclick=weekKopie}
 function weekTekst(){const{b,w,out}=weekLessen();
- return `Rekenen groep 8 · blok ${b} week ${w} · ${A[out[0].p.lw-1][0]}\n\n`+out.map(o=>{const p=o.p;
-  return `Les ${o.n} — ${p.doel||p.al[1]}\n  10 min: ${p.al[1]} (${wvName(p.al[3])})\n  ~15 min: ${p.spel||"geen spel"}\n  ~20 min: ${p.zelf||"werkboek"}\n`}).join("\n")}
+ return `Rekenen groep 8 · blok ${b} week ${w} · automatiseren: ${A[out[0].p.lw-1][0].toLowerCase()}\n\n`+out.map(o=>{const p=o.p;
+  return `Les ${o.n}${p.soort?" ("+p.soort+")":""} — ${p.doel||p.al[1]}\n  10 min: ${p.al[1]} (${wvName(p.al[3])})\n  ~15 min: ${p.spel||"werk uit de methode"}\n  ~20 min: ${p.zelf||"werkboek"}\n`}).join("\n")}
 function weekKopie(){try{navigator.clipboard.writeText(weekTekst()).then(()=>{$("wkMeld").textContent="Gekopieerd. Plak het in Word en print het.";sfx("ding")},()=>{$("wkMeld").textContent="Kopiëren lukte niet."})}catch(e){$("wkMeld").textContent="Kopiëren lukte niet."}}
 async function weekDownload(){const{b,w,out}=weekLessen();
  const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Rekenen groep 8 - blok ${b} week ${w}</title>
