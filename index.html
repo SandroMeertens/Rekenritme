@@ -317,6 +317,18 @@ body.scoreOn main{padding-bottom:120px}
 .mid{font-size:clamp(40px,8vw,96px)}
 .red{color:var(--red)}
 .sub{text-align:center;font-size:clamp(18px,2.4vw,26px);color:var(--mut);min-height:1.5em;margin:0}
+.telPad{display:block;width:100%;max-width:980px;margin:6px auto 0;height:clamp(70px,11vh,130px)}
+.telPad.leeg{display:none}
+.telKaart{position:relative;display:grid;place-items:center;margin:6px auto 0;padding:10px 46px;border-radius:var(--r3);
+ background:linear-gradient(180deg,#fff,var(--card2));border:2px solid var(--line);box-shadow:var(--s2);width:fit-content;min-width:min(60vw,420px)}
+.telKaart.heel{border-color:var(--grn);background:linear-gradient(180deg,#fff,#eaf7ef)}
+.telKaart.heel .big{color:#15803d}
+.telKaart.vraag{border-style:dashed;border-color:var(--yel);background:var(--card)}
+.telKaart.vraag .big{color:var(--yel)}
+.telKaart .big{margin:0}
+.telHeel{color:#15803d}
+.klop{animation:telKlop .3s ease-out}
+@keyframes telKlop{from{transform:scale(.94)}to{transform:scale(1)}}
 .trail{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0;color:var(--mut);font-size:20px}
 .trail span{background:var(--blue2);border-radius:var(--r1);padding:2px 10px}
 .center{justify-content:center;margin-top:12px}
@@ -388,10 +400,10 @@ body.scoreOn main{padding-bottom:120px}
       <label><input type="checkbox" id="tTerug" style="width:auto;min-height:0"> terugtellen</label>
       <button id="tReset">Opnieuw</button>
     </div></details>
-    <div class="big" id="tBig">0</div>
+    <svg class="telPad" id="tPad" viewBox="0 0 1000 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div class="telKaart" id="tKaart"><div class="big" id="tBig">0</div></div>
     <p class="sub" id="tSub"></p>
     <div class="row center"><button id="tHide">Volgende verbergen</button><button class="go" id="tNext">Volgende</button></div>
-    <div class="trail" id="tTrail"></div>
     
   </section>
 
@@ -902,9 +914,28 @@ const toK=s=>Math.round(parseFloat(String(s).replace(",","."))*10000);
 const fmtK=(k,d)=>(k/10000).toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:Math.max(d,4)});
 let tv=0,ts=2500,td=2,thide=false,trail=[];
 function telReset(){tv=toK($("tStart").value)||0;ts=toK($("tStep").value)||0;td=Math.max(dec($("tStart").value),dec($("tStep").value));trail=[];telDraw(true)}
-function telTrail(){$("tTrail").innerHTML=trail.slice(-6).map(k=>`<span>${fmtK(k,td)}</span>`).join("")}
-function telDraw(first){$("tBig").textContent=fmtK(tv,td);const heel=tv%10000===0&&!first;$("tBig").classList.toggle("red",heel);$("tSub").textContent=heel?"Heel getal!":first?`Startgetal. Tel door met sprongen van ${$("tStep").value}.`:"";telTrail()}
-$("tNext").onclick=()=>{if(thide&&$("tBig").textContent==="?"){telDraw();return}trail.push(tv);tv+=$("tTerug").checked?-ts:ts;if(thide){$("tBig").textContent="?";$("tBig").classList.remove("red");$("tSub").textContent="Wat is het volgende getal? Klik om te controleren.";telTrail()}else telDraw()};
+// het sprongenpad: waar we vandaan komen, met de sprong op de boog
+function telTrail(){const sv=$("tPad"),xs=trail.slice(-5),m=xs.length;
+ if(!m){sv.innerHTML="";sv.classList.add("leeg");return}
+ sv.classList.remove("leeg");
+ const stap=$("tStep").value,terug=$("tTerug").checked,W=1000,links=70,rechts=930;
+ const sp=m>1?(rechts-links)/(m-1):0;
+ let o=`<defs><marker id="pijlp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--line)"/></marker></defs>`;
+ for(let i=0;i<m;i++){
+  const x=m>1?links+i*sp:W/2, heel=xs[i]%10000===0;
+  if(i<m-1){const x2=links+(i+1)*sp,mx=(x+x2)/2;
+   o+=`<path d="M${x+30} 86 Q${mx} 20 ${x2-30} 86" fill="none" stroke="var(--line)" stroke-width="3" marker-end="url(#pijlp)"/>`;
+   o+=`<text x="${mx}" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="var(--mut)">${terug?"\u2212":"+"}${esc(stap)}</text>`}
+  o+=`<rect x="${x-46}" y="86" width="92" height="38" rx="19" fill="${heel?"var(--grn)":"var(--card2)"}" opacity="${heel?".18":"1"}"/>`;
+  o+=`<text x="${x}" y="112" text-anchor="middle" font-size="24" font-weight="700" fill="${heel?"#15803d":"var(--mut)"}">${fmtK(xs[i],td)}</text>`}
+ sv.innerHTML=o}
+function telDraw(first){$("tBig").textContent=fmtK(tv,td);const heel=tv%10000===0&&!first;
+ $("tBig").classList.toggle("red",heel);
+ const k=$("tKaart");k.classList.toggle("heel",heel);k.classList.remove("vraag");
+ k.classList.remove("klop");void k.offsetWidth;k.classList.add("klop");
+ $("tSub").innerHTML=heel?`<b class="telHeel">Heel getal! Ga zitten.</b>`:first?`Startgetal. Tel door met sprongen van ${esc($("tStep").value)}.`:`Volgende sprong: ${$("tTerug").checked?"\u2212":"+"}${esc($("tStep").value)}`;
+ telTrail()}
+$("tNext").onclick=()=>{if(thide&&$("tBig").textContent==="?"){telDraw();return}trail.push(tv);tv+=$("tTerug").checked?-ts:ts;if(thide){$("tBig").textContent="?";$("tBig").classList.remove("red");$("tKaart").classList.remove("heel");$("tKaart").classList.add("vraag");$("tSub").textContent="Wat is het volgende getal? Klik om te controleren.";telTrail()}else telDraw()};
 $("tHide").onclick=()=>{thide=!thide;$("tHide").textContent=thide?"Volgende laten zien":"Volgende verbergen"};
 $("tReset").onclick=telReset;for(const id of["tStart","tStep"])$(id).onchange=telReset;telReset();
 
