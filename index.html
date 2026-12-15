@@ -94,6 +94,22 @@ body:not(.playing) .top{min-height:calc(100vh - 64px)}body.playing .top{display:
 .pc p{margin:0;color:var(--mut);font-size:16px}
 .pc .go{font-size:19px;padding:10px 24px}
 .lesRij{display:flex;align-items:center;gap:10px;margin:0}
+.plVeld{display:flex;justify-content:center;margin:12px 0}
+.plVeld svg{width:min(62vh,min(100%,520px));height:auto}
+.mcKn{font-size:clamp(22px,2.6vw,34px);font-weight:700;padding:16px 10px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);box-shadow:var(--s1);cursor:pointer;min-height:76px}
+.mcKn:hover{border-color:var(--sh)}
+.mcKn.mcOk{background:#eaf7ef;border-color:var(--grn);color:#14532d}
+.mcKn.mcMis{background:#fdecec;border-color:var(--red);color:#7f1d1d}
+#hpKies .mcKn{min-height:62px;font-size:clamp(20px,2.2vw,28px)}
+#hpOpdr{font-size:clamp(34px,5vw,76px);display:flex;align-items:center;justify-content:center;gap:.25em;flex-wrap:wrap;min-height:1.2em}
+#hpOpdr .fr{font-size:.7em}
+.regels{margin:4px 0 14px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);box-shadow:var(--s1);max-width:62ch}
+.regels h3{margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.regels ol{margin:0 0 10px;padding-left:22px}
+.regels li{margin:3px 0;font-size:16px}
+.regels p{margin:3px 0;font-size:15px;color:var(--mut)}
+.regels p b{color:var(--ink)}
+body.autoOn .regels{display:none}
 .wkSoort{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:var(--rp);padding:2px 9px;background:var(--card)}
 .lesRij .arrow{width:34px;height:34px;padding:0;border-radius:50%;font-size:18px;line-height:1}
 .lesRij .kick2{margin:0}
@@ -320,7 +336,8 @@ body.scoreOn main{padding-bottom:120px}
 @media(max-width:700px){.aGrid{grid-template-columns:repeat(min(var(--c),2),minmax(0,1fr))}}
 </style>
 <main class="wrap">
-  <div class="gHead"><button class="ghost" id="gBack">← Terug</button><h2 id="gTitle"></h2><button class="go" id="gNext" hidden></button><div class="beurt"><button id="gBeurt">Wie legt het uit?</button><span id="beurtNaam"></span></div><div class="host" id="host"><svg viewBox="0 0 80 80" aria-hidden="true"><line x1="40" y1="6" x2="40" y2="16" stroke="#ffcf4a" stroke-width="3"/><circle cx="40" cy="6" r="4" fill="#ff4766"/><rect x="12" y="16" width="56" height="44" rx="16" fill="#e9e6ff" stroke="#05030f" stroke-width="3"/><rect x="20" y="24" width="40" height="24" rx="10" fill="#1a1040"/><circle cx="31" cy="36" r="5" fill="#3ee0ff"/><circle cx="49" cy="36" r="5" fill="#3ee0ff"/><path d="M32 52 Q40 57 48 52" stroke="#05030f" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="24" y="60" width="32" height="14" rx="6" fill="#ffcf4a" stroke="#05030f" stroke-width="3"/><text x="40" y="71" text-anchor="middle" font-size="10" font-weight="800" fill="#2a1a00" font-family="Lexend">π</text></svg><div class="bubble" id="bubble"></div></div><p id="gRule"></p><p class="keys"><kbd>spatie</kbd> volgende · <kbd>←</kbd> terug · <kbd>F</kbd> volledig scherm · <kbd>Esc</kbd> stoppen</p></div>
+  <div class="gHead"><button class="ghost" id="gBack">← Terug</button><h2 id="gTitle"></h2><button class="go" id="gNext" hidden></button><div class="beurt"><button id="gBeurt">Wie legt het uit?</button><span id="beurtNaam"></span></div><button class="ghost" id="gReg" hidden>Spelregels</button><div class="host" id="host"><svg viewBox="0 0 80 80" aria-hidden="true"><line x1="40" y1="6" x2="40" y2="16" stroke="#ffcf4a" stroke-width="3"/><circle cx="40" cy="6" r="4" fill="#ff4766"/><rect x="12" y="16" width="56" height="44" rx="16" fill="#e9e6ff" stroke="#05030f" stroke-width="3"/><rect x="20" y="24" width="40" height="24" rx="10" fill="#1a1040"/><circle cx="31" cy="36" r="5" fill="#3ee0ff"/><circle cx="49" cy="36" r="5" fill="#3ee0ff"/><path d="M32 52 Q40 57 48 52" stroke="#05030f" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="24" y="60" width="32" height="14" rx="6" fill="#ffcf4a" stroke="#05030f" stroke-width="3"/><text x="40" y="71" text-anchor="middle" font-size="10" font-weight="800" fill="#2a1a00" font-family="Lexend">π</text></svg><div class="bubble" id="bubble"></div></div><p id="gRule"></p><div class="regels" id="gRegels" hidden></div>
+  <p class="keys"><kbd>spatie</kbd> volgende · <kbd>←</kbd> terug · <kbd>F</kbd> volledig scherm · <kbd>Esc</kbd> stoppen</p></div>
   <div class="tabs" role="tablist" id="tabs">
     <button role="tab" data-t="tel" aria-selected="true">Doortellen</button>
     <button role="tab" data-t="pat" aria-selected="false">De patiënt</button>
@@ -331,6 +348,10 @@ body.scoreOn main{padding-bottom:120px}
     <button role="tab" data-t="strook" aria-selected="false">Strokenbord</button>
     <button role="tab" data-t="trek" aria-selected="false">Getallentrekker</button>
     <button role="tab" data-t="bal" aria-selected="false">Ballen met getallen</button>
+    <button role="tab" data-t="keuze" aria-selected="false">Multiple choice</button>
+    <button role="tab" data-t="happer" aria-selected="false">Happertje</button>
+    <button role="tab" data-t="kaartje" aria-selected="false">Mijn kommagetal</button>
+    <button role="tab" data-t="polder" aria-selected="false">Inpolderen</button>
     <button role="tab" data-t="tijd" aria-selected="false">Timer</button>
   </div>
 
@@ -352,7 +373,7 @@ body.scoreOn main{padding-bottom:120px}
     <p class="sub" id="tSub"></p>
     <div class="row center"><button id="tHide">Volgende verbergen</button><button class="go" id="tNext">Volgende</button></div>
     <div class="trail" id="tTrail"></div>
-    <p class="hint">Voor Tikkie treuzel, Tikkie turbo en Kommaballen. Bij een heel getal kleurt het getal rood: bij Kommaballen gaat dat kind zitten.</p>
+    <p class="hint">Bij een heel getal kleurt het getal rood.</p>
   </section>
 
   <section class="stage" id="p-pat" hidden>
@@ -382,6 +403,44 @@ body.scoreOn main{padding-bottom:120px}
     <p class="sub" id="rSub">Beurten: 0</p>
     <div class="fig"><svg id="rSvg" aria-label="Getallenlijn met het gebied waar het geheime getal ligt"></svg></div>
     <p class="hint">Voor Raad mijn kommagetal, In zo min mogelijk beurten en (met grote getallen) blok 3 en 7. De lijn zoomt in op het stuk waar het getal nog kan liggen.</p>
+  </section>
+
+  <section class="stage" id="p-keuze" hidden>
+    <details class="set"><summary>Instellingen</summary><div class="row">
+      <label>Sommen <select id="mcSrt">
+        <option value="k10">Keer en gedeeld door 10, 100, 1000</option>
+        <option value="omzet" selected>Breuk, kommagetal en procent</option>
+        <option value="proc">Procenten van een bedrag</option>
+        <option value="tafel">Tafels en deeltafels</option></select></label>
+    </div></details>
+    <p class="sub" style="margin-top:18px">Welk antwoord is goed?</p>
+    <div class="big" id="mcVraag">…</div>
+    <div class="aGrid" id="mcOpties" style="--c:2;max-width:760px;margin:18px auto"></div>
+    <p class="sub" id="mcUit"></p>
+    <div class="row center"><button class="go" id="mcNew">Volgende vraag</button></div>
+  </section>
+
+  <section class="stage" id="p-happer" hidden>
+    <p class="sub" style="margin-top:18px" id="hpSub">Kies een nummer van de happer.</p>
+    <div class="aGrid" id="hpKies" style="--c:4;max-width:560px;margin:14px auto"></div>
+    <div class="big" id="hpOpdr"></div>
+    <p class="sub" id="hpAnt" hidden></p>
+    <div class="row center"><button id="hpShow">Laat zien</button><button class="go" id="hpNew">Nieuwe happer</button></div>
+  </section>
+
+  <section class="stage" id="p-kaartje" hidden>
+    <p class="sub" style="margin-top:18px">Dit is jullie kommagetal. Wat kan het allemaal betekenen?</p>
+    <div class="big" id="kjGetal">0,75</div>
+    <ul class="aRules" id="kjIdee" hidden></ul>
+    <div class="row center"><button id="kjShow">Ideeën tonen</button><button class="go" id="kjNew">Nieuw getal</button></div>
+  </section>
+
+  <section class="stage" id="p-polder" hidden>
+    <p class="sub" style="margin-top:18px" id="plSub">Gooi de dobbelstenen en kleur die rechthoek in.</p>
+    <div class="row center"><span class="big" id="plDob" style="font-size:clamp(28px,4vw,56px)">– × –</span></div>
+    <div class="plVeld"><svg id="plSvg" aria-label="Ruitjesveld om in te polderen"></svg></div>
+    <p class="sub" id="plStand"></p>
+    <div class="row center"><button class="go" id="plGooi">Gooien</button><button id="plBeurt">Volgende groep</button><button id="plNieuw">Nieuw veld</button></div>
   </section>
 
   <section class="stage" id="p-tafel" hidden>
@@ -471,12 +530,12 @@ const C={
 "Breukentafel":[B,"Les","Wisbordjes, spullen uit de klas","Zoek breuken in spullen uit de klas: een reep, een doos stiften, een raam. Zet een wisbordje met de breuk ernaast.",null,12],
 "Breukentafelrace":[B,"Automatiseren","Wisbordjes, timer","Haal de wisbordjes van de Breukentafel. Zet de klas ze binnen de tijd weer bij het goede voorwerp?",["tijd"],13],
 "Samen 1":[B,"Zelfstandig","Wisbordje","Teken een figuur, kleur een deel en schrijf de breuk erbij. Zoek een maatje met wie je samen precies 1 bent. Op het digibord: wisbordjesronde Aanvullen tot 1.",["quiz","compl"],16],
-"Breukenhapperen (1)":[B,"Zelfstandig","een vel A4","Vouw een happertje met 8 tekeningen: welk deel is gekleurd? Kraak elkaars code en los de opdracht op.",null,17],
+"Breukenhapperen (1)":[B,"Zelfstandig","een vel A4","Vouw een happertje met 8 tekeningen: welk deel is gekleurd? Kraak elkaars code en los de opdracht op.",["happer","figuur"],17],
 "Wat hoort de patiënt?":[B,"Automatiseren","Digibord","De patiënt hoort maar een deel. Welk deel hoort hij níet? Aanvullen tot 1.",["pat","niet"],24],
 "Ordenrace breuken":[B,"Automatiseren","Digibord, wisbordje per groepje","Vervangt Breukenrace (1), (2) en (3). Het digibord toont 5 breuken. Welk groepje zet ze het snelst goed op volgorde?",["quiz","ordB"],26],
 "Wat kost het?":[B,"Les","Digibord, wisbordje","Een taart kost € 24. Wat betaal je voor ⅔ deel? En welke som hoort erbij?",["quiz","van"],28],
 "Wat antwoordt de patiënt?":[B,"Automatiseren","Digibord","De dokter noemt een getal, de patiënt antwoordt met ⅓ (of ¼, ⅕) daarvan. Ook in tweetallen.",["pat","van"],29],
-"Breukenhapperen (2)":[B,"Zelfstandig","een vel A4","Happertje met 'deel van'-opdrachten, zoals ⅔ van 12 snoepjes.",null,31],
+"Breukenhapperen (2)":[B,"Zelfstandig","een vel A4","Happertje met 'deel van'-opdrachten, zoals ⅔ van 12 snoepjes.",["happer","deel"],31],
 "Breukenmannetje":[B,"Les","Ruitjespapier, kleurpotloden","Teken een figuur van vierkantjes en halve vierkantjes in vier kleuren. Welk deel is rood, blauw, wit en bruin? Ruil met een maatje.",null,36],
 "Strokenbord":[B,"Les","Digibord","Vervangt strokenbord, breukenwaaier en breukenstokken (Weg van breuken, Families zoeken). Twaalf stroken; kleur delen en ontdek welke breuken even groot zijn.",["strook"],45],
 "Codenaam":[B,"Zelfstandig","Wisbordje","Tekening met breuk op de voorkant, dezelfde breuk met een andere naam achterop. Rondlopen en elkaars codenaam raden.",["quiz","gelijk"],48],
@@ -492,7 +551,7 @@ const C={
 "Breuk door breuk":[B,"Les","Wisbordje","Delen door een breuk met rekenregels: hoe vaak past ¼ in ¾?",["quiz","deel"],70],
 "Poster :":[B,"Les","A3, stiften","Werkwijze voor delen door een breuk op een poster.",null,72],
 "Wat weet je van kommagetallen?":[K,"Les","Wisbordje","Schrijf een kommagetal uit het dagelijks leven op je wisbordje, met de betekenis achterop. Laat een maatje raden wat het betekent.",null,75],
-"Mijn kommagetal":[K,"Zelfstandig","Wisbordje","Kies een eigen kommagetal, schrijf op wat het kan betekenen en wissel rondlopend uit met maatjes.",null,76],
+"Mijn kommagetal":[K,"Zelfstandig","Wisbordje","Kies een eigen kommagetal, schrijf op wat het kan betekenen en wissel rondlopend uit met maatjes.",["kaartje"],76],
 "Tafel van 1":[K,"Automatiseren","Digibord","Je tafelblad is 1. Wijs 0,5, 0,99 of 1,3 aan.",["tafel"],79],
 "Voorstelling van 0 tot 1":[K,"Les","Wisbordje","Line-up van 0 tot 1: tien kinderen staan elk voor 0,1. Waar staat 0,45?",null,80],
 "Tikkie treuzel":[K,"Automatiseren","Digibord","Lopend doortellen met kleine kommasprongen. Met een tik geef je de beurt door.",["tel"],83],
@@ -508,13 +567,13 @@ const C={
 "Kommasnelweg":[K,"Zelfstandig","Wisbordje, digibord","Versie zonder kist. Teken 4 vakjes. Het digibord trekt kommagetallen; zet elk getal meteen in een vakje of laat het liggen (3 keer mag). Wie heeft als eerste 4 getallen op volgorde?",["trek","snel"],97],
 "Dicht-dichter-dichtst":[K,"Zelfstandig","Wisbordje, digibord","Versie zonder kist. Maak met 4 getrokken cijfers een kommagetal zo dicht mogelijk bij het doelgetal.",["trek","dicht"],99],
 "Kommagetal keer kommagetal":[K,"Les","Wisbordje, digibord","Waarom is 0,1 × 0,1 = 0,01? Daarna oefenen.",["quiz","kk"],101],
-"Multiple choice":[K,"Zelfstandig","Wisbordje","Maak een meerkeuzevraag bij een kommasom, met slimme foute antwoorden. Ruil met een maatje.",null,103],
+"Multiple choice":[K,"Zelfstandig","Wisbordje","Maak een meerkeuzevraag bij een kommasom, met slimme foute antwoorden. Ruil met een maatje.",["keuze"],103],
 "Product schatten, komma plakken":[K,"Les","Wisbordje, digibord","Eerst schatten wat er ongeveer uitkomt, dan de komma op de goede plek zetten.",["quiz","plak"],104],
 "Komma's hangen, breuken vangen":[G,"Les","A4","Vouw een getallenlijn van 0 tot 1 en zet kommagetallen en breuken op de goede plek.",null,110],
-"Kommahapperen":[G,"Zelfstandig","een vel A4","Happertje: kommagetal op de flap, breuk eronder. In tweetallen spelen.",null,112],
+"Kommahapperen":[G,"Zelfstandig","een vel A4","Happertje: kommagetal op de flap, breuk eronder. In tweetallen spelen.",["happer","komma"],112],
 "Drie namen":[G,"Automatiseren","Digibord, wisbordje","Vervangt Tetterretet en Uit de rekken trekken. Het bord toont een breuk, kommagetal of procent; schrijf de andere twee namen op.",["quiz","omzet"],115],
 "Kortingsronde":[G,"Automatiseren","Digibord, wisbordje","Geen spel uit het boek: korting, nieuwe prijs en oude prijs uitrekenen.",["quiz","proc"],null],
-"Inpolderen":[H,"Les","Ruitjespapier, 2 dobbelstenen","Dobbel twee getallen en teken die rechthoek op ruitjespapier. Wie heeft na 10 minuten de grootste aaneengesloten rechthoek?",null,120],
+"Inpolderen":[H,"Les","Ruitjespapier, 2 dobbelstenen","Dobbel twee getallen en teken die rechthoek op ruitjespapier. Wie heeft na 10 minuten de grootste aaneengesloten rechthoek?",["polder"],120],
 "Ballen met getallen":[H,"Automatiseren","Bal, kladpapier, digibord","Sommen maken met de getallen op het bord, daarna bal gooien: de vanger noemt een uitkomst, de klas raadt de som.",["bal"],121],
 "Deelbaar? Sta op!":[H,"Automatiseren","Digibord","Vervangt Om de scheet. Is het getal deelbaar? Sta op bij ja, blijf zitten bij nee. Daarna het antwoord laten zien.",["quiz","deelb"],124],
 "Tafelbingo":[H,"Zelfstandig","Wisbordje, digibord","Vervangt Boksen. Teken een rooster van 4 × 4 en vul 16 uitkomsten van de tafels in. Het digibord trekt keersommen. Rij vol = bingo.",["trek","bingo"],125],
@@ -619,26 +678,141 @@ $("nSet").onclick=()=>{const o=$("setPanel").hidden;$("setPanel").hidden=!o;$("n
 $("mLes").onclick=()=>setMode("les");$("mAlle").onclick=()=>setMode("alle");$("mAuto").onclick=()=>setMode("auto");$("gBack").onclick=()=>setMode(lastMode);
 let lastMode="home";for(const id of["mHome","mLes","mAlle","mAuto"])$(id).addEventListener("click",()=>{lastMode={mHome:"home",mLes:"les",mAlle:"alle",mAuto:"auto"}[id]});
 document.querySelector(".top").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;if(c.dataset.fb){const k=c.dataset.fb,f=FB[k],u2=$("uitleg");u2.innerHTML=`<h3>${esc(f[0])}</h3><p>${esc(f[2])}</p><p><b>Nodig:</b> ${esc(f[1])}</p>`;u2.className="uitleg open";if(k==="auto"&&cur){const[aw2,al2]=autoVoorLes(cur[0],parseInt(cur[1]));autoSel(aw2,al2[0]);lastMode="les";flow=0;startAuto()}return}const n=c.dataset.n,r=C[n];if(!r)return;const u=$("uitleg");u.innerHTML=`<h3>${esc(n)}</h3><p>${esc(r[3])}</p><p><b>Nodig:</b> ${esc(r[2])} · <b>Inzet:</b> ${esc(r[1])}${r[5]?` · <b>Boek:</b> p. ${r[5]}`:""}</p>${r[4]?`<p><b>Staat klaar op het digibord hieronder.</b></p>`:""}`;u.className="uitleg open";if(r[4]){flow=0;setHead(n,r[3]);open(r[4])}});
-function open(d){const t=d[0],p=cur&&cur[6]||{};
+// Elk spel opent speelklaar: de instellingen staan al goed voor dit spel.
+const VOORAF={"Tikkie treuzel":{tel:["0","0,1"]},"Tikkie turbo":{tel:["0","1,25"]},
+ "Kommaballen":{tel:["0","0,25"]},"Tafel van 1":{tafel:"k1"},
+ "Raad mijn kommagetal":{raad:"k2"},"In zo min mogelijk beurten":{raad:"g6"}};
+let SPELNU="";
+function open(d){const t=d[0],p=Object.assign({},VOORAF[SPELNU]||{},(cur&&cur[6])||{});
  if(t==="tel"&&p.tel){$("tStart").value=p.tel[0];$("tStep").value=p.tel[1];$("tTerug").checked=!!p.tel[2];telReset()}
  if(t==="pat"){$("pMode").value=d[1];if(p.pat)$("pFr").value=p.pat;patNew()}
  if(t==="raad"){$("rMode").value=p.raad||"k3";raadNew()}
- if(t==="tafel"&&p.tafel){$("aMode").value=p.tafel;tafNew()}
+ if(t==="tafel"){if(p.tafel)$("aMode").value=p.tafel;tafNew()}
  if(t==="quiz"){$("qType").value=d[1];qNew()}
  if(t==="trek"){$("kMode").value=d[1];trekReset()}
+ if(t==="happer")hpNew(d[1]||"komma");
+ if(t==="keuze"){if(p.mc)$("mcSrt").value=p.mc;mcNew()}
  tab(t)}
-const GM={auto:["Eerste 10 minuten",""],tel:["Doortellen","Tel door met de sprong. Bij een heel getal: zitten!"],pat:["De patiënt","De dokter noemt een getal, de patiënt hoort maar een deel."],raad:["Raad mijn getal","Raad het geheime getal in zo weinig mogelijk beurten. Kies steeds het midden."],tafel:["Tafel van 1","Je tafelblad is 1. Wijs het getal aan."],draai:["Breuken draaien","Sta op. Je neus is de wijzer. Draai mee."],quiz:["Wisbordjesronde","Schrijf het antwoord op je wisbordje en houd het omhoog."],strook:["Strokenbord","Kleur delen en vergelijk de breuken."],trek:["Getallentrekker","Het bord trekt, jij vult je wisbordje in."],bal:["Ballen met getallen","Maak zoveel mogelijk sommen met de getallen."],tijd:["Timer",""]};
+const GM={auto:["Eerste 10 minuten",""],tel:["Doortellen","Tel door met de sprong. Bij een heel getal: zitten!"],pat:["De patiënt","De dokter noemt een getal, de patiënt hoort maar een deel."],raad:["Raad mijn getal","Raad het geheime getal in zo weinig mogelijk beurten. Kies steeds het midden."],tafel:["Tafel van 1","Je tafelblad is 1. Wijs het getal aan."],draai:["Breuken draaien","Sta op. Je neus is de wijzer. Draai mee."],quiz:["Wisbordjesronde","Schrijf het antwoord op je wisbordje en houd het omhoog."],strook:["Strokenbord","Kleur delen en vergelijk de breuken."],trek:["Getallentrekker","Het bord trekt, jij vult je wisbordje in."],bal:["Ballen met getallen","Maak zoveel mogelijk sommen met de getallen."],tijd:["Timer",""],
+keuze:["Multiple choice","Kies het goede antwoord en leg uit waarom de andere fout zijn."],
+happer:["Happertje","Kies een nummer, lees de opdracht en los hem samen op."],
+kaartje:["Mijn kommagetal","Eén getal, zoveel mogelijk betekenissen."],
+polder:["Inpolderen","Gooi twee getallen en kleur die rechthoek in. Wie polderde het meeste in?"]};
 const IC={auto:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',tel:'<path d="M3 19h5v-5h5V9h5V4h3"/>',pat:'<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-3"/><circle cx="18" cy="11" r="2"/>',raad:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',tafel:'<path d="M2 9h20M5 9v11M19 9v11M2 9l3-4h14l3 4"/>',draai:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',quiz:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',strook:'<rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="12" width="18" height="5" rx="1"/><path d="M12 4v5M9 12v5M15 12v5"/>',trek:'<path d="M9 3L7 21M17 3l-2 18M4 8h17M3 16h17"/>',bal:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3 3.5 15 0 18M12 3c-3.5 3-3.5 15 0 18"/>',tijd:'<path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 for(const b of document.querySelectorAll("#tabs button"))b.insertAdjacentHTML("afterbegin",svg(b.dataset.t));
 $("hTiles").innerHTML=Object.keys(GM).filter(k=>k!=="auto").map(k=>`<button class="gt" data-t="${k}">${svg(k)}${esc(GM[k][0])}<small>${esc(GM[k][1]||"Klassetimer voor elk spel")}</small></button>`).join("");
 $("hTiles").onclick=e=>{const b=e.target.closest(".gt");if(b){cur=null;lastMode="tiles";flow=0;tab(b.dataset.t)}};
-let headSet=false;function setHead(t,r){$("gTitle").textContent=t;$("gRule").textContent=r||"";headSet=true}
+let headSet=false;const REGELS={"Multiple choice":[["Het bord toont een som met vier antwoorden.","Iedereen kiest in stilte; op jouw teken wijst de klas tegelijk aan.","Een kind klikt het antwoord aan en legt uit waarom de andere drie fout zijn."],"Laat vooral de bijna-goede antwoorden bespreken; daar zit het leren.","Kiezen en uitleggen."],"Kommahapperen":[["Op het bord staat een happertje met acht nummers.","Een kind kiest een nummer; daaronder komt een kommagetal tevoorschijn.","De klas schrijft de breuk op het wisbordje, daarna klik je op Laat zien."],"Kies steeds een ander kind om een nummer te noemen.","Omrekenen en tonen."],"Breukenhapperen (1)":[["Op het bord staat een happertje met acht nummers.","Bij elk nummer komt een gekleurde strook tevoorschijn.","Welk deel is gekleurd? Schrijf de breuk op je wisbordje."],"Vraag door: kan die breuk ook korter?","Kijken, benoemen en opschrijven."],"Breukenhapperen (2)":[["Op het bord staat een happertje met acht nummers.","Bij elk nummer komt een opdracht als twee derde van 12.","Reken uit op je wisbordje; daarna klik je op Laat zien."],"Laat een kind vertellen hoe hij het uitrekende.","Rekenen en uitleggen."],"Mijn kommagetal":[["Het bord toont één kommagetal.","Schrijf op je wisbordje zoveel mogelijk dingen die dit getal kan betekenen.","Rondlopen en ideeën uitwisselen met maatjes."],"Klik op Ideeën tonen als de klas vastloopt, niet eerder.","Bedenken, opschrijven en uitwisselen."],"Inpolderen":[["Verdeel de klas in twee groepen; het bord is het ruitjesveld.","Een groep gooit twee getallen en klikt linksboven waar die rechthoek komt.","Om de beurt. Wie heeft aan het eind de meeste vakjes ingepolderd?"],"Gooi mee en vraag bij elke beurt hoeveel vakjes die rechthoek groot is.","Plaats kiezen en de oppervlakte uitrekenen."],"Breuken draaien":[["Iedereen staat naast zijn stoel en kijkt naar het bord.","Het bord noemt een draai: een half, een kwart of driekwart rondje.","Op jouw teken draait iedereen tegelijk. Je neus is de wijzer."],"Tel af en vraagt daarna: waar wijs je nu naar?","Draaien en de nieuwe richting noemen."],"Hoe laat is het?":[["Iedereen staat en begint met de neus op 12 uur.","Het bord noemt een draai van een half, kwart of driekwart rondje.","Na elke draai zegt de klas hoe laat het is."],"Tel af en laat een kind het antwoord uitleggen.","Draaien en de tijd hardop noemen."],"Breukentafelrace":[["Leg de wisbordjes van de breukentafel door elkaar op een tafel.","Start de timer op het bord.","Groepjes leggen elk bordje terug bij het goede voorwerp."],"Zet de timer en kijkt aan het eind samen na.","In groepjes zo snel mogelijk sorteren."],"Samen 1":[["Ieder kind tekent een figuur, kleurt een deel en schrijft de breuk erbij.","Rondlopen en een maatje zoeken met wie je samen precies 1 bent.","Daarna op het bord: aanvullen tot 1 op het wisbordje."],"Loop rond en vraagt: hoe weet je dat jullie samen 1 zijn?","Tekenen, zoeken en uitleggen."],"Wat hoort de patiënt?":[["Twee kinderen voor de klas: een dokter en een patiënt.","De dokter noemt het hele getal, de patiënt hoort maar een deel.","De klas schrijft op welk deel de patiënt níet hoort."],"Wijs de twee rollen aan en wisselt na een paar beurten.","Meerekenen op het wisbordje."],"Ordenrace breuken":[["Maak groepjes van drie of vier.","Het bord toont vijf breuken.","Elk groepje zet ze zo snel mogelijk op volgorde op het wisbordje."],"Laat het snelste groepje uitleggen hoe ze het deden.","Overleggen en ordenen."],"Wat kost het?":[["Het bord toont een prijs en een deel, bijvoorbeeld twee derde van € 24.","Iedereen rekent uit wat je betaalt.","Daarna schrijf je de som erbij die je gebruikt hebt."],"Vergelijk twee manieren van uitrekenen.","Rekenen en de som opschrijven."],"Wat antwoordt de patiënt?":[["Twee kinderen voor de klas: een dokter en een patiënt.","De dokter noemt een getal, de patiënt antwoordt met een derde, kwart of vijfde daarvan.","De klas rekent mee op het wisbordje."],"Wissel de rollen en laat de klas controleren.","Meerekenen en de patiënt verbeteren."],"Strokenbord":[["Op het bord staan twaalf stroken onder elkaar.","Kleur samen delen van een strook.","Zoek welke breuken even groot zijn."],"Kleur op het bord wat de klas aanwijst.","Meekijken, aanwijzen en benoemen."],"Codenaam":[["Ieder tekent een breuk op de voorkant van een kaartje.","Achterop schrijf je dezelfde breuk met een andere naam.","Rondlopen en elkaars codenaam raden."],"Loop rond en vraagt hoe ze het weten.","Tekenen, ruilen en raden."],"Raad de toverstrook":[["Op het bord staan twee breuken, bijvoorbeeld een half en een vijfde.","Zoek een strook waar ze allebei precies in passen.","Teken die toverstrook op je wisbordje."],"Laat zien dat dit de gemeenschappelijke noemer is.","Zoeken, tekenen en uitleggen."],"Hoeveel strook verschil?":[["Kies samen twee breuken.","Zoek een strook waar ze allebei in passen.","Bepaal hoeveel de breuken schelen."],"Kleur mee op het bord.","Rekenen op het wisbordje."],"Breuk min breuk":[["Op het bord staat een aftreksom met ongelijke noemers.","Zoek eerst samen een strook waar beide breuken in passen.","Trek daarna af en schrijf de uitkomst op."],"Laat het strokenbord meekijken.","Rekenen en uitleggen."],"De som van Jasja":[["Ieder bedenkt zelf een breukensom.","Ruil met een maatje en los elkaars som op.","Zoek samen de handigste noemer."],"Kies twee sommen uit om klassikaal te bespreken.","Bedenken, ruilen en oplossen."],"Breuk keer breuk":[["Op het bord staat een som als een half keer drie kwart.","Reken het eerst uit als deel van een deel.","Controleer met teller keer teller, noemer keer noemer."],"Laat de twee manieren naast elkaar zien.","Rekenen op het wisbordje."],"Breuk door breuk":[["Op het bord staat een deelsom met breuken.","Vraag jezelf af: hoe vaak past de ene breuk in de andere?","Controleer met de rekenregel."],"Teken het zo nodig als stroken.","Rekenen en uitleggen."],"Tafel van 1":[["Je tafelblad is de getallenlijn van 0 tot 1.","Het bord noemt een getal, bijvoorbeeld 0,5 of 0,99.","Iedereen wijst die plek aan op het eigen tafelblad."],"Loop rond en vraagt waarom daar.","Aanwijzen en uitleggen."],"Tikkie treuzel":[["Iedereen staat in een kring.","Het bord toont het startgetal en de sprong.","Het eerste kind zegt het volgende getal en tikt het volgende kind aan."],"Druk op Volgende om het antwoord te laten zien.","Doortellen en doortikken."],"Tikkie turbo":[["Iedereen staat in een kring.","Het bord toont het startgetal en de grote sprong, bijvoorbeeld 1,25.","Om de beurt het volgende getal zeggen en het volgende kind aantikken."],"Druk op Volgende om te controleren; laat de klas daarna zelf een rij bedenken.","Doortellen met grote sprongen."],"Kommaballen":[["Iedereen staat in een kring, jij geeft een bal.","Wie de bal krijgt, zegt het volgende getal en gooit door.","Kom je precies op een heel getal, dan ga je zitten."],"Houd het bord bij; bij een heel getal kleurt het rood.","Doortellen, gooien en op tijd gaan zitten."],"Ordenrace kommagetallen":[["Maak groepjes van drie of vier.","Het bord toont vijf kommagetallen.","Zet ze zo snel mogelijk op volgorde op het wisbordje."],"Laat het snelste groepje uitleggen hoe ze vergeleken.","Overleggen en ordenen."],"Raad mijn kommagetal":[["Het bord denkt aan een geheim getal.","De klas raadt; het bord zegt hoger of lager.","Slim raden is steeds het midden kiezen."],"Houd bij hoeveel beurten het kost; daarna in tweetallen.","Raden en redeneren."],"In zo min mogelijk beurten":[["Klas tegen jou.","De klas raadt het geheime getal, het bord zegt hoger of lager.","Jullie tellen samen hoeveel beurten het kost."],"Daag uit: kan het in minder beurten?","Overleggen welk getal slim is."],"Kommagetal keer 10, 100, 1000":[["Het bord toont een som.","Schrijf het antwoord op je wisbordje.","Formuleer samen de regel: wat gebeurt er met de komma?"],"Schrijf de regel op het bord zodra de klas hem vindt.","Rekenen en de regel verwoorden."],"Kommagetal delen door 10, 100, 1000":[["Het bord toont een deelsom.","Schrijf het antwoord op je wisbordje.","Vergelijk met de regel voor keer 10, 100 en 1000."],"Laat de twee regels naast elkaar zien.","Rekenen en vergelijken."],"Kommasnelweg":[["Ieder tekent vier vakjes naast elkaar op het wisbordje.","Het bord trekt een kommagetal; zet het meteen in een vakje of sla het over.","Overslaan mag drie keer. Wie heeft als eerste vier getallen op volgorde?"],"Trek de getallen en houdt het aantal keren overslaan bij.","Kiezen waar het getal past."],"Dicht-dichter-dichtst":[["Het bord noemt een doelgetal.","Het bord trekt vier cijfers.","Maak daarmee een kommagetal zo dicht mogelijk bij het doel."],"Laat twee kinderen hun keuze uitleggen.","Cijfers slim neerzetten."],"Kommagetal keer kommagetal":[["Het bord toont een som met twee kommagetallen.","Schat eerst wat er ongeveer uitkomt.","Reken daarna precies uit en zet de komma."],"Vraag waarom 0,1 keer 0,1 niet 0,1 is.","Schatten, rekenen en uitleggen."],"Product schatten, komma plakken":[["Het bord toont een som met kommagetallen.","Schat eerst wat er ongeveer uitkomt.","Reken zonder komma en plak de komma op de goede plek."],"Laat de schatting op het bord zetten vóór het rekenen.","Schatten en controleren."],"Drie namen":[["Het bord toont een breuk, een kommagetal of een procent.","Schrijf de twee andere namen op je wisbordje.","Bordjes tegelijk omhoog."],"Laat een kind uitleggen hoe hij omrekende.","Omrekenen en tonen."],"Kortingsronde":[["Het bord toont een prijs met een korting.","Reken de nieuwe prijs uit.","Daarna andersom: bij welke oude prijs hoort dit?"],"Vergelijk twee rekenmanieren op het bord.","Rekenen op het wisbordje."],"Ballen met getallen":[["Op het bord staan losse getallen.","Maak daar zoveel mogelijk sommen mee.","Daarna gooi je een bal: de vanger noemt een uitkomst, de klas raadt de som."],"Gooi de eerste bal en houdt het tempo erin.","Sommen maken, vangen en raden."],"Deelbaar? Sta op!":[["Het bord toont een getal en een deler.","Is het deelbaar? Ga staan. Niet deelbaar? Blijf zitten.","Daarna laat het bord het antwoord zien."],"Tel af zodat iedereen tegelijk kiest.","Beslissen en gaan staan."],"Tafelbingo":[["Teken een rooster van vier bij vier op je wisbordje.","Vul zestien uitkomsten van de tafels in.","Het bord trekt keersommen; streep de uitkomst door. Een rij vol is bingo."],"Trek de sommen en controleert de bingo.","Invullen en doorstrepen."],"Schat de deling":[["Het bord toont een deelsom.","Schat eerst de uitkomst en schrijf de schatting op.","Reken daarna precies uit en vergelijk."],"Vraag wie dichtbij zat en hoe die schatte.","Schatten en narekenen."]};
+let REGAAN=store.get("rs-regels")!=="0";
+function toonRegels(naam){const box=$("gRegels"),knop=$("gReg"),r=REGELS[naam];
+ if(!r){box.hidden=true;knop.hidden=true;return}
+ knop.hidden=false;knop.textContent=REGAAN?"Spelregels verbergen":"Spelregels";
+ box.hidden=!REGAAN;
+ box.innerHTML=`<h3>Zo speel je het</h3><ol>${r[0].map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+  <p><b>Jij:</b> ${esc(r[1])}</p><p><b>De klas:</b> ${esc(r[2])}</p>`}
+function setHead(t,r){SPELNU=t;$("gTitle").textContent=t;$("gRule").textContent=r||"";headSet=true;toonRegels(t)}
 function nextBtn(){const g=$("gNext");if(typeof flow==="undefined"||!(flow===2||flow===3)){g.hidden=true;return}const p=planVoor(...dagBL());g.hidden=false;g.textContent=flow===2?(p.zelf&&C[p.zelf][4]?"Klaar · naar de verwerking ›":"Klaar · terug naar vandaag ›"):"Les klaar ✓"}
 function stopRun(){if(typeof tick!=="undefined"&&tick){clearInterval(tick);tick=null}}
-const TABS=["auto","tel","pat","raad","tafel","draai","quiz","strook","trek","bal","tijd"];
-function tab(t){if(t!=="auto")stopRun();document.body.classList.add("playing");document.body.classList.toggle("autoOn",t==="auto");setTimeout(nextBtn,0);if(!headSet)setHead(GM[t][0],GM[t][1]);headSet=false;window.scrollTo(0,0);for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.t===t);for(const s of TABS)$("p-"+s).hidden=s!==t;if(t==="raad")raadDraw();if(t==="tafel")tafDraw()}
+const TABS=["auto","tel","pat","raad","tafel","draai","quiz","strook","trek","bal","tijd","keuze","happer","kaartje","polder"];
+
+// ---------- Multiple choice: het bord maakt de vraag en de foute antwoorden
+const MCBRON={k10:()=>GEN.x3()(),omzet:()=>GEN.kp(["A","B"])(),proc:()=>GEN.pc?GEN.pc({p:[10,20,25,50]})():GEN.x3()(),tafel:()=>GEN.t([3,4,6,7,8,9])()};
+let mcGoed="";
+function mcNew(){
+ let v; try{v=MCBRON[$("mcSrt").value]()}catch(e){v=GEN.t([3,4,6,7,8,9])()}
+ const vraag=String(v.q).replace(/\s*=\s*…\s*$/,""), goed=String(v.a);
+ mcGoed=goed;
+ const fout=new Set();
+ // het goede antwoord uit elkaar halen: voorvoegsel, getal, achtervoegsel
+ const dl=goed.match(/^(\D*?)([\d.]*\d(?:,\d+)?)(\D*)$/);
+ if(dl){const[,voor,cijfer,na]=dl;const z=parseFloat(cijfer.replace(/\./g,"").replace(",","."));
+  if(!isNaN(z)){const kand=[z*10,z/10,z*2,z/2,z+1,z-1,z*100,z/100];
+   for(const k of kand){if(fout.size>=3)break;if(Math.abs(k-z)<1e-9||k<0)continue;
+    const t=voor+nl(Math.round(k*1e6)/1e6)+na;if(t!==goed)fout.add(t)}}}
+ const m=goed.match(/^(\d+)\/(\d+)$/);
+ if(m){const t=+m[1],d=+m[2];for(const x of [`${d}/${t}`,`${t+1}/${d}`,`${t}/${d+1}`,`${t*2}/${d}`]){if(fout.size>=3)break;if(x!==goed)fout.add(x)}}
+ let i=0; while(fout.size<3){fout.add(goed+" ".repeat(++i));}
+ const alles=shuffle([goed,...[...fout].slice(0,3)]);
+ $("mcVraag").innerHTML=vraag;
+ $("mcUit").textContent="";
+ $("mcOpties").innerHTML=alles.map(x=>`<button class="mcKn" data-a="${esc(x)}">${esc(x)}</button>`).join("");
+ for(const b of $("mcOpties").querySelectorAll("button")) b.onclick=()=>mcKies(b);
+}
+function mcKies(b){const goed=b.dataset.a===mcGoed;
+ b.classList.add(goed?"mcOk":"mcMis");
+ if(goed){sfx("ding");$("mcUit").textContent="Goed. Leg uit hoe je het weet."}
+ else{sfx("mis");$("mcUit").textContent="Niet dit antwoord. Waarom lijkt het er wel op?"}
+ if(goed)for(const x of $("mcOpties").querySelectorAll("button"))x.disabled=true;
+}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- Happertje: acht flapjes met een opdracht eronder
+const HAPPERS={
+ komma:()=>{const P=[[1,2],[1,4],[3,4],[1,5],[2,5],[1,10],[3,10],[1,20],[1,25],[3,5],[7,10],[1,8]];
+  const p=pick(P);return{op:`${nl(p[0]/p[1])} als breuk`,ant:frm(...simp(p[0],p[1]))}},
+ deel:()=>{const d=pick([2,3,4,5,6,8,10]),t=rnd(1,d-1),N=d*rnd(2,9);
+  return{op:`${frm(t,d)} van ${N}`,ant:String(N*t/d)}},
+ figuur:()=>{const d=pick([2,3,4,6,8]),t=rnd(1,d-1);
+  const w=260,h=60,st=w/d;let r="";
+  for(let i=0;i<d;i++)r+=`<rect x="${i*st}" y="0" width="${st}" height="${h}" fill="${i<t?"#1f4ed8":"#fff"}" stroke="#16213e" stroke-width="2"/>`;
+  return{op:`<svg viewBox="0 0 ${w} ${h}" style="width:min(70vw,320px);height:auto">${r}</svg><br>Welk deel is gekleurd?`,ant:frm(...simp(t,d))}}};
+let hpSoort="komma",hpVak=[],hpNu=null;
+function hpNew(soort){if(soort)hpSoort=soort;
+ hpVak=Array.from({length:8},()=>HAPPERS[hpSoort]());hpNu=null;
+ $("hpKies").innerHTML=hpVak.map((_,i)=>`<button class="mcKn" data-i="${i}">${i+1}</button>`).join("");
+ for(const b of $("hpKies").querySelectorAll("button"))b.onclick=()=>hpOpen(+b.dataset.i,b);
+ $("hpOpdr").innerHTML="";$("hpAnt").hidden=true;$("hpSub").textContent="Kies een nummer van de happer.";
+}
+function hpOpen(i,b){hpNu=hpVak[i];
+ for(const x of $("hpKies").querySelectorAll("button"))x.classList.toggle("mcOk",x===b);
+ $("hpOpdr").innerHTML=hpNu.op;$("hpAnt").hidden=true;$("hpAnt").innerHTML="";
+ $("hpSub").textContent=`Flapje ${i+1}. Los samen op.`}
+function hpShow(){if(!hpNu)return;$("hpAnt").hidden=false;$("hpAnt").innerHTML="Antwoord: <b>"+hpNu.ant+"</b>";sfx("ding")}
+
+// ---------- Mijn kommagetal
+const KJIDEE=v=>[`${nl(v*100)} cent, dus € ${nl(v)}`,
+ `${nl(v*1000)} gram, dus ${nl(v)} kilo`,
+ `${nl(v*100)}% van iets`,
+ `${nl(v)} meter is ${nl(v*100)} centimeter`,
+ `iets meer dan ${nl(Math.floor(v))}`];
+let kjV=0.75;
+function kjNew(){kjV=rnd(5,395)/100;$("kjGetal").textContent=nl(kjV);$("kjIdee").hidden=true;
+ $("kjIdee").innerHTML=KJIDEE(kjV).map(x=>`<li>${esc(x)}</li>`).join("")}
+function kjShow(){$("kjIdee").hidden=false;sfx("ding")}
+
+// ---------- Inpolderen
+const PLN=12;let plVeld=[],plBeurt=0,plDob=null,plNamen=["Groep 1","Groep 2"];
+function plNieuw(){plVeld=Array.from({length:PLN},()=>Array(PLN).fill(0));plBeurt=0;plDob=null;
+ $("plDob").textContent="– × –";plTeken();plStand()}
+function plGooien(){plDob=[rnd(1,6),rnd(1,6)];$("plDob").textContent=`${plDob[0]} × ${plDob[1]}`;
+ $("plSub").textContent=`${plNamen[plBeurt]}: klik linksboven waar de rechthoek van ${plDob[0]} bij ${plDob[1]} komt.`;sfx("ding")}
+function plPlaats(r,k){if(!plDob)return;
+ let[h,b]=plDob;
+ const past=(h,b)=>{if(r+h>PLN||k+b>PLN)return false;
+  for(let i=0;i<h;i++)for(let j=0;j<b;j++)if(plVeld[r+i][k+j])return false;return true};
+ if(!past(h,b)){[h,b]=[b,h];if(!past(h,b)){$("plSub").textContent="Daar past hij niet. Kies een andere plek.";sfx("mis");return}}
+ for(let i=0;i<h;i++)for(let j=0;j<b;j++)plVeld[r+i][k+j]=plBeurt+1;
+ plDob=null;$("plDob").textContent="– × –";plBeurt=1-plBeurt;
+ $("plSub").textContent=`${plNamen[plBeurt]} is aan de beurt. Gooi de dobbelstenen.`;
+ plTeken();plStand();sfx("ding")}
+function plStand(){const t=[0,0];for(const r of plVeld)for(const v of r)if(v)t[v-1]++;
+ $("plStand").textContent=`${plNamen[0]}: ${t[0]} vakjes · ${plNamen[1]}: ${t[1]} vakjes`}
+function plTeken(){const sv=$("plSvg"),c=40;
+ sv.setAttribute("viewBox",`0 0 ${PLN*c} ${PLN*c}`);
+ let o="";
+ for(let r=0;r<PLN;r++)for(let k=0;k<PLN;k++){const v=plVeld[r][k];
+  o+=`<rect x="${k*c}" y="${r*c}" width="${c}" height="${c}" fill="${v===1?"#1f4ed8":v===2?"#15803d":"#fff"}" fill-opacity="${v?".75":"1"}" stroke="#d7dced" stroke-width="1" data-r="${r}" data-k="${k}" style="cursor:pointer"/>`}
+ sv.innerHTML=o;
+ sv.onclick=e=>{const t=e.target;if(t.dataset&&t.dataset.r!==undefined)plPlaats(+t.dataset.r,+t.dataset.k)}}
+
+function tab(t){if(t!=="auto")stopRun();document.body.classList.add("playing");document.body.classList.toggle("autoOn",t==="auto");setTimeout(nextBtn,0);if(!headSet)setHead(GM[t][0],GM[t][1]);headSet=false;window.scrollTo(0,0);for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.t===t);for(const s of TABS)$("p-"+s).hidden=s!==t;if(t==="raad")raadDraw();if(t==="tafel")tafDraw();if(t==="polder"){if(!plVeld.length)plNieuw();else plTeken()}if(t==="keuze"&&!mcGoed)mcNew();if(t==="happer"&&!hpVak.length)hpNew();if(t==="kaartje")kjNew()}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.t)};
+$("mcNew").onclick=mcNew;$("mcSrt").onchange=mcNew;
+$("hpNew").onclick=()=>hpNew();$("hpShow").onclick=hpShow;
+$("kjNew").onclick=kjNew;$("kjShow").onclick=kjShow;
+$("plGooi").onclick=plGooien;$("plNieuw").onclick=plNieuw;
+$("plBeurt").onclick=()=>{plBeurt=1-plBeurt;plDob=null;$("plDob").textContent="– × –";$("plSub").textContent=`${plNamen[plBeurt]} is aan de beurt. Gooi de dobbelstenen.`};
 
 // ---------- doortellen (in tienduizendsten)
 const dec=s=>{s=String(s).trim().replace(".",",");const i=s.indexOf(",");return i<0?0:s.length-i-1};
@@ -647,7 +821,7 @@ const fmtK=(k,d)=>(k/10000).toLocaleString("nl-NL",{minimumFractionDigits:d,maxi
 let tv=0,ts=2500,td=2,thide=false,trail=[];
 function telReset(){tv=toK($("tStart").value)||0;ts=toK($("tStep").value)||0;td=Math.max(dec($("tStart").value),dec($("tStep").value));trail=[];telDraw(true)}
 function telTrail(){$("tTrail").innerHTML=trail.slice(-6).map(k=>`<span>${fmtK(k,td)}</span>`).join("")}
-function telDraw(first){$("tBig").textContent=fmtK(tv,td);const heel=tv%10000===0&&!first;$("tBig").classList.toggle("red",heel);$("tSub").textContent=heel?"Heel getal!":first?"Startgetal. Wat komt hierna?":"";telTrail()}
+function telDraw(first){$("tBig").textContent=fmtK(tv,td);const heel=tv%10000===0&&!first;$("tBig").classList.toggle("red",heel);$("tSub").textContent=heel?"Heel getal!":first?`Startgetal. Tel door met sprongen van ${$("tStep").value}.`:"";telTrail()}
 $("tNext").onclick=()=>{if(thide&&$("tBig").textContent==="?"){telDraw();return}trail.push(tv);tv+=$("tTerug").checked?-ts:ts;if(thide){$("tBig").textContent="?";$("tBig").classList.remove("red");$("tSub").textContent="Wat is het volgende getal? Klik om te controleren.";telTrail()}else telDraw()};
 $("tHide").onclick=()=>{thide=!thide;$("tHide").textContent=thide?"Volgende laten zien":"Volgende verbergen"};
 $("tReset").onclick=telReset;for(const id of["tStart","tStep"])$(id).onchange=telReset;telReset();
@@ -1283,7 +1457,8 @@ $("scDone").onclick=()=>setMode("home");
 // ---------- willekeurige beurt
 function kiesBeurt(){const naam="nummer "+(1+Math.floor(Math.random()*AANTAL));
  $("beurtNaam").textContent=naam;$("beurtNaam").classList.remove("pop");void $("beurtNaam").offsetWidth;$("beurtNaam").classList.add("pop");sfx("punt")}
-$("gBeurt").onclick=kiesBeurt;
+$("gBeurt").onclick=kiesBeurt;$("gBeurt").title="Kiest willekeurig een kind dat de uitleg geeft";
+$("gReg").onclick=()=>{REGAAN=!REGAAN;store.set("rs-regels",REGAAN?"1":"0");toonRegels($("gTitle").textContent)};
 // ---------- basis + plus, bordjes omhoog
 let PLUS=store.get("rs-plus")!=="0";
 $("nPlus").textContent=PLUS?"Plus-som aan":"Plus-som uit";$("nPlus").setAttribute("aria-pressed",PLUS);
