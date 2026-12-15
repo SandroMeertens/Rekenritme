@@ -616,7 +616,7 @@ if($("fZoek")){$("fZoek").oninput=alle;$("fZoek").onsearch=alle};
 function setMode(m){stopRun();document.body.classList.remove("playing");document.body.classList.remove("autoOn");document.body.classList.remove("uitLes");$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);for(const[b,v,k]of[["mHome","vHome","home"],["mLes","vLes","les"],["mAuto","vAuto","auto"],["mAlle","vAlle","alle"],["mTiles","vTiles","tiles"],["nMuur","vMuur","muur"],["nScores","vScores","scores"],["nUit","vUitleg","uitleg"],["nKaart","vKaarten","kaarten"],["nWeek","vWeek","week"]]){if(k!=="home")$(b).setAttribute("aria-pressed",m===k);$(v).hidden=m!==k}$("modeBar").hidden=m!=="les"&&m!=="auto"&&m!=="alle"&&m!=="tiles";$("modeKop").hidden=$("modeBar").hidden;$("nKies").setAttribute("aria-pressed",m!=="home");$("legend").hidden=m!=="les"&&m!=="alle";if(m==="home")renderDay();$("uitleg").className="uitleg";if(m==="alle"){cur=null;alle()}if(m==="les")show();window.scrollTo(0,0)}
 $("mHome").onclick=()=>setMode("home");$("nToday").onclick=()=>setMode("home");$("nKies").onclick=()=>{lastMode="les";setMode("les")};$("mTiles").onclick=()=>{lastMode="tiles";setMode("tiles")};
 $("nSet").onclick=()=>{const o=$("setPanel").hidden;$("setPanel").hidden=!o;$("nSet").setAttribute("aria-expanded",o)};
-if($("nMeer")&&$("meerG"))$("nMeer").onclick=()=>{const o=$("meerG").hidden;$("meerG").hidden=!o;$("nMeer").setAttribute("aria-expanded",o)};$("mLes").onclick=()=>setMode("les");$("mAlle").onclick=()=>setMode("alle");$("mAuto").onclick=()=>setMode("auto");$("gBack").onclick=()=>setMode(lastMode);
+$("mLes").onclick=()=>setMode("les");$("mAlle").onclick=()=>setMode("alle");$("mAuto").onclick=()=>setMode("auto");$("gBack").onclick=()=>setMode(lastMode);
 let lastMode="home";for(const id of["mHome","mLes","mAlle","mAuto"])$(id).addEventListener("click",()=>{lastMode={mHome:"home",mLes:"les",mAlle:"alle",mAuto:"auto"}[id]});
 document.querySelector(".top").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;if(c.dataset.fb){const k=c.dataset.fb,f=FB[k],u2=$("uitleg");u2.innerHTML=`<h3>${esc(f[0])}</h3><p>${esc(f[2])}</p><p><b>Nodig:</b> ${esc(f[1])}</p>`;u2.className="uitleg open";if(k==="auto"&&cur){const[aw2,al2]=autoVoorLes(cur[0],parseInt(cur[1]));autoSel(aw2,al2[0]);lastMode="les";flow=0;startAuto()}return}const n=c.dataset.n,r=C[n];if(!r)return;const u=$("uitleg");u.innerHTML=`<h3>${esc(n)}</h3><p>${esc(r[3])}</p><p><b>Nodig:</b> ${esc(r[2])} · <b>Inzet:</b> ${esc(r[1])}${r[5]?` · <b>Boek:</b> p. ${r[5]}`:""}</p>${r[4]?`<p><b>Staat klaar op het digibord hieronder.</b></p>`:""}`;u.className="uitleg open";if(r[4]){flow=0;setHead(n,r[3]);open(r[4])}});
 function open(d){const t=d[0],p=cur&&cur[6]||{};
@@ -983,8 +983,7 @@ function zelfKand(lw,spel){const ws=weekSpel(lw),dom=ws?C[ws][0]:null;
 function zelfBouw(){const m={},tel={};
  for(let b=1;b<=9;b++)for(let l=1;l<=18;l++){if(l===13)continue;
   const lw=(b-1)*4+Math.ceil(l/5),al=A[lw-1];if(!al)continue;
-  const rij=L.filter(x=>x[0]===b),uit=[];
-  let k=zelfKand(lw,null);if(!k.length)continue;
+  const k=zelfKand(lw,null);if(!k.length)continue;
   let beste=k[0],min=Infinity;
   for(const x of k){const t=tel[x]||0;if(t<min){min=t;beste=x}}
   tel[beste]=(tel[beste]||0)+1;m[b*100+l]=beste}
@@ -1521,7 +1520,7 @@ function kaartTekst(){return kaartSpellen().map(n=>{const r=C[n];return `${n}\n$
 function kaartKopie(){try{navigator.clipboard.writeText(kaartTekst()).then(()=>{$("kMeld").textContent="Gekopieerd. Plak het in Word en print het.";sfx("ding")},()=>{$("kMeld").textContent="Kopiëren lukte niet."})}catch(e){$("kMeld").textContent="Kopiëren lukte niet."}}
 async function kaartDownload(){const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Spelkaarten rekenen groep 8</title>
 <style>body{font:14px/1.45 system-ui,sans-serif;margin:14mm;color:#111}h1{font-size:20px}
-.k{break-inside:avoid;border:2px solid #111;border-radius:var(--r1);padding:10px 12px;margin:0 0 8px}
+.k{break-inside:avoid;border:2px solid #111;border-radius:8px;padding:10px 12px;margin:0 0 8px}
 .k h3{margin:0 0 4px;font-size:16px}.k p{margin:3px 0}.n{color:#444;font-size:13px}
 @media print{@page{margin:12mm}.wrap{columns:2;column-gap:10mm}}</style></head><body>
 <h1>Spelkaarten rekenen groep 8</h1><div class="wrap">${kaartSpellen().map(n=>{const r=C[n];
@@ -1568,23 +1567,22 @@ function weekKopie(){try{navigator.clipboard.writeText(weekTekst()).then(()=>{$(
 async function weekDownload(){const{b,w,out}=weekLessen();
  const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Rekenen groep 8 - blok ${b} week ${w}</title>
 <style>body{font:14px/1.5 system-ui,sans-serif;margin:14mm;color:#111}h1{font-size:20px;margin:0 0 2px}h2{font-size:13px;color:#555;font-weight:600;margin:0 0 14px}
-.l{break-inside:avoid;border:1px solid #111;border-radius:var(--r1);padding:10px 12px;margin:0 0 8px}
+.l{break-inside:avoid;border:1px solid #111;border-radius:8px;padding:10px 12px;margin:0 0 8px}
 .l h3{margin:0 0 6px;font-size:15px}.l ol{margin:0;padding-left:18px}.l li{margin:2px 0}.l em{font-style:normal;color:#555;display:inline-block;min-width:62px}.nodig{margin:0 0 12px;color:#333}
 @media print{@page{margin:12mm}}</style></head><body>
-<h1>Rekenen groep 8 &middot; blok ${b} week ${w}</h1><h2>${esc(A[out[0].p.lw-1][0])} &middot; uitgedraaid op ${esc(datumTekst(vandaagStr()))}</h2>
+<h1>Rekenen groep 8 &middot; blok ${b} week ${w}</h1><h2>Automatiseren: ${esc(A[out[0].p.lw-1][0].replace(/^./,c=>c.toLowerCase()))} &middot; uitgedraaid op ${esc(datumTekst(vandaagStr()))}</h2>
 <p class="nodig"><b>Nodig deze week:</b> ${esc(weekNodig(out))}</p>
 ${wkGroep(out).map(o=>{const p=o.p;
- return `<div class="l"><h3>${esc(o.lab)} &mdash; ${esc(p.doel||p.al[1])}</h3><ol>
+ return `<div class="l"><h3>${esc(o.lab)}${p.soort?" &middot; "+esc(p.soort):""} &mdash; ${esc(p.doel||p.al[1])}</h3><ol>
  <li><em>10 min</em> ${esc(p.al[1])} &middot; ${esc(wvName(p.al[3]))}</li>
- <li><em>&plusmn; 15 min</em> ${p.spel?esc(p.spel):"geen spel &middot; werk uit de methode"}</li>
- <li><em>&plusmn; 20 min</em> ${p.zelf?esc(p.zelf):"werk uit het werkboek"}</li></ol></div>`}).join("")}
+ <li><em>&plusmn; 15 min</em> ${p.spel?esc(p.spel):(p.n===13?"Doen-les uit het boek":"Werk uit de methode")}</li>
+ <li><em>&plusmn; 20 min</em> ${p.zelf?esc(p.zelf):"Werk uit het werkboek"}</li></ol></div>`}).join("")}
 </body></html>`;
  const hoe=await bewaarBestand(`Rekenen groep 8 - blok ${b} week ${w}.html`,doc);
  $("wkMeld").textContent=hoe?"Opgeslagen. Open het bestand en druk op Ctrl+P.":"Opslaan lukte niet. Gebruik Kopieer als tekst.";if(hoe)sfx("ding")}
 $("nWeek").onclick=()=>{setMode("week");weekView()};
 if($("setAantal")){const si=$("setAantal");si.value=AANTAL;
  si.onchange=()=>{AANTAL=Math.max(1,Math.min(40,+si.value||25));si.value=AANTAL;store.set("rs-aantal",AANTAL)}}
-if($("dWeek"))$("dWeek").onclick=()=>{setMode("week");weekView()};
 $("wkDone").onclick=()=>setMode("home");
 $("kaartDone").onclick=()=>setMode("home");
 
