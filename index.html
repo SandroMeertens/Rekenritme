@@ -2928,6 +2928,53 @@ body.playing:not(.autoOn) .stage .qKaart .qAnt{font-size:clamp(32px,4.6vw,72px)}
 .navLev{background:#121a33!important;color:#ffd166!important;border-color:#2a3a6b!important;letter-spacing:.04em}
 @media(min-width:1200px){#p-quiz{padding-left:calc(clamp(170px,14vw,210px) + 52px)!important}#p-quiz .arena{width:clamp(170px,14vw,210px)}}
 .uitMon.weg{animation:baasWeg 1.4s .9s forwards}
+
+/* ===== grafische update: game-stijl door de hele app ===== */
+:root{--hud:#121a33;--hud2:#1c2a55;--cyan:#7df9ff;--goud:#ffd166}
+/* knoppen: stevig, met een 'druk'-rand */
+.go{box-shadow:0 4px 0 #1736a3,0 12px 22px -12px rgba(31,78,216,.7)!important;transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #1736a3!important}
+/* startscherm: missie-briefing */
+#vHome .dayHead{background-color:var(--hud)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='120' viewBox='0 0 420 120'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M20 96h380' stroke='%237df9ff' stroke-opacity='.25' stroke-width='3'/%3E%3Cpath d='M40 88v16M140 88v16M240 88v16M340 88v16' stroke='%237df9ff' stroke-opacity='.25' stroke-width='3'/%3E%3Cpath d='M40 84c10-60 90-60 100 0M140 84c10-60 90-60 100 0M240 84c10-60 90-60 100 0' stroke='%23ffd166' stroke-opacity='.75' stroke-width='4'/%3E%3Ccircle cx='340' cy='84' r='7' fill='%23ffd166'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(rgba(125,249,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,249,255,.05) 1px,transparent 1px),linear-gradient(135deg,#121a33,#1c2a55)!important;background-repeat:no-repeat,repeat,repeat,no-repeat!important;background-position:right 250px bottom -16px,0 0,0 0,0 0!important;background-size:330px auto,18px 18px,18px 18px,auto!important;border:1px solid #2a3a6b!important;box-shadow:0 24px 44px -26px rgba(11,18,38,.85)!important}
+#vHome .dayHead::before{content:"Missie van vandaag"!important;color:var(--cyan)!important}
+#vHome .dayHead h1{color:#fff!important}
+#vHome .lesRij .kick2{background:rgba(255,255,255,.06);border-color:#2a3a6b;color:#e8eefc}
+#vHome .lesRij .arrow{background:rgba(255,255,255,.06);border-color:#2a3a6b;color:#e8eefc;box-shadow:none}
+#vHome .lesRij .arrow:hover{background:rgba(125,249,255,.15)}
+@media(max-width:900px){#vHome .dayHead{background-image:linear-gradient(rgba(125,249,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,249,255,.05) 1px,transparent 1px),linear-gradient(135deg,#121a33,#1c2a55)!important;background-size:18px 18px,18px 18px,auto!important;background-position:0 0,0 0,0 0!important;background-repeat:repeat,repeat,no-repeat!important}}
+/* rondekaarten: missiekaarten met zeshoek-nummer */
+.pc .n b{border-radius:0!important;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);width:30px!important;height:32px!important;background:var(--hud)!important;color:#fff!important}
+.pc.volgende .n b{background:linear-gradient(180deg,#ffd166,#f59e0b)!important;color:var(--hud)!important}
+.pc.done .n b{background:#15803d!important;color:#fff!important}
+.pc .n{text-transform:uppercase;letter-spacing:.08em;font-size:12px!important}
+.pc.volgende{border-color:#9fb6f2!important}
+.pc.volgende::after{content:"Volgende";position:absolute;top:-11px;right:16px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--goud);color:var(--hud);padding:3px 10px;border-radius:999px}
+.pc{position:relative}
+/* kaartkoppen in alle spellen: donkere game-balk */
+.qKaart .qKop,.spelKop{background:linear-gradient(90deg,var(--hud),var(--hud2) 50%,var(--hud))!important;color:#fff;letter-spacing:.12em}
+.qKaart.groen .qKop{background:linear-gradient(90deg,#14532d,#15803d 50%,#14532d)!important}
+.qKaart.rood .qKop{background:linear-gradient(90deg,#7f1d1d,#b91c1c 50%,#7f1d1d)!important}
+.qKaart.baas .qKop{background:linear-gradient(90deg,#3b1d70,#121a33 50%,#3b1d70)!important}
+.vormLab{background:rgba(125,249,255,.14)!important;color:var(--cyan)!important;border:1px solid rgba(125,249,255,.35)}
+.vormLab.v-baas,.vormLab.v-op{background:var(--goud)!important;color:var(--hud)!important;border-color:transparent}
+.qKaart,.spelKaart{border-color:#c9d6f5!important}
+/* aftellen: game-countdown */
+.afKaart{background:var(--hud)!important;border:2px solid var(--cyan)!important;box-shadow:0 0 0 4px rgba(125,249,255,.15),0 24px 50px -20px rgba(11,18,38,.9)!important;color:#e8eefc}
+.afKaart b{color:#fff!important;text-shadow:0 4px 0 #1f4ed8}
+.afKaart span,.afKaart .afNu{color:var(--cyan)!important}
+.afKaart.buur{border-color:var(--goud)!important}.afKaart.buur b{color:var(--goud)!important;text-shadow:none}
+/* spelregels: briefing-kaart */
+.regKaart{padding:0!important;overflow:hidden;border:1px solid #2a3a6b}
+.regKaart h3{margin:0!important;padding:14px 26px!important;background:linear-gradient(rgba(125,249,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,249,255,.05) 1px,transparent 1px),linear-gradient(90deg,var(--hud),var(--hud2))!important;background-size:18px 18px,18px 18px,auto!important;color:#fff!important;text-transform:uppercase;letter-spacing:.12em;font-size:16px!important}
+.regKaart h3::before{content:"Briefing · ";color:var(--cyan)}
+.regKaart ol,.regKaart p,.regKaart .row{margin-left:26px;margin-right:26px}
+.regKaart .row{margin-bottom:22px}
+.regKaart ol li::marker{color:#1f4ed8;font-weight:800}
+/* ronde klaar */
+.klaarK:not(.uit):not(.lvUp){background:var(--hud)!important;border:1px solid #2a3a6b}
+.klaarK:not(.uit):not(.lvUp) b{color:#fff!important}
+.klaarK:not(.uit):not(.lvUp) span{color:#c9d4f2}
+.pc{overflow:visible!important}
 </style>
 </body>
 </html>
