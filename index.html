@@ -192,7 +192,7 @@ p.bonus{display:table}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <nav class="nav"><div class="wrap navIn">
-  <button class="brand" id="mHome" aria-label="Naar de startpagina"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f4ed8"/><path d="M7 28h26" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M9 25v6M20 25v6M31 25v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M9 24c1-9 10-9 11 0M20 24c1-9 10-9 11 0" fill="none" stroke="#ffd166" stroke-width="2.8" stroke-linecap="round"/><circle cx="31" cy="24" r="2.6" fill="#ffd166"/></svg><i style="font-style:normal">Reken<b>ritme</b></i><span>8</span></button>
+  <button class="brand" id="mHome" aria-label="Naar de startpagina"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f4ed8"/><path d="M7 28h26" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M9 25v6M20 25v6M31 25v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M9 24c1-9 10-9 11 0M20 24c1-9 10-9 11 0" fill="none" stroke="#ffd166" stroke-width="2.8" stroke-linecap="round"/><circle cx="31" cy="24" r="2.6" fill="#ffd166"/></svg><i style="font-style:normal">Reken<b>ritme</b></i><span>8</span></button><span class="navLev" id="navLev"></span>
   <div class="nr"><button class="nb" id="nToday">Vandaag</button><button class="nb" id="nSet" aria-expanded="false">Meer</button></div>
 </div>
 <div class="setPanel" id="setPanel" hidden><div class="wrap setIn">
@@ -502,7 +502,12 @@ body.scoreOn main{padding-bottom:120px}
       <label>Soort som <select id="qType"></select></label>
       <label>Niveau <select id="qLev"><option value="F">F</option><option value="S" selected>S</option><option value="P">Plus</option></select></label>
     </div></details>
-    <p class="sub" id="qTop" style="margin-top:18px"></p>
+    <div class="arena" id="arena">
+      <div class="arLev"><span class="arBadge" id="arLev">1</span><div><b id="arTitel">Telraam</b><span class="arXp"><i id="arXpBar"></i></span><small id="arXpTxt">0 XP</small></div></div>
+      <div class="arBaas"><div class="arMon" id="arMon"></div><div><b id="arNaam">Kommakraker</b><span class="arHp" id="arHp"></span></div></div>
+      <div class="arCombo" id="arCombo"><b>🔥 ×1</b><small>reeks 0</small></div>
+    </div>
+    <p class="sub" id="qTop" style="margin-top:10px"></p>
     <div class="qDots" id="qDots" aria-hidden="true"></div>
     <div class="qKaart" id="qKaart">
       <div class="qKop"><span id="qCount"></span></div>
@@ -512,7 +517,7 @@ body.scoreOn main{padding-bottom:120px}
       <div class="big mid qAnt" id="qA">&nbsp;</div>
       <p class="qUit" id="qUit" hidden></p>
     </div>
-    <div class="row center"><button id="qShow">Antwoord</button><button class="ghost" id="qFout" hidden title="Er komt straks een soortgelijke som terug">Veel fout? Straks nog eens</button><button class="go" id="qNext">Volgende</button></div>
+    <div class="row center"><button id="qShow">Antwoord</button><button class="ghost" id="qFout" hidden title="Er komt straks een soortgelijke som terug">Veel fout? Geen treffer, komt terug</button><button class="go" id="qNext">Volgende</button></div>
     
   </section>
 
@@ -766,7 +771,7 @@ function toonRegels(naam,altijd){const box=$("gRegels"),knop=$("gReg"),r=REGELS[
 const SPELIC={"klok": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/>", "strook": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"11\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M12 5v4M9 11v4M15 11v4\"/><rect x=\"3\" y=\"17\" width=\"18\" height=\"3\" rx=\"1\"/>", "taart": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3v9h9\"/><path d=\"M12 12l-6.4 6.4\"/>", "happer": "<path d=\"M12 3l9 9-9 9-9-9z\"/><path d=\"M12 3v18M3 12h18\"/>", "sprong": "<path d=\"M3 18h18\"/><path d=\"M5 16v4M12 16v4M19 16v4\"/><path d=\"M5 15c1.5-8 5.5-8 7 0M12 15c1.5-8 5.5-8 7 0\"/>", "komma": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M8 9.5v5M12 13.5c.6 0 1 .5 1 1.2 0 1-.6 1.8-1.6 2.3\"/><circle cx=\"16.5\" cy=\"12\" r=\"2.3\"/>", "raad": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>", "procent": "<path d=\"M19 5L5 19\"/><circle cx=\"7\" cy=\"7\" r=\"2.5\"/><circle cx=\"17\" cy=\"17\" r=\"2.5\"/>", "dobbel": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><circle cx=\"9\" cy=\"9\" r=\"1.2\"/><circle cx=\"15\" cy=\"15\" r=\"1.2\"/><circle cx=\"15\" cy=\"9\" r=\"1.2\"/><circle cx=\"9\" cy=\"15\" r=\"1.2\"/>", "ballen": "<circle cx=\"8\" cy=\"9\" r=\"4\"/><circle cx=\"16\" cy=\"9\" r=\"4\"/><circle cx=\"12\" cy=\"16\" r=\"4\"/>", "bingo": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 3v18M15 3v18M3 9h18M3 15h18\"/><path d=\"M10.5 10.5l3 3M13.5 10.5l-3 3\"/>", "praat": "<path d=\"M4 5h16v10H9l-5 4z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "staan": "<circle cx=\"12\" cy=\"5\" r=\"2.2\"/><path d=\"M12 8v7M8 11l4-2 4 2M9 21l3-6 3 6\"/>", "schat": "<path d=\"M5 9c2-2 4-2 7 0s5 2 7 0M5 15c2-2 4-2 7 0s5 2 7 0\"/>", "keuze": "<rect x=\"3\" y=\"3\" width=\"8\" height=\"8\" rx=\"2\"/><rect x=\"13\" y=\"3\" width=\"8\" height=\"8\" rx=\"2\"/><rect x=\"3\" y=\"13\" width=\"8\" height=\"8\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"8\" height=\"8\" rx=\"2\"/><path d=\"M15 17l1.5 1.5L19 15\"/>", "orden": "<path d=\"M5 20V14M10 20V10M15 20V7M20 20V4\"/>"};const SPELVAN={"Breuken draaien": "klok", "Hoe laat is het?": "klok", "Strokenbord": "strook", "Raad de toverstrook": "strook", "Hoeveel strook verschil?": "strook", "Breuk min breuk": "strook", "Samen 1": "strook", "De som van Jasja": "strook", "Codenaam": "strook", "Breuk keer breuk": "taart", "Breuk door breuk": "taart", "Wat kost het?": "taart", "Breukentafelrace": "taart", "Breukenhapperen (1)": "happer", "Breukenhapperen (2)": "happer", "Kommahapperen": "happer", "Tikkie treuzel": "sprong", "Tikkie turbo": "sprong", "Kommaballen": "sprong", "Tafel van 1": "sprong", "Kommasnelweg": "sprong", "Kommagetal keer 10, 100, 1000": "komma", "Kommagetal delen door 10, 100, 1000": "komma", "Kommagetal keer kommagetal": "komma", "Product schatten, komma plakken": "komma", "Mijn kommagetal": "komma", "Dicht-dichter-dichtst": "komma", "Raad mijn kommagetal": "raad", "In zo min mogelijk beurten": "raad", "Kortingsronde": "procent", "Drie namen": "procent", "Inpolderen": "dobbel", "Ballen met getallen": "ballen", "Tafelbingo": "bingo", "Wat antwoordt de patiënt?": "praat", "Wat hoort de patiënt?": "praat", "Deelbaar? Sta op!": "staan", "Schat de deling": "schat", "Multiple choice": "keuze", "Ordenrace breuken": "orden", "Ordenrace kommagetallen": "orden"};
 const spelIcoon=n=>{const k=SPELVAN[n]||(C[n]&&/breuk/i.test(C[n][0])?"strook":"sprong");return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SPELIC[k]}</svg>`};
 function binnen(){const st=document.querySelector(".stage:not([hidden])");if(!st)return;st.classList.remove("binnen");void st.offsetWidth;st.classList.add("binnen")}
-function rondeKlaar(){const o=document.createElement("div");o.className="klaarO";o.innerHTML=`<div class="klaarK"><span class="klaarIc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z"/></svg></span><b>Ronde klaar!</b><span>10 sommen samen gedaan</span></div>`;document.body.appendChild(o);const weg=()=>o.remove();o.onclick=weg;setTimeout(weg,2400)}
+function rondeKlaar(sc,nieuw,rec){const o=document.createElement("div");o.className="klaarO";o.innerHTML=`<div class="klaarK"><span class="klaarIc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z"/></svg></span><b>Ronde klaar!</b><span>${sc==null?"10 sommen samen gedaan":`Klasscore <strong>${sc} van 10</strong>${nieuw?" · nieuw klasrecord!":` · record ${rec}`}`}</span></div>`;document.body.appendChild(o);const weg=()=>o.remove();o.onclick=weg;setTimeout(weg,3200)}
 function setHead(t,r){SPELNU=t;$("gTitle").textContent=t;{const ic=$("gIcon");if(ic){ic.innerHTML=C[t]?spelIcoon(t):"";ic.hidden=!C[t]}}setTimeout(binnen,0);$("gRule").textContent=(r||"").replace(/^./,c=>c.toUpperCase());headSet=true;toonRegels(t)}
 function nextBtn(){const g=$("gNext");if(typeof flow==="undefined"||!(flow===2||flow===3)){g.hidden=true;return}const p=planVoor(...dagBL());g.hidden=false;g.textContent=flow===2?(p.zelf&&C[p.zelf][4]?"Klaar · naar de verwerking ›":"Klaar · terug naar vandaag ›"):"Les klaar ✓"}
 function stopRun(){if(typeof tick!=="undefined"&&tick){clearInterval(tick);tick=null}}
@@ -1066,23 +1071,76 @@ schat:["Schat de deling",lv=>{const d=lv==="P"?rnd(102,499):rnd(lv==="F"?11:13,l
 $("qType").innerHTML=Object.keys(Q).map(k=>`<option value="${k}">${Q[k][0]}</option>`).join("");
 let qCur=null,qN=0;
 let qTerug=[],qOpnieuw=false;const GEEN_STER=["koppel","ordB","ordK","deelb"];
-function qNew(){const fam=$("qType").value,lv=$("qLev").value;const t=qTerug.findIndex(x=>x.due<=qN+1&&x.fam===fam);qOpnieuw=t>=0;if(qOpnieuw)qTerug.splice(t,1);
- qCur=Q[fam][1](lv);qN++;$("qFout").hidden=true;
- if(!GEEN_STER.includes(fam)){let st;for(let i=0;i<6;i++){st=Q[fam][1]("P");if(st.q!==qCur.q)break}qCur.ster=st;const d=document.createElement("div");d.innerHTML=st.q;
+
+/* ---------- Automatiseer-game: klas tegen de rekenbaas ---------- */
+const BAZEN=[["Kommakraker","#1f4ed8",0],["Breukbreker","#7c3aed",1],["Procentpiraat","#0f766e",2],["Deelduivel","#b91c1c",3],["Tafeltrol","#b45309",1],["Schatschurk","#334155",2]];
+const TITELS=["Telraam","Turbo-teller","Sprongmeester","Kommakampioen","Breukenbaas","Procentprof","Rekenridder","Sommenstorm","Rekenlegende","Grootmeester"];
+const BAASHP=8;
+let GAME={xp:0},AR={hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[0],klaar:false};
+try{GAME=Object.assign(GAME,JSON.parse(store.get("rs-game")||"{}"))}catch(e){}
+const levelVan=xp=>{let l=1,nodig=150,tot=0;while(xp>=tot+nodig){tot+=nodig;l++;nodig=150+l*60}return{l,van:tot,tot:tot+nodig}};
+function baasSvg(kleur,v){const hoorn=v===0?'<path d="M30 30l-8-18 16 10M70 30l8-18-16 10" fill="'+kleur+'"/>':v===1?'<circle cx="34" cy="16" r="7" fill="'+kleur+'"/><circle cx="66" cy="16" r="7" fill="'+kleur+'"/><path d="M34 22v10M66 22v10" stroke="'+kleur+'" stroke-width="4"/>':v===2?'<path d="M24 34c-2-14 10-24 26-24s28 10 26 24" fill="#16213e"/><path d="M30 24h40" stroke="#ffd166" stroke-width="4"/>':'<path d="M26 32l-6-20 14 12M74 32l6-20-14 12" fill="#ffd166"/>';
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${hoorn}<path d="M18 56c0-20 14-30 32-30s32 10 32 30v20c0 10-6 14-12 10-4 6-10 6-14 0-4 6-10 6-14 0-6 4-12 0-12-10z" fill="${kleur}"/><circle cx="38" cy="54" r="9" fill="#fff"/><circle cx="62" cy="54" r="9" fill="#fff"/><circle class="oog" cx="40" cy="56" r="4" fill="#16213e"/><circle class="oog" cx="64" cy="56" r="4" fill="#16213e"/><path d="M38 72q12 8 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`}
+function arTeken(){const L=levelVan(GAME.xp);$("arLev").textContent=L.l;$("arTitel").textContent=TITELS[Math.min(L.l-1,TITELS.length-1)];
+ $("arXpBar").style.width=Math.round(100*(GAME.xp-L.van)/(L.tot-L.van))+"%";$("arXpTxt").textContent=`${GAME.xp} XP · nog ${L.tot-GAME.xp} tot level ${L.l+1}`;
+ $("arNaam").textContent=AR.baas[0];$("arHp").innerHTML=Array.from({length:BAASHP},(_,i)=>`<i class="${i<AR.hp?"vol":""}"></i>`).join("");
+ const m=1+Math.min(2,Math.floor(AR.reeks/3));$("arCombo").innerHTML=`<b>🔥 ×${m}</b><small>${AR.reeks} goed op rij</small>`;$("arCombo").classList.toggle("heet",m>1);
+ const lv=document.getElementById("navLev");if(lv)lv.textContent=`Level ${L.l} · ${TITELS[Math.min(L.l-1,TITELS.length-1)]}`}
+function arNieuw(){const fam=$("qType").value;let h=0;for(const c of fam)h=(h*31+c.charCodeAt(0))%997;AR={hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[(h+Math.floor(qN/10))%BAZEN.length],klaar:false};
+ $("arMon").innerHTML=baasSvg(AR.baas[1],AR.baas[2]);$("arMon").classList.remove("weg");arTeken()}
+function zwef(t,cls){const z=document.createElement("span");z.className="zwef "+(cls||"");z.textContent=t;$("arena").appendChild(z);setTimeout(()=>z.remove(),1100)}
+function arRaak(){if(!qCur||qCur.geteld)return;qCur.geteld=true;AR.reeks++;AR.hits++;const m=1+Math.min(2,Math.floor((AR.reeks-1)/3)),d=qCur.vorm==="baas"?2:1,xp=10*m*(qCur.vorm==="baas"?2:1);
+ AR.dmg+=d;AR.hp=Math.max(0,BAASHP-AR.dmg);qCur.xp=xp;qCur.d=d;geefXp(xp);const mon=$("arMon");mon.classList.remove("raak");void mon.offsetWidth;mon.classList.add("raak");zwef(`−${d} ❤`, "rood");setTimeout(()=>zwef(`+${xp} XP`,"xp"),180);sfx("punt");arTeken()}
+function arMis(){if(!qCur||!qCur.geteld||qCur.mis)return;qCur.mis=true;AR.reeks=0;AR.hits--;AR.dmg-=qCur.d;AR.hp=Math.max(0,BAASHP-AR.dmg);geefXp(-qCur.xp);zwef("Reeks kwijt","grijs");arTeken()}
+function geefXp(x){const voor=levelVan(GAME.xp).l;GAME.xp=Math.max(0,GAME.xp+x);store.set("rs-game",JSON.stringify(GAME));const na=levelVan(GAME.xp).l;if(na>voor){if(document.querySelector(".klaarO"))lvWacht=na;else setTimeout(()=>levelUp(na),700)}}
+let lvWacht=0;
+function levelUp(l){const o=document.createElement("div");o.className="klaarO";o.innerHTML=`<div class="klaarK lvUp"><span class="lvNr">${l}</span><b>Level ${l}!</b><span>De klas is nu <strong>${TITELS[Math.min(l-1,TITELS.length-1)]}</strong></span></div>`;document.body.appendChild(o);sfx("fanfare");confetti(220,.5,.3);o.onclick=()=>o.remove();setTimeout(()=>o.remove(),3200)}
+function arUitslag(daarna){const win=AR.dmg>=BAASHP,sc=AR.hits;let rec={};try{rec=JSON.parse(store.get("rs-rec")||"{}")}catch(e){}const fam=$("qType").value,oud=rec[fam]||0,nieuw=sc>oud;if(nieuw){rec[fam]=sc;store.set("rs-rec",JSON.stringify(rec))}
+ if(win)geefXp(50);const o=document.createElement("div");o.className="klaarO";
+ o.innerHTML=`<div class="klaarK uit${win?" win":""}"><div class="uitMon${win?" weg":""}">${baasSvg(AR.baas[1],AR.baas[2])}</div><b>${win?AR.baas[0]+" verslagen!":AR.baas[0]+" ontsnapt…"}</b><span>${win?"+50 XP bonus voor de hele klas":"Nog "+(BAASHP-AR.dmg)+" ❤ over. Volgende ronde pakken we hem!"}</span><span>Klasscore <strong>${sc} van 10</strong>${nieuw&&sc>0?" · nieuw klasrecord!":oud?` · record ${Math.max(oud,sc)}`:""}</span><button class="go xl" id="uitVerder">Volgende ronde ›</button></div>`;
+ document.body.appendChild(o);sfx(win?"fanfare":"gong");if(win)confetti(260,.5,.3);const weg=()=>{o.remove();daarna();if(lvWacht){const l=lvWacht;lvWacht=0;setTimeout(()=>levelUp(l),300)}};o.querySelector("#uitVerder").onclick=weg}
+const VORM=["bord","bord","staan","bord","vier","fout","bord","verzin","bord","baas"],VORMNAAM={bord:"",staan:"Staan of zitten",vier:"Kies uit vier",fout:"Zoek de fout",verzin:"Verzin de som",baas:"Baas-som"},
+ ALLEEN_BORD=["koppel","ordB","ordK","deelb"],LVOP={F:"S",S:"P",P:"P"};
+let qFoutR=0;
+const tekst=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim()};
+function afleiders(o,fam,lv,n){const uit=[],t=tekst(o.a),zelf=x=>tekst(x)===t;
+ const m=!/<span class="fr"|\//.test(o.a)&&t.match(/^([^\d-]*?)(-?\d[\d.]*(?:,\d+)?)([^\d]*)$/);
+ if(m){const ds=(m[2].split(",")[1]||"").length,v=+m[2].replace(/\./g,"").replace(",","."),st=Math.pow(10,-ds)||1,eu=/€/.test(m[1]);
+  const kand=[v*10,v/10,v+st,v-st,v+10*st,v-10*st,Math.round(v*1.1/st)*st,v+st*5].filter(x=>x>0&&Math.abs(x-v)>1e-9);
+  for(const x of kand.sort(()=>Math.random()-.5)){const f=m[1]+x.toLocaleString("nl-NL",{minimumFractionDigits:eu?2:0,maximumFractionDigits:eu?2:Math.max(ds+2,0)})+m[3];if(!zelf(f)&&!uit.some(u=>tekst(u)===tekst(f)))uit.push(f);if(uit.length>=n)return uit}}
+ for(let i=0;i<40&&uit.length<n;i++){const x=Q[fam][1](lv).a;if(!zelf(x)&&!uit.some(u=>tekst(u)===tekst(x)))uit.push(x)}
+ return uit.length>=n?uit:null}
+function maakVorm(o,fam,lv,vorm){o.vorm="bord";if(ALLEEN_BORD.includes(fam)||vorm==="bord"||vorm==="baas"){if(vorm==="baas")o.vorm="baas";return o}
+ const q=o.q,h=o.h?` <span class="qVr">${o.h}</span>`:"";
+ if(vorm==="staan"){const d=afleiders(o,fam,lv,1);if(!d)return o;const klopt=Math.random()<.5,toon=klopt?o.a:d[0];
+  return Object.assign(o,{vorm,q:`${q} → <span class="qBew">${toon}</span>`,h:"Klopt het? Sta op. Klopt het niet? Blijf zitten.",a:klopt?`Klopt! ${o.a}`:`Klopt niet: ${o.a}`})}
+ if(vorm==="vier"){const d=afleiders(o,fam,lv,3);if(!d)return o;const opt=[o.a,...d].sort(()=>Math.random()-.5),k=opt.indexOf(o.a)+1;
+  return Object.assign(o,{vorm,q:`${q}<span class="qOpt">${opt.map((x,i)=>`<span><b>${i+1}</b>${x}</span>`).join("")}</span>`,h:(o.h?o.h+" ":"")+"Steek 1, 2, 3 of 4 vingers op.",a:`<b class="qNr">${k}</b> ${o.a}`})}
+ if(vorm==="fout"){const r=[o];for(let i=0;i<20&&r.length<3;i++){const x=Q[fam][1](lv);if(!r.some(y=>y.q===x.q))r.push(x)}if(r.length<3||r.some(x=>tekst(x.q).length>28||tekst(x.a).length>16))return o;
+  const k=rnd(0,2),d=afleiders(r[k],fam,lv,1);if(!d)return o;
+  return Object.assign(o,{vorm,q:`<span class="qLijst">${r.map((x,i)=>`<span><b>${i+1}</b>${x.q} → ${i===k?d[0]:x.a}</span>`).join("")}</span>`,h:"Eén antwoord is fout. Schrijf het nummer en het goede antwoord.",a:`<b class="qNr">${k+1}</b> goed is ${r[k].a}`,uit:r[k].uit})}
+ if(vorm==="verzin"){if(tekst(o.a).length>14)return o;return Object.assign(o,{vorm,q:`<span class="qVz">${o.a}</span>`,h:"Dit is het antwoord. Bedenk zelf een som die erbij past. Hoe moeilijker, hoe beter!",a:`Bijvoorbeeld: ${q}`})}
+ return o}
+function qNew(){const fam=$("qType").value,lv0=$("qLev").value;const t=qTerug.findIndex(x=>x.due<=qN+1&&x.fam===fam);qOpnieuw=t>=0;if(qOpnieuw)qTerug.splice(t,1);
+ const nR=(qN%10)+1;if(nR===1){qFoutR=0;arNieuw()}const vorm=qOpnieuw?"bord":VORM[nR-1],lv=nR>=9?LVOP[lv0]:lv0;
+ qCur=maakVorm(Q[fam][1](lv),fam,lv,vorm);qN++;$("qFout").hidden=true;
+ if(!GEEN_STER.includes(fam)&&(qCur.vorm==="bord"||qCur.vorm==="baas")){let st;for(let i=0;i<6;i++){st=Q[fam][1]("P");if(st.q!==qCur.q)break}qCur.ster=st;const d=document.createElement("div");d.innerHTML=st.q;
   $("qSter").innerHTML=`<b>★ Klaar?</b> Probeer ook: <span>${st.q}</span>${st.h&&st.h!==qCur.h?" · "+st.h:""}`;$("qSter").hidden=d.textContent.length>40}else{qCur.ster=null;$("qSter").hidden=true}$("qQ").innerHTML=qCur.q;{const L=$("qQ").textContent.trim().length;$("qQ").classList.toggle("lang",L>14);$("qQ").classList.toggle("langer",L>24)}$("qHelp").innerHTML=qCur.h||"";$("qA").innerHTML="&nbsp;";$("qA").className="big mid qAnt";$("qUit").hidden=true;$("qKaart").classList.remove("groen","rood","om");$("qTop").textContent=Q[$("qType").value][0];{const g=($("gTitle").textContent||"").toLowerCase().trim();$("qTop").hidden=!!g&&Q[$("qType").value][0].toLowerCase().startsWith(g)}const inR=((qN-1)%10)+1;
- $("qCount").innerHTML=qOpnieuw?`Som ${inR} van 10 <span class="bonus">↻ nog een keer</span>`:NIV>=2&&qN%4===0?`Som ${inR} van 10 <span class="bonus">★ bonus</span>`:`Som ${inR} van 10`;
+ $("qCount").innerHTML=qOpnieuw?`Som ${inR} van 10 <span class="bonus">↻ nog een keer</span>`:VORMNAAM[qCur.vorm]?`Som ${inR} van 10 <span class="vormLab v-${qCur.vorm}">${qCur.vorm==="baas"?"👑 ":""}${VORMNAAM[qCur.vorm]}</span>`:inR>=9?`Som ${inR} van 10 <span class="vormLab v-op">Moeilijker</span>`:`Som ${inR} van 10`;
+ $("qKaart").classList.toggle("baas",qCur.vorm==="baas");
  $("qDots").innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<inR-1?"af":i===inR-1?"nu":""}"></i>`).join("");
  const k=$("qKaart");k.classList.remove("om","in");void k.offsetWidth;k.classList.add("in")}
-$("qNext").onclick=qNew;$("qFout").onclick=()=>{qTerug.push({fam:$("qType").value,due:qN+2});$("qFout").hidden=true;$("qFout").blur();sfx("punt")};$("qShow").onclick=()=>{const k=$("qKaart");if(k.classList.contains("om"))return;
+$("qNext").onclick=()=>{if($("qNext").classList.contains("uitslag")){$("qNext").classList.remove("uitslag");$("qNext").textContent="Volgende";arUitslag(qNew);return}qNew()};$("qFout").onclick=()=>{qFoutR++;arMis();qTerug.push({fam:$("qType").value,due:qN+2});$("qFout").hidden=true;$("qFout").blur();sfx("punt")};$("qShow").onclick=()=>{const k=$("qKaart");if(k.classList.contains("om"))return;
  k.classList.remove("in");k.classList.add("draai");
  setTimeout(()=>{const a=$("qA");a.innerHTML=qCur.a;a.className="big mid qAnt toon"+(qCur.goed===false?" nee":"");
   {const st=qCur.ster&&!$("qSter").hidden?`<span class="qUitSter">★ ${qCur.ster.q} → <b>${qCur.ster.a}</b></span>`:"";
    const u=qCur.uit?`<b>Zo reken je het:</b> ${qCur.uit}<span class="qAnders">Wie rekende het anders?</span>`:"";
    if(u||st){$("qUit").innerHTML=u+st;$("qUit").hidden=false}}
-  $("qFout").hidden=false;
+  $("qFout").hidden=false;arRaak();if(qN%10===0){$("qNext").textContent="Uitslag ›";$("qNext").classList.add("uitslag")}
   k.classList.add("om",qCur.goed===false?"rood":"groen");k.classList.remove(qCur.goed===false?"groen":"rood")},210);
  setTimeout(()=>k.classList.remove("draai"),460);
- if(qN%10===0)setTimeout(()=>{sfx("fanfare");confetti(140,.5,.35);$("qCount").innerHTML="Ronde klaar! 10 sommen gedaan";rondeKlaar()},600)};$("qType").onchange=()=>{qN=0;qNew()};$("qLev").onchange=qNew;qNew();
+ if(false)setTimeout(()=>{const fam=$("qType").value,sc=Math.max(0,10-qFoutR);let rec={};try{rec=JSON.parse(store.get("rs-rec")||"{}")}catch(e){}const oud=rec[fam]||0,nieuw=sc>oud;if(nieuw){rec[fam]=sc;store.set("rs-rec",JSON.stringify(rec))}
+  sfx("fanfare");confetti(nieuw?260:140,.5,.35);$("qCount").innerHTML=`Ronde klaar! Klasscore ${sc} van 10`;rondeKlaar(sc,nieuw,Math.max(oud,sc))},600)};$("qType").onchange=()=>{qN=0;$("qNext").classList.remove("uitslag");$("qNext").textContent="Volgende";qNew()};$("qLev").onchange=qNew;qNew();
 
 // ---------- strokenbord
 let sLab=true;
@@ -1685,7 +1743,7 @@ function bordjesOmhoog(daarna,eind){if(afBezig)return;afBezig=true;afTel++;
   else{o.innerHTML=`<div class="afKaart nu"><b class="afNu">${eind||"Bordjes omhoog!"}</b></div>`;sfx("woosh");afT=setTimeout(klaar,800)}};
  o.hidden=false;o.onclick=klaar;
  if(afTel%3===0){o.innerHTML=`<div class="afKaart buur"><b>⇄</b><span>Vergelijk met je buur</span></div>`;sfx("ding");afT=setTimeout(stap,3000);o.onclick=()=>{clearTimeout(afT);o.onclick=klaar;stap()}}else stap()}
-const AFTELKNOP={qShow:()=>$("qType").value==="deelb"?"Sta op of blijf zitten!":"Bordjes omhoog!",
+const AFTELKNOP={qShow:()=>$("qType").value==="deelb"||(qCur&&qCur.vorm==="staan")?"Sta op of blijf zitten!":qCur&&qCur.vorm==="vier"?"Vingers omhoog!":"Bordjes omhoog!",
  pShow:()=>"Bordjes omhoog!",hpShow:()=>"Bordjes omhoog!",aShow:()=>"Wijs nu aan!",dShow:()=>dKlok?"Bordjes omhoog!":"Draai nu!",sTovToon:()=>"Bordjes omhoog!",
  kShow:()=>$("kMode").value==="bingo"?"Roep de uitkomst!":"Bordjes omhoog!"};
 for(const id in AFTELKNOP){const b=document.getElementById(id);if(!b)continue;
@@ -1914,7 +1972,7 @@ const BRIEF=[["Klaarzetten","Elk kind een wisbordje en een stift. Open Rekenritm
  ["Vandaag","Het startscherm toont het doel en drie rondes. Klik bij ronde 1 op Start. Na elke ronde brengt de knop rechtsboven je naar de volgende."],
  ["Iedereen tegelijk","Klik op Antwoord: het bord telt af (3, 2, 1) en dan gaan alle bordjes tegelijk omhoog. Elke derde keer vergelijken de kinderen eerst met hun buur."],
  ["Spelregels","Elk spel opent met de spelregels. Lees ze hardop voor en klik op Begrepen. Opnieuw lezen kan via de knop Spelregels."],
- ["Veel fout?","Klik op Veel fout? Straks nog eens. Twee sommen later komt een soortgelijke som terug."],
+ ["De klas tegen de baas","Bij de sommenspellen speelt de klas samen tegen een rekenbaas. Elk goed antwoord kost de baas een hartje en levert XP op. Ging een som niet goed? Klik op Veel fout: geen treffer, en de som komt later terug."],
  ["Afsluiten","Aan het eind steekt iedereen 1, 2 of 3 vingers op. Klik wat je het meest ziet. Wat lastig was, komt vanzelf terug in een volgende les."]];
 async function briefDownload(){const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Rekenritme voor de vervanger</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;margin:16mm;color:#111}h1{font-size:24px;margin:0 0 4px}.s{color:#555;margin:0 0 14px}
@@ -2689,6 +2747,58 @@ body.playing:not(.autoOn) .stage .qKaart .qAnt{font-size:clamp(32px,4.6vw,72px)}
 #vHome .pc h3{font-size:clamp(21px,1.8vw,26px)}
 .pc:has(.pcIc) .n svg{display:none}
 @media(max-width:900px){#vHome .dayHead{background-image:linear-gradient(180deg,#fff,#f4f7ff)!important}}
+.vormLab{display:inline-block;margin-left:10px;padding:2px 12px;border-radius:999px;background:#fff;color:#1f4ed8;font-size:.82em;letter-spacing:.06em}
+.vormLab.v-baas{background:#ffd166;color:#16213e}.vormLab.v-op{background:#ffe9b3;color:#7a4b00}
+.qKaart.baas{border-color:#f5b400!important;box-shadow:0 0 0 4px rgba(255,209,102,.45),0 30px 60px -28px rgba(180,120,0,.55)!important}
+.qKaart.baas .qKop{background:linear-gradient(90deg,#1f4ed8,#3b2fb8)!important}
+.qBew{display:inline-block;padding:0 .25em;border-radius:12px;background:#fff4d6;color:#16213e}
+.qVr{display:block;font-size:.42em;font-weight:600;color:#3b4766;margin-top:.2em}
+.qOpt{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:18px auto 0;max-width:760px;font-size:.5em}
+.qOpt span{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #d6e0f7;border-radius:16px;padding:10px 16px;justify-content:center}
+.qOpt b,.qLijst b{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;border-radius:10px;background:#1f4ed8;color:#fff;font-size:.7em}
+.qLijst{display:grid;gap:10px;font-size:.5em;text-align:left;max-width:760px;margin:0 auto}
+.qLijst span{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid #d6e0f7;border-radius:16px;padding:8px 18px}
+.qVz{display:inline-block;padding:.05em .45em;border-radius:20px;border:4px dashed #9fb6f2;background:#fff}
+.qNr{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:14px;background:#1f4ed8;color:#fff;margin-right:.2em}
+.klaarK strong{color:#1f4ed8}
+
+/* automatiseer-game */
+.arena{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;width:min(100%,920px);margin:0 auto 6px}
+.arLev{display:flex;align-items:center;gap:10px;justify-self:start}
+.arLev>div,.arBaas>div{display:grid;gap:2px}
+.arBadge{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#f5b400);color:#16213e;font-weight:800;font-size:20px;box-shadow:0 6px 14px -6px rgba(180,120,0,.8)}
+.arLev b,.arBaas b{font-size:15px;color:#16213e}
+.arXp{display:block;width:150px;height:8px;border-radius:9px;background:#dbe4f8;overflow:hidden}
+.arXp i{display:block;height:100%;background:linear-gradient(90deg,#f5b400,#ffd166);border-radius:9px;transition:width .6s}
+.arLev small,.arCombo small{font-size:12px;color:#5b6787}
+.arBaas{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #d6e0f7;border-radius:18px;padding:4px 14px 4px 4px}
+.arMon{width:56px;height:56px}.arMon svg,.uitMon svg{width:100%;height:100%}
+.arMon.raak{animation:raak .5s}
+@keyframes raak{0%{transform:none}20%{transform:translateX(-6px) rotate(-6deg);filter:brightness(1.6)}40%{transform:translateX(6px) rotate(5deg)}60%{transform:translateX(-3px)}100%{transform:none}}
+.arHp{display:flex;gap:3px}.arHp i{width:13px;height:12px;background:#e3e8f4;clip-path:path("M6.5 12 1 6.5C-1 4 .5 0 3.5 0 5 0 6 1 6.5 2 7 1 8 0 9.5 0 12.5 0 14 4 12 6.5Z")}
+.arHp i.vol{background:#e11d48}
+.arCombo{justify-self:end;display:grid;justify-items:end;gap:0}
+.arCombo b{font-size:20px;color:#9aa6c2;transition:transform .2s}
+.arCombo.heet b{color:#ea580c;transform:scale(1.15)}
+.zwef{position:absolute;left:50%;top:10px;font-weight:800;font-size:22px;pointer-events:none;animation:zwef 1.1s ease-out forwards}
+.zwef.rood{color:#e11d48;margin-left:40px}.zwef.xp{color:#b45309;margin-left:-60px}.zwef.grijs{color:#5b6787}
+@keyframes zwef{from{opacity:0;transform:translateY(10px)}20%{opacity:1}to{opacity:0;transform:translateY(-36px)}}
+.uitMon{width:110px;height:110px}.uitMon.weg{animation:baasWeg 1.2s .3s forwards}
+@keyframes baasWeg{to{transform:scale(.2) rotate(200deg);opacity:0}}
+.klaarK.uit{gap:10px}.klaarK.uit .go{margin-top:8px}
+.lvNr{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#f5b400);font-size:40px;font-weight:800;color:#16213e}
+.navLev{font-size:13px;font-weight:700;color:#7a4b00;background:#fff4d6;border:1px solid #f0d58a;border-radius:999px;padding:3px 12px;margin-left:6px}
+.navLev:empty{display:none}
+#qNext.uitslag{background:#f5b400;color:#16213e}
+@media(max-width:700px){.arena{grid-template-columns:1fr 1fr}.arBaas{grid-column:1 / -1;order:-1;justify-self:center}.arXp{width:100px}}
+.klaarK.uit{max-width:min(92vw,720px);padding:30px 44px}
+.klaarK.uit b{font-size:clamp(30px,3.6vw,48px)!important;text-align:center}
+.arBadge{width:54px;height:54px;font-size:24px}
+.arLev b,.arBaas b{font-size:18px}
+.arXp{width:180px;height:10px}
+.arMon{width:74px;height:74px}
+.arHp i{width:19px;height:17px;clip-path:path("M9.5 17 1.5 9.3C-1.4 5.7.7 0 5.1 0 7.3 0 8.8 1.4 9.5 2.9 10.2 1.4 11.7 0 13.9 0 18.3 0 20.4 5.7 17.5 9.3Z")}
+.arCombo b{font-size:28px}.arCombo small{font-size:14px}
 </style>
 </body>
 </html>
