@@ -390,7 +390,7 @@ body.scoreOn main{padding-bottom:120px}
     <p class="aKick" id="arKick"></p>
     <div id="arBar" class="row" style="flex-wrap:nowrap"><div class="tbar" style="flex:1"><i id="arFill"></i></div><span class="tsec" id="arSec"></span></div>
     <div class="aStage" id="arStage"></div>
-    <div class="row center"><button id="arPrev">Terug</button><button id="arPause">Pauze</button><button class="go" id="arNext">Volgende</button></div>
+    <div class="row center"><button id="arPrev">Terug</button><button id="arPause">Pauze</button><button class="ghost" id="arFout" hidden>Veel fout</button><button class="go" id="arNext">Volgende</button></div>
   </section>
 
   <section class="stage" id="p-tel">
@@ -497,7 +497,7 @@ body.scoreOn main{padding-bottom:120px}
     
   </section>
 
-  <section class="stage" id="p-quiz" hidden>
+  <section class="stage metBaas" id="p-quiz" hidden>
     <details class="set"><summary>Instellingen</summary><div class="row">
       <label>Soort som <select id="qType"></select></label>
       <label>Niveau <select id="qLev"><option value="F">F</option><option value="S" selected>S</option><option value="P">Plus</option></select></label>
@@ -738,7 +738,7 @@ function open(d){const t=d[0],p=Object.assign({},VOORAF[SPELNU]||{},(cur&&cur[6]
  if(t==="pat"){$("pMode").value=d[1];if(p.pat)$("pFr").value=p.pat;patNew()}
  if(t==="raad"){$("rMode").value=p.raad||"k3";raadNew()}
  if(t==="tafel"){if(p.tafel)$("aMode").value=p.tafel;tafNew()}
- if(t==="quiz"){$("qType").value=d[1];qN=0;qTerug=[];$("qNext").classList.remove("uitslag");$("qNext").textContent="Volgende";qNew()}
+ if(t==="quiz"){$("p-quiz").insertBefore($("arena"),$("qTop"));$("qType").value=d[1];qN=0;qTerug=[];$("qNext").classList.remove("uitslag");$("qNext").textContent="Volgende";qNew()}
  if(t==="trek"){$("kMode").value=d[1];trekReset()}
  if(t==="happer")hpNew(d[1]||"komma");
  if(t==="keuze"){if(p.mc)$("mcSrt").value=p.mc;mcNew()}
@@ -1083,8 +1083,8 @@ const BAASPRAAT={
  mis:["Hihi!","Ja! Dansje!","Haha, mis!","Yes!"],
  win:["Neeee!","Ik ga het tegen mijn moeder zeggen!","Ik kom terug!"],
  weg:["Doei!","Haha, gemist!","Ik ren weg!"]};
-const BAASHP=10;
-let GAME={xp:0},AR={hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[0]},praatT=null,laatstePraat="";
+let BAASHP=10,GAMEKEY="";
+let GAME={xp:0},AR={n:GAMEKEY.startsWith("flits")?BAASHP:10,hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[0]},praatT=null,laatstePraat="";
 try{GAME=Object.assign(GAME,JSON.parse(store.get("rs-game")||"{}"))}catch(e){}
 const levelVan=xp=>{let l=1,nodig=150,tot=0;while(xp>=tot+nodig){tot+=nodig;l++;nodig=150+l*60}return{l,van:tot,tot:tot+nodig}};
 const titelVan=l=>TITELS[Math.min(l-1,TITELS.length-1)];
@@ -1112,20 +1112,20 @@ function arTeken(){const L=levelVan(GAME.xp);$("arLev").innerHTML=`<small>LVL</s
  const lv=document.getElementById("navLev");if(lv)lv.textContent=`Level ${L.l} · ${titelVan(L.l)}`}
 let tijdT=null,tijdStart=0;const mmss=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
 function tijdTik(){const t=Math.floor((Date.now()-tijdStart)/1000);const e=document.getElementById("arTijd");if(e)e.textContent=mmss(t)}
-function arNieuw(){clearInterval(tijdT);tijdStart=Date.now();tijdT=setInterval(()=>{if(!document.body.classList.contains("paused"))tijdTik();else tijdStart+=1000},1000);tijdTik();{let r={};try{r=JSON.parse(store.get("rs-tijd")||"{}")}catch(e){}const fam=$("qType").value;$("arRecT").textContent=r[fam]?"record "+mmss(r[fam]):""}
-const fam=$("qType").value;let h=0;for(const c of fam)h=(h*31+c.charCodeAt(0))%997;AR={hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[(h+Math.floor(qN/10))%BAZEN.length]};
+function arNieuw(key,hp){GAMEKEY=key||$("qType").value;BAASHP=hp||10;clearInterval(tijdT);tijdStart=Date.now();tijdT=setInterval(()=>{if(!document.body.classList.contains("paused"))tijdTik();else tijdStart+=1000},1000);tijdTik();{let r={};try{r=JSON.parse(store.get("rs-tijd")||"{}")}catch(e){}const fam=GAMEKEY;$("arRecT").textContent=r[fam]?"record "+mmss(r[fam]):""}
+const fam=GAMEKEY;let h=0;for(const c of fam)h=(h*31+c.charCodeAt(0))%997;AR={n:GAMEKEY.startsWith("flits")?BAASHP:10,hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[(h+Math.floor(qN/10)+(GAMEKEY.startsWith("flits")?3:0))%BAZEN.length]};
  $("arMon").innerHTML=baasSvg(AR.baas[1],AR.baas[2]);arTeken();setTimeout(()=>zeg("start"),500)}
 function zwef(t,cls){const z=document.createElement("span");z.className="zwef "+(cls||"");z.textContent=t;$("arena").appendChild(z);setTimeout(()=>z.remove(),1100)}
-function arRaak(){if(!qCur||qCur.geteld)return;qCur.geteld=true;AR.reeks++;AR.hits++;const d=qCur.vorm==="baas"?2:1,xp=10*d*(AR.reeks>=3?2:1);
- AR.dmg+=d;AR.hp=Math.max(0,BAASHP-AR.dmg);AR.max=Math.max(AR.max||0,AR.reeks);qCur.xp=xp;qCur.d=d;geefXp(xp);monDoe("au",650);zwef(d===2?"−2 HP":"−1 HP","rood");sfx(d===2?"boing":"au");
+function arRaak(o){o=o||qCur;if(!o||o.geteld)return;o.geteld=true;AR.reeks++;AR.hits++;const d=o.vorm==="baas"?2:1,xp=10*d*(AR.reeks>=3?2:1);
+ AR.dmg+=d;AR.hp=Math.max(0,BAASHP-AR.dmg);AR.max=Math.max(AR.max||0,AR.reeks);o.xp=xp;o.d=d;geefXp(xp);monDoe("au",650);zwef(d===2?"−2 HP":"−1 HP","rood");sfx(d===2?"boing":"au");
  zeg(AR.hp<=0?"win":d===2?"baas":AR.hp<=2?"bijna":"raak");arTeken()}
-function arMis(){if(!qCur||!qCur.geteld||qCur.mis)return;qCur.mis=true;AR.reeks=0;AR.hits--;AR.dmg-=qCur.d;AR.hp=Math.max(0,BAASHP-AR.dmg);geefXp(-qCur.xp);monDoe("dans",1300);sfx("hihi");zeg("mis");arTeken()}
+function arMis(o){o=o||qCur;if(!o||!o.geteld||o.mis)return;o.mis=true;AR.reeks=0;AR.hits--;AR.dmg-=o.d;AR.hp=Math.max(0,BAASHP-AR.dmg);geefXp(-o.xp);monDoe("dans",1300);sfx("hihi");zeg("mis");arTeken()}
 let lvWacht=0;
 function geefXp(x){const voor=levelVan(GAME.xp).l;GAME.xp=Math.max(0,GAME.xp+x);store.set("rs-game",JSON.stringify(GAME));const na=levelVan(GAME.xp).l;if(na>voor)lvWacht=na}
 function levelUp(l){const o=document.createElement("div");o.className="klaarO";o.innerHTML=`<div class="klaarK lvUp"><span class="lvNr"><small>LVL</small>${l}</span><b class="uitKop">LEVEL UP</b><span>De klas is nu <strong>${titelVan(l)}</strong></span></div>`;document.body.appendChild(o);sfx("fanfare");confetti(220,.5,.3);o.onclick=()=>o.remove();setTimeout(()=>o.remove(),3200)}
-function arUitslag(daarna){clearInterval(tijdT);const tt=Math.floor((Date.now()-tijdStart)/1000);const win=AR.dmg>=BAASHP,sc=AR.hits;let tr={};try{tr=JSON.parse(store.get("rs-tijd")||"{}")}catch(e){}const fam0=$("qType").value,snelst=win&&(!tr[fam0]||tt<tr[fam0]);if(snelst){tr[fam0]=tt;store.set("rs-tijd",JSON.stringify(tr))}let rec={};try{rec=JSON.parse(store.get("rs-rec")||"{}")}catch(e){}const fam=$("qType").value,oud=rec[fam]||0,nieuw=sc>oud&&oud>0;if(sc>oud){rec[fam]=sc;store.set("rs-rec",JSON.stringify(rec))}
+function arUitslag(daarna,knop){clearInterval(tijdT);const tt=Math.floor((Date.now()-tijdStart)/1000);const win=AR.dmg>=BAASHP,sc=AR.hits;let tr={};try{tr=JSON.parse(store.get("rs-tijd")||"{}")}catch(e){}const fam0=GAMEKEY,snelst=win&&(!tr[fam0]||tt<tr[fam0]);if(snelst){tr[fam0]=tt;store.set("rs-tijd",JSON.stringify(tr))}let rec={};try{rec=JSON.parse(store.get("rs-rec")||"{}")}catch(e){}const fam=GAMEKEY,oud=rec[fam]||0,nieuw=sc>oud&&oud>0;if(sc>oud){rec[fam]=sc;store.set("rs-rec",JSON.stringify(rec))}
  if(win)geefXp(50);const zin=BAASPRAAT[win?"win":"weg"][Math.floor(Math.random()*BAASPRAAT[win?"win":"weg"].length)];const o=document.createElement("div");o.className="klaarO";
- o.innerHTML=`<div class="klaarK uit${win?" win":" verloren"}"><div class="uitPraat">“${zin}”</div><div class="uitMon${win?" weg":" rent"}">${baasSvg(AR.baas[1],AR.baas[2])}</div><b class="uitKop">${win?"GEWONNEN":"ONTSNAPT"}</b><span class="uitStats"><span><b>${sc}/10</b>goed</span><span><b>${mmss(tt)}</b>${snelst?"snelste ooit!":"tijd"}</span><span><b>${AR.max||0}</b>beste streak</span>${win?`<span><b>+50</b>XP</span>`:""}</span>${nieuw?`<span class="uitRec">Nieuw klasrecord!</span>`:""}<button class="go xl" id="uitVerder">Nog een ronde</button></div>`;
+ o.innerHTML=`<div class="klaarK uit${win?" win":" verloren"}"><div class="uitPraat">“${zin}”</div><div class="uitMon${win?" weg":" rent"}">${baasSvg(AR.baas[1],AR.baas[2])}</div><b class="uitKop">${win?"GEWONNEN":"ONTSNAPT"}</b><span class="uitStats"><span><b>${sc}/${AR.n}</b>goed</span><span><b>${mmss(tt)}</b>${snelst?"snelste ooit!":"tijd"}</span><span><b>${AR.max||0}</b>beste streak</span>${win?`<span><b>+50</b>XP</span>`:""}</span>${nieuw?`<span class="uitRec">Nieuw klasrecord!</span>`:""}<button class="go xl" id="uitVerder">${knop||"Nog een ronde"}</button></div>`;
  document.body.appendChild(o);sfx(win?"fanfare":"tuut");if(win){setTimeout(()=>sfx("prut"),700);confetti(260,.5,.3)}const weg=()=>{o.remove();daarna();if(lvWacht){const l=lvWacht;lvWacht=0;setTimeout(()=>levelUp(l),300)}};o.querySelector("#uitVerder").onclick=weg}
 const VORM=["bord","bord","staan","bord","vier","fout","bord","verzin","bord","baas"],VORMNAAM={bord:"",staan:"Staan of zitten",vier:"Kies uit vier",fout:"Zoek de fout",verzin:"Verzin de som",baas:"Baas-som"},
  ALLEEN_BORD=["koppel","ordB","ordK","deelb"],LVOP={F:"S",S:"P",P:"P"};
@@ -1150,7 +1150,7 @@ function maakVorm(o,fam,lv,vorm){o.vorm="bord";if(ALLEEN_BORD.includes(fam)||vor
  if(vorm==="verzin"){if(tekst(o.a).length>14)return o;return Object.assign(o,{vorm,q:`<span class="qVz">${o.a}</span>`,h:"Dit is het antwoord. Bedenk zelf een som die erbij past. Hoe moeilijker, hoe beter!",a:`Bijvoorbeeld: ${q}`})}
  return o}
 function qNew(){const fam=$("qType").value,lv0=$("qLev").value;const t=qTerug.findIndex(x=>x.due<=qN+1&&x.fam===fam);qOpnieuw=t>=0;if(qOpnieuw)qTerug.splice(t,1);
- const nR=(qN%10)+1;if(nR===1){qFoutR=0;arNieuw()}const vorm=qOpnieuw?"bord":VORM[nR-1],lv=nR>=7?LVOP[lv0]:lv0;
+ const nR=(qN%10)+1;if(nR===1){qFoutR=0;arNieuw($("qType").value,10)}const vorm=qOpnieuw?"bord":VORM[nR-1],lv=nR>=7?LVOP[lv0]:lv0;
  qCur=maakVorm(Q[fam][1](lv),fam,lv,vorm);qN++;$("qFout").hidden=true;
  if(false){let st;for(let i=0;i<6;i++){st=Q[fam][1]("P");if(st.q!==qCur.q)break}qCur.ster=st;const d=document.createElement("div");d.innerHTML=st.q;
   $("qSter").innerHTML=`<b>★ Klaar?</b> Probeer ook: <span>${st.q}</span>${st.h&&st.h!==qCur.h?" · "+st.h:""}`;$("qSter").hidden=d.textContent.length>40}else{qCur.ster=null;$("qSter").hidden=true}$("qQ").innerHTML=qCur.q;{const L=$("qQ").textContent.trim().length;$("qQ").classList.toggle("lang",L>14);$("qQ").classList.toggle("langer",L>24)}$("qHelp").innerHTML=qCur.h||"";$("qA").innerHTML="&nbsp;";$("qA").className="big mid qAnt";$("qUit").hidden=true;$("qKaart").classList.remove("groen","rood","om");$("qTop").textContent=Q[$("qType").value][0];{const g=($("gTitle").textContent||"").toLowerCase().trim();$("qTop").hidden=!!g&&Q[$("qType").value][0].toLowerCase().startsWith(g)}const inR=((qN-1)%10)+1;
@@ -1376,9 +1376,9 @@ function uniq(gen,n,maxA){const out=[],seen=new Set();let k=0;while(out.length<n
 let RS=[],ri=0,rev=false,tick=null,aLeft=0,aDur=0,paused=false,curAuto=null;
 const ar=$("arStage");
 function bar(on){$("arBar").style.visibility=on?"visible":"hidden"}
-function runStep(){clearInterval(tick);tick=null;rev=false;const st=RS[ri];if(!st)return;$("arKick").textContent=st.k||"";ar.innerHTML=st.html(false);aDur=st.dur||0;aLeft=aDur;bar(!!aDur);$("arPause").hidden=!aDur;$("arNext").textContent=st.rev?"Antwoord":"Volgende";if(st.after)st.after();if(aDur){paused=false;$("arPause").textContent="Pauze";tick=setInterval(()=>{if(paused)return;aLeft-=.1;$("arFill").style.width=Math.max(0,aLeft/aDur*100)+"%";$("arSec").textContent=Math.ceil(Math.max(0,aLeft));if(aLeft<=0){clearInterval(tick);tick=null;if(st.stop){bar(false);$("arPause").hidden=true}else next()}},100);$("arFill").style.width="100%";$("arSec").textContent=aDur}}
+function runStep(){clearInterval(tick);tick=null;rev=false;const st=RS[ri];if(!st)return;$("arFout").hidden=!st.hit;if(st.hit&&AUTOGAME)arRaak(st.g);if(st.eind&&AUTOGAME){setTimeout(()=>arUitslag(()=>{if(ri<RS.length-1){ri++;runStep()}},"Verder"),300)}else if(st.eind){setTimeout(()=>{if(RS[ri]===st&&ri<RS.length-1){ri++;runStep()}},10)}$("arKick").textContent=st.k||"";ar.innerHTML=st.html(false);aDur=st.dur||0;aLeft=aDur;bar(!!aDur);$("arPause").hidden=!aDur;$("arNext").textContent=st.rev?"Antwoord":"Volgende";if(st.after)st.after();if(aDur){paused=false;$("arPause").textContent="Pauze";tick=setInterval(()=>{if(paused)return;aLeft-=.1;$("arFill").style.width=Math.max(0,aLeft/aDur*100)+"%";$("arSec").textContent=Math.ceil(Math.max(0,aLeft));if(aLeft<=0){clearInterval(tick);tick=null;if(st.stop){bar(false);$("arPause").hidden=true}else next()}},100);$("arFill").style.width="100%";$("arSec").textContent=aDur}}
 function next(){const st=RS[ri];if(st&&st.rev&&!rev){rev=true;clearInterval(tick);bar(false);ar.innerHTML=st.html(true);$("arNext").textContent="Volgende";return}if(ri<RS.length-1){ri++;runStep()}}
-$("arNext").onclick=next;$("arPrev").onclick=()=>{if(ri>0){ri--;runStep()}};
+$("arNext").onclick=next;$("arFout").onclick=()=>{const st=RS[ri];if(st&&st.g)arMis(st.g);$("arFout").hidden=true};$("arPrev").onclick=()=>{if(ri>0){ri--;runStep()}};
 $("arPause").onclick=()=>{paused=!paused;$("arPause").textContent=paused?"Verder":"Pauze";document.body.classList.toggle("paused",paused)};
 const big=(h,cls="")=>`<div class="big mid ${cls}">${h}</div>`;
 const card=h=>`<div class="aCard">${h}</div>`;
@@ -1391,9 +1391,10 @@ function build(w,l){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||[];if(!
  if(!paren){paren=[];for(let i=0;i<N;i++)paren.push(flitsPaar(gen));
   paren.sort((x,y)=>zwaar(x[1]||x[0])-zwaar(y[1]||y[0]))}
  paren.forEach(([b_,p_],i)=>{const k=`${K} · som ${i+1} van ${N}`;
-  S.push({k,dur:FLITS,html:()=>somHtml(b_,p_,false)});
+  S.push({k:i===N-1?k+" · 👑 baas-som":k,dur:FLITS,html:()=>somHtml(b_,p_,false)});
   S.push({k,dur:3,html:()=>`<p class="cue">Bordjes omhoog!</p><p class="cueSub">Allemaal tegelijk. Niemand kijkt bij een ander.</p>`+somHtml(b_,p_,false)});
-  S.push({k,dur:5,html:()=>somHtml(b_,p_,true)});
+  S.push({k,dur:6,hit:1,g:{vorm:i===N-1?"baas":"bord"},html:()=>somHtml(b_,p_,true)});
+  if(i===N-1)S.push({k:K+" · uitslag",stop:1,eind:1,html:()=>`<p class="cue">Uitslag…</p>`});
   if(i===Math.floor(N/2)-1&&!toets)manierStap(S,K,gen)});
  if(NIV>=2&&!toets){const wk=A[w-1][1],mx=wk[wk.length-1][2];uniq(mx,NIV===3?2:1).forEach((s,i)=>{const k=`${K} · bonussom ★`;S.push({k,dur:FLITS+4,html:()=>`<p class="bonus">Bonus ★ dubbele punten</p>`+big(zonder(s))});S.push({k,dur:5,html:()=>`<p class="bonus">Bonus ★</p><div class="pop">${big(vol(s))}</div>`})})}
  if(!toets){hoeGingHet(S,K,w,l);if(l%5===1)verhaalStap(S,K,w)}
@@ -1415,7 +1416,8 @@ function lesKnoppen(sel){const w=+$("aw").value;$("al").innerHTML=A[w-1][1].map(
 function autoSel(w,l){$("aw").value=w;lesKnoppen(l);store.set("rs-auto",w*100+l);homeUpd()}
 $("aw").onchange=()=>autoSel(+$("aw").value,A[+$("aw").value-1][1][0][0]);
 $("al").onclick=e=>{const b=e.target.closest("button");if(b)autoSel(+$("aw").value,+b.dataset.l)};
-function startAuto(){RS=build(curAuto[0],curAuto[1]);ri=0;const s=A[curAuto[0]-1][1].find(x=>x[0]===curAuto[1]);setHead(s[1],`Lesweek ${curAuto[0]} · les ${s[0]} · ${wvName(s[3])} · ${FLITS} sec per som`);tab("auto");runStep()}
+let AUTOGAME=false;
+function startAuto(){RS=build(curAuto[0],curAuto[1]);ri=0;{const n=RS.filter(x=>x.hit).length;AUTOGAME=n>0;const pa=$("p-auto");pa.classList.toggle("metBaas",AUTOGAME);if(AUTOGAME){pa.insertBefore($("arena"),$("arStage"));arNieuw("flits-"+curAuto[0]+"-"+curAuto[1],n)}}const s=A[curAuto[0]-1][1].find(x=>x[0]===curAuto[1]);setHead(s[1],`Lesweek ${curAuto[0]} · les ${s[0]} · ${wvName(s[3])} · ${FLITS} sec per som`);tab("auto");runStep()}
 function homeUpd(){if(typeof renderDay==="function")renderDay()}
 $("aStart").onclick=()=>{lastMode="auto";flow=0;startAuto()};
 // koppeling vanuit Per les: blok b, les n -> lesweek (b-1)*4 + week
@@ -2866,23 +2868,23 @@ body.playing:not(.autoOn) .stage .qKaart .qAnt{font-size:clamp(32px,4.6vw,72px)}
 .klaarK.uit{overflow:hidden}
 .klaarK.uit b{font-size:clamp(40px,5vw,64px)!important}
 @media (prefers-reduced-motion:reduce){.arMon,.arMon.au,.arMon.dans,.arMon.bang,.uitMon.rent{animation:none}}
-#p-quiz #qTop,#p-quiz .qDots{display:none!important}
+.metBaas #qTop,.metBaas .qDots{display:none!important}
 .arMon{width:118px;height:118px}
 .arena{padding-top:40px;margin-bottom:12px}
 @media(min-width:1200px){
- #p-quiz .arena{position:absolute;left:clamp(14px,1.6vw,28px);top:56px;width:clamp(170px,14vw,230px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;margin:0;z-index:3}
- #p-quiz .arBaas{order:0}
- #p-quiz .arPraat{position:relative;bottom:auto;left:auto;transform:scale(.6);transform-origin:top center;max-width:100%;width:auto;margin-top:12px;font-size:clamp(15px,1.2vw,19px)}
- #p-quiz .arPraat.aan{transform:scale(1)}
- #p-quiz .arPraat::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#16213e}
- #p-quiz .arBaas{display:flex;flex-direction:column;align-items:center}
- #p-quiz .arBaas .arPraat{order:4}
- #p-quiz .arCombo{order:1;justify-self:center;align-items:center;justify-items:center}
- #p-quiz .arLev{order:2}
- #p-quiz .zwef.rood{top:20px;margin-left:30px}
- #p-quiz .qKaart{margin-top:6px}
+ .metBaas .arena{position:absolute;left:clamp(14px,1.6vw,28px);top:56px;width:clamp(170px,14vw,230px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;margin:0;z-index:3}
+ .metBaas .arBaas{order:0}
+ .metBaas .arPraat{position:relative;bottom:auto;left:auto;transform:scale(.6);transform-origin:top center;max-width:100%;width:auto;margin-top:12px;font-size:clamp(15px,1.2vw,19px)}
+ .metBaas .arPraat.aan{transform:scale(1)}
+ .metBaas .arPraat::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#16213e}
+ .metBaas .arBaas{display:flex;flex-direction:column;align-items:center}
+ .metBaas .arBaas .arPraat{order:4}
+ .metBaas .arCombo{order:1;justify-self:center;align-items:center;justify-items:center}
+ .metBaas .arLev{order:2}
+ .metBaas .zwef.rood{top:20px;margin-left:30px}
+ .metBaas .qKaart{margin-top:6px}
 }
-@media(min-width:1200px){#p-quiz .arHp i{width:15px;height:14px;clip-path:path("M7.5 14 1.2 7.6C-1.1 4.7.6 0 4 0 5.8 0 7 1.1 7.5 2.4 8 1.1 9.2 0 11 0 14.4 0 16.1 4.7 13.8 7.6Z")}}
+@media(min-width:1200px){.metBaas .arHp i{width:15px;height:14px;clip-path:path("M7.5 14 1.2 7.6C-1.1 4.7.6 0 4 0 5.8 0 7 1.1 7.5 2.4 8 1.1 9.2 0 11 0 14.4 0 16.1 4.7 13.8 7.6Z")}}
 
 /* game-HUD voor groep 8 */
 .arena{background:#121a33;background-image:linear-gradient(rgba(125,249,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,249,255,.05) 1px,transparent 1px);background-size:18px 18px;border:1px solid #2a3a6b;border-radius:20px;padding:16px 14px!important;color:#e8eefc;box-shadow:0 20px 40px -24px rgba(11,18,38,.8)}
@@ -2902,7 +2904,7 @@ body.playing:not(.autoOn) .stage .qKaart .qAnt{font-size:clamp(32px,4.6vw,72px)}
 .arHp small{font-size:12px;font-weight:700;letter-spacing:.1em;color:#9fb0dd}
 .arPraat{background:#0b1226!important;color:#e8eefc!important;border:2px solid #7df9ff!important;border-radius:12px!important;font-weight:600!important;box-shadow:0 0 0 3px rgba(125,249,255,.12)}
 .arPraat::after{border-top-color:#7df9ff!important}
-@media(min-width:1200px){#p-quiz .arPraat::after{border-top-color:transparent!important;border-bottom-color:#7df9ff!important}}
+@media(min-width:1200px){.metBaas .arPraat::after{border-top-color:transparent!important;border-bottom-color:#7df9ff!important}}
 .arCombo{display:grid!important;justify-items:center}
 .arCombo small{font-size:11px;font-weight:800;letter-spacing:.16em;color:#ffb347}
 .arCombo b{display:flex;align-items:center;gap:4px;font-size:30px!important;color:#ffb347!important}
@@ -2929,7 +2931,7 @@ body.playing:not(.autoOn) .stage .qKaart .qAnt{font-size:clamp(32px,4.6vw,72px)}
 .lvNr{width:96px!important;height:104px!important;border-radius:0!important;clip-path:polygon(50% 0,100% 18%,100% 70%,50% 100%,0 70%,0 18%);display:grid!important;place-items:center;align-content:center;font-size:44px!important;line-height:.9;background:linear-gradient(180deg,#ffd166,#f59e0b)!important}
 .lvNr small{font-size:12px;letter-spacing:.14em}
 .navLev{background:#121a33!important;color:#ffd166!important;border-color:#2a3a6b!important;letter-spacing:.04em}
-@media(min-width:1200px){#p-quiz{padding-left:calc(clamp(170px,14vw,210px) + 52px)!important}#p-quiz .arena{width:clamp(170px,14vw,210px)}}
+@media(min-width:1200px){.metBaas{padding-left:calc(clamp(170px,14vw,210px) + 52px)!important}.metBaas .arena{width:clamp(170px,14vw,210px)}}
 .uitMon.weg{animation:baasWeg 1.4s .9s forwards}
 
 /* ===== grafische update: game-stijl door de hele app ===== */
