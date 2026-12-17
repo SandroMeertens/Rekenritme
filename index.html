@@ -503,7 +503,7 @@ body.scoreOn main{padding-bottom:120px}
       <label>Niveau <select id="qLev"><option value="F">F</option><option value="S" selected>S</option><option value="P">Plus</option></select></label>
     </div></details>
     <div class="arena" id="arena">
-      <div class="arLev" title="Level van de klas"><span class="arBadge" id="arLev">1</span><span class="arXp"><i id="arXpBar"></i></span></div>
+      <div class="arLev" title="Level van de klas"><span class="arBadge" id="arLev">1</span><span class="arRang"><b id="arTitel"></b><span class="arXp"><i id="arXpBar"></i></span></span></div>
       <div class="arBaas"><div class="arPraat" id="arPraat"></div><div class="arMon" id="arMon"></div><b id="arNaam"></b><span class="arHp" id="arHp"></span></div>
       <div class="arCombo" id="arCombo"></div>
     </div>
@@ -517,7 +517,7 @@ body.scoreOn main{padding-bottom:120px}
       <div class="big mid qAnt" id="qA">&nbsp;</div>
       <p class="qUit" id="qUit" hidden></p>
     </div>
-    <div class="row center"><button id="qShow">Antwoord</button><button class="ghost" id="qFout" hidden title="Geen treffer voor de baas. De som komt straks terug.">Veel fout 😬</button><button class="go" id="qNext">Volgende</button></div>
+    <div class="row center"><button id="qShow">Antwoord</button><button class="ghost" id="qFout" hidden title="Geen treffer voor de baas. De som komt straks terug.">Veel fout</button><button class="go" id="qNext">Volgende</button></div>
     
   </section>
 
@@ -738,7 +738,7 @@ function open(d){const t=d[0],p=Object.assign({},VOORAF[SPELNU]||{},(cur&&cur[6]
  if(t==="pat"){$("pMode").value=d[1];if(p.pat)$("pFr").value=p.pat;patNew()}
  if(t==="raad"){$("rMode").value=p.raad||"k3";raadNew()}
  if(t==="tafel"){if(p.tafel)$("aMode").value=p.tafel;tafNew()}
- if(t==="quiz"){$("qType").value=d[1];qNew()}
+ if(t==="quiz"){$("qType").value=d[1];qN=0;qTerug=[];$("qNext").classList.remove("uitslag");$("qNext").textContent="Volgende";qNew()}
  if(t==="trek"){$("kMode").value=d[1];trekReset()}
  if(t==="happer")hpNew(d[1]||"komma");
  if(t==="keuze"){if(p.mc)$("mcSrt").value=p.mc;mcNew()}
@@ -1074,12 +1074,12 @@ let qTerug=[],qOpnieuw=false;const GEEN_STER=["koppel","ordB","ordK","deelb"];
 
 /* ---------- Automatiseer-game: simpel, maar met een baas die veel te veel praat ---------- */
 const BAZEN=[["Kommakraker","#1f4ed8",0],["Breukbert","#7c3aed",1],["Professor Procent","#0f766e",2],["Deeldolf","#b91c1c",3],["Tafeltrol Trudy","#c2410c",1],["Schattebout","#475569",2]];
-const TITELS=["Telraam","Turbo-teller","Sprongmeester","Kommakampioen","Breukenbaas","Procentprof","Rekenridder","Sommenstorm","Rekenlegende","Grootmeester"];
+const TITELS=["Rookie","Rekentalent","Sprongmeester","Pro","Expert","Elite","Master","Grootmeester","Legende","Rekenlegende"];
 const BAASPRAAT={
- start:["Haha! Deze sommen zijn veel te moeilijk voor jullie!","Ik heb vanochtend drie rekenboeken opgegeten. Met jam.","Mijn oma rekent sneller dan jullie. En die slaapt.","Ik heb mijn tanden gepoetst met een kommagetal.","Pas op, ik ben gevaarlijk. Ik heb één keer een 6 gehaald!","Wie mij verslaat, krijgt… niks. Haha!"],
- raak:["Au! Mijn komma!","Hé! Dat was te snel!","Oei, mijn neus!","Dat telt niet! …Oké, het telt.","Mama!","Nee! Niet mijn lievelingssom!","Ik voel me ineens een stuk kleiner.","Wie heeft jullie leren rekenen?!","Pfff. Geluk gehad.","Mijn broek zakt af van schrik!","Dat doet pijn aan mijn rekenhart!","Ik zie sterretjes. En sommen."],
+ start:["Haha! Deze sommen zijn veel te moeilijk voor jullie!","Ik heb vanochtend drie rekenboeken opgegeten. Met jam.","Mijn oma rekent sneller dan jullie. En die slaapt.","Ik heb mijn tanden gepoetst met een kommagetal.","Pas op, ik ben gevaarlijk. Ik heb één keer een 6 gehaald!","Wie mij verslaat, krijgt… niks. Haha!","Ik heb mijn wifi uitgezet. Nu kan ik niet verliezen."],
+ raak:["Au! Mijn komma!","Hé! Dat was te snel!","Oei, mijn neus!","Dat telt niet! …Oké, het telt.","Dat was een geluksschot. Toch?","Nee! Niet mijn lievelingssom!","Ik voel me ineens een stuk kleiner.","Wie heeft jullie leren rekenen?!","Pfff. Geluk gehad.","Lag! Dat was lag!","Dat doet pijn aan mijn rekenhart!","Ik zie sterretjes. En sommen."],
  baas:["DUBBEL AU!","Dat was mijn reservehartje!","Niet eerlijk, ik had mijn baas-som net gestreken!"],
- bijna:["Oké oké, ik geef me bijna over…","Mag ik even naar de wc?","Time-out! Ik moet even huilen.","Kunnen we niet gewoon vrienden zijn?"],
+ bijna:["Oké oké, ik geef me bijna over…","Mag ik even naar de wc?","Time-out! Ik moet even huilen.","Kunnen we niet gewoon vrienden zijn?","Mijn batterij staat op 2 procent!"],
  mis:["Hihihi! Die zag ik aankomen!","Haha! Ik doe een dansje!","Strikvraag! Sorry, niet sorry.","Jaaa! Ik blijf lekker heel!","Ik voel me weer helemaal fit!"],
  win:["Neeeee! Ik word weggesommeerd!","Ik kom terug… met moeilijkere sommen!","Dit vertel ik aan mijn moeder!","Oké, jullie zijn goed. Maar ik ben knapper."],
  weg:["Doei! Ik ren weg met mijn laatste hartjes!","Tot de volgende ronde, rekenbaasjes!","Haha! Ik ben te snel voor jullie!"]};
@@ -1088,33 +1088,41 @@ let GAME={xp:0},AR={hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[0]},praatT=null,la
 try{GAME=Object.assign(GAME,JSON.parse(store.get("rs-game")||"{}"))}catch(e){}
 const levelVan=xp=>{let l=1,nodig=150,tot=0;while(xp>=tot+nodig){tot+=nodig;l++;nodig=150+l*60}return{l,van:tot,tot:tot+nodig}};
 const titelVan=l=>TITELS[Math.min(l-1,TITELS.length-1)];
-function baasSvg(kleur,v){const hoorn=v===0?'<path d="M30 30l-8-18 16 10M70 30l8-18-16 10" fill="'+kleur+'"/>':v===1?'<circle cx="34" cy="16" r="7" fill="'+kleur+'"/><circle cx="66" cy="16" r="7" fill="'+kleur+'"/><path d="M34 22v10M66 22v10" stroke="'+kleur+'" stroke-width="4"/>':v===2?'<path d="M24 34c-2-14 10-24 26-24s28 10 26 24" fill="#16213e"/><path d="M30 24h40" stroke="#ffd166" stroke-width="4"/>':'<path d="M26 32l-6-20 14 12M74 32l6-20-14 12" fill="#ffd166"/>';
- return `<svg viewBox="0 0 100 100" aria-hidden="true">${hoorn}<g class="lijf"><path d="M18 56c0-20 14-30 32-30s32 10 32 30v20c0 10-6 14-12 10-4 6-10 6-14 0-4 6-10 6-14 0-6 4-12 0-12-10z" fill="${kleur}"/>
- <g class="ogen"><circle cx="38" cy="54" r="9" fill="#fff"/><circle cx="62" cy="54" r="9" fill="#fff"/><circle cx="40" cy="56" r="4" fill="#16213e"/><circle cx="64" cy="56" r="4" fill="#16213e"/></g>
- <g class="kruis" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M32 48l12 12M44 48 32 60M56 48l12 12M68 48 56 60"/></g>
- <path class="mond" d="M38 72q12 8 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path class="oh" d="M44 74a6 6 0 1 0 12 0a6 6 0 1 0-12 0" fill="#16213e"/>
- <path class="zweet" d="M80 40c3 5 4 8 1 10s-5-2-1-10z" fill="#7dd3fc"/></g></svg>`}
+function baasSvg(kleur,v){const top=[
+ `<path d="M30 22 22 4l16 12M70 22 78 4 62 16" fill="${kleur}"/>`,
+ `<path d="M50 14V2" stroke="${kleur}" stroke-width="4"/><circle cx="50" cy="3" r="4" fill="#ffd166"/>`,
+ `<path d="M24 24 50 6l26 18" fill="none" stroke="${kleur}" stroke-width="6" stroke-linejoin="round"/>`,
+ `<path d="M26 22 14 8l20 6M74 22 86 8l-20 6" fill="#ffd166"/>`][v%4];
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="lijf">${top}
+ <path d="M50 12 84 26v30c0 20-16 32-34 38C32 88 16 76 16 56V26z" fill="${kleur}"/>
+ <path d="M50 12 84 26v30c0 20-16 32-34 38" fill="#000" opacity=".14"/>
+ <rect x="22" y="40" width="56" height="20" rx="10" fill="#0b1226"/>
+ <g class="ogen"><path d="M29 46l14 4v4l-14-2z" fill="#7df9ff"/><path d="M71 46l-14 4v4l14-2z" fill="#7df9ff"/></g>
+ <g class="kruis" stroke="#ff4d6d" stroke-width="4" stroke-linecap="round"><path d="M31 45l10 10M41 45 31 55M59 45l10 10M69 45 59 55"/></g>
+ <g class="grijns"><path d="M29 52q7-8 14 0M57 52q7-8 14 0" stroke="#7df9ff" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ <path class="mond" d="M38 72h24M41 77h18" stroke="#0b1226" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+ <g class="zweet" fill="#ffd166"><path d="M86 30l6-4-2 7z"/><path d="M12 34l-6-3 5 6z"/></g></g></svg>`}
 function zeg(soort,vast){const l=BAASPRAAT[soort];let t=vast||l[Math.floor(Math.random()*l.length)];if(t===laatstePraat&&!vast)t=l[(l.indexOf(t)+1)%l.length];laatstePraat=t;
  const b=$("arPraat");b.textContent=t;b.classList.remove("aan");void b.offsetWidth;b.classList.add("aan");clearTimeout(praatT);praatT=setTimeout(()=>b.classList.remove("aan"),3600)}
 function monDoe(c,ms){const m=$("arMon");m.classList.remove("raak","dans","au");void m.offsetWidth;m.classList.add(c);setTimeout(()=>m.classList.remove(c),ms||700)}
-function arTeken(){const L=levelVan(GAME.xp);$("arLev").textContent=L.l;$("arLev").title=`Level ${L.l} · ${titelVan(L.l)}`;$("arXpBar").style.width=Math.round(100*(GAME.xp-L.van)/(L.tot-L.van))+"%";
- $("arNaam").textContent=AR.baas[0];$("arHp").innerHTML=Array.from({length:BAASHP},(_,i)=>`<i class="${i<AR.hp?"vol":""}"></i>`).join("");
+function arTeken(){const L=levelVan(GAME.xp);$("arLev").innerHTML=`<small>LVL</small>${L.l}`;$("arTitel").textContent=titelVan(L.l);$("arXpBar").style.width=Math.round(100*(GAME.xp-L.van)/(L.tot-L.van))+"%";
+ $("arNaam").textContent=AR.baas[0];$("arHp").innerHTML=`<span class="hpBalk">${Array.from({length:BAASHP},(_,i)=>`<i class="${i<AR.hp?"vol":""}${AR.hp<=2?" laag":""}"></i>`).join("")}</span><small>${AR.hp}/${BAASHP} HP</small>`;
  $("arMon").classList.toggle("bang",AR.hp>0&&AR.hp<=2);
- $("arCombo").innerHTML=AR.reeks>=2?`<b>🔥 ${AR.reeks}</b><small>op rij</small>`:"";$("arCombo").classList.toggle("heet",AR.reeks>=3);
+ $("arCombo").innerHTML=AR.reeks>=2?`<small>STREAK</small><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="currentColor"/></svg>${AR.reeks}</b>`:"";$("arCombo").classList.toggle("heet",AR.reeks>=3);
  const lv=document.getElementById("navLev");if(lv)lv.textContent=`Level ${L.l} · ${titelVan(L.l)}`}
 function arNieuw(){const fam=$("qType").value;let h=0;for(const c of fam)h=(h*31+c.charCodeAt(0))%997;AR={hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[(h+Math.floor(qN/10))%BAZEN.length]};
  $("arMon").innerHTML=baasSvg(AR.baas[1],AR.baas[2]);arTeken();setTimeout(()=>zeg("start"),500)}
 function zwef(t,cls){const z=document.createElement("span");z.className="zwef "+(cls||"");z.textContent=t;$("arena").appendChild(z);setTimeout(()=>z.remove(),1100)}
 function arRaak(){if(!qCur||qCur.geteld)return;qCur.geteld=true;AR.reeks++;AR.hits++;const d=qCur.vorm==="baas"?2:1,xp=10*d*(AR.reeks>=3?2:1);
- AR.dmg+=d;AR.hp=Math.max(0,BAASHP-AR.dmg);qCur.xp=xp;qCur.d=d;geefXp(xp);monDoe("au",650);zwef(d===2?"−2 ❤❤":"−1 ❤","rood");sfx(d===2?"boing":"au");
+ AR.dmg+=d;AR.hp=Math.max(0,BAASHP-AR.dmg);AR.max=Math.max(AR.max||0,AR.reeks);qCur.xp=xp;qCur.d=d;geefXp(xp);monDoe("au",650);zwef(d===2?"−2 HP":"−1 HP","rood");sfx(d===2?"boing":"au");
  zeg(AR.hp<=0?"win":d===2?"baas":AR.hp<=2?"bijna":"raak");arTeken()}
 function arMis(){if(!qCur||!qCur.geteld||qCur.mis)return;qCur.mis=true;AR.reeks=0;AR.hits--;AR.dmg-=qCur.d;AR.hp=Math.max(0,BAASHP-AR.dmg);geefXp(-qCur.xp);monDoe("dans",1300);sfx("hihi");zeg("mis");arTeken()}
 let lvWacht=0;
 function geefXp(x){const voor=levelVan(GAME.xp).l;GAME.xp=Math.max(0,GAME.xp+x);store.set("rs-game",JSON.stringify(GAME));const na=levelVan(GAME.xp).l;if(na>voor)lvWacht=na}
-function levelUp(l){const o=document.createElement("div");o.className="klaarO";o.innerHTML=`<div class="klaarK lvUp"><span class="lvNr">${l}</span><b>Level ${l}!</b><span>De klas is nu <strong>${titelVan(l)}</strong></span></div>`;document.body.appendChild(o);sfx("fanfare");confetti(220,.5,.3);o.onclick=()=>o.remove();setTimeout(()=>o.remove(),3200)}
+function levelUp(l){const o=document.createElement("div");o.className="klaarO";o.innerHTML=`<div class="klaarK lvUp"><span class="lvNr"><small>LVL</small>${l}</span><b class="uitKop">LEVEL UP</b><span>De klas is nu <strong>${titelVan(l)}</strong></span></div>`;document.body.appendChild(o);sfx("fanfare");confetti(220,.5,.3);o.onclick=()=>o.remove();setTimeout(()=>o.remove(),3200)}
 function arUitslag(daarna){const win=AR.dmg>=BAASHP,sc=AR.hits;let rec={};try{rec=JSON.parse(store.get("rs-rec")||"{}")}catch(e){}const fam=$("qType").value,oud=rec[fam]||0,nieuw=sc>oud&&oud>0;if(sc>oud){rec[fam]=sc;store.set("rs-rec",JSON.stringify(rec))}
  if(win)geefXp(50);const zin=BAASPRAAT[win?"win":"weg"][Math.floor(Math.random()*BAASPRAAT[win?"win":"weg"].length)];const o=document.createElement("div");o.className="klaarO";
- o.innerHTML=`<div class="klaarK uit${win?" win":" verloren"}"><div class="uitPraat">“${zin}”</div><div class="uitMon${win?" weg":" rent"}">${baasSvg(AR.baas[1],AR.baas[2])}</div><b>${win?"Verslagen!":"Ontsnapt!"}</b><span>${sc} van 10 goed${nieuw?" · nieuw klasrecord!":""}</span><button class="go xl" id="uitVerder">Nog een ronde</button></div>`;
+ o.innerHTML=`<div class="klaarK uit${win?" win":" verloren"}"><div class="uitPraat">“${zin}”</div><div class="uitMon${win?" weg":" rent"}">${baasSvg(AR.baas[1],AR.baas[2])}</div><b class="uitKop">${win?"GEWONNEN":"ONTSNAPT"}</b><span class="uitStats"><span><b>${sc}/10</b>goed</span><span><b>${AR.max||0}</b>beste streak</span>${win?`<span><b>+50</b>XP</span>`:""}</span>${nieuw?`<span class="uitRec">Nieuw klasrecord!</span>`:""}<button class="go xl" id="uitVerder">Nog een ronde</button></div>`;
  document.body.appendChild(o);sfx(win?"fanfare":"tuut");if(win){setTimeout(()=>sfx("prut"),700);confetti(260,.5,.3)}const weg=()=>{o.remove();daarna();if(lvWacht){const l=lvWacht;lvWacht=0;setTimeout(()=>levelUp(l),300)}};o.querySelector("#uitVerder").onclick=weg}
 const VORM=["bord","bord","staan","bord","vier","fout","bord","verzin","bord","baas"],VORMNAAM={bord:"",staan:"Staan of zitten",vier:"Kies uit vier",fout:"Zoek de fout",verzin:"Verzin de som",baas:"Baas-som"},
  ALLEEN_BORD=["koppel","ordB","ordK","deelb"],LVOP={F:"S",S:"P",P:"P"};
@@ -1994,7 +2002,7 @@ const BRIEF=[["Klaarzetten","Elk kind een wisbordje en een stift. Open Rekenritm
  ["Vandaag","Het startscherm toont het doel en drie rondes. Klik bij ronde 1 op Start. Na elke ronde brengt de knop rechtsboven je naar de volgende."],
  ["Iedereen tegelijk","Klik op Antwoord: het bord telt af (3, 2, 1) en dan gaan alle bordjes tegelijk omhoog. Elke derde keer vergelijken de kinderen eerst met hun buur."],
  ["Spelregels","Elk spel opent met de spelregels. Lees ze hardop voor en klik op Begrepen. Opnieuw lezen kan via de knop Spelregels."],
- ["De klas tegen de baas","Bij de sommenspellen speelt de klas samen tegen een praatgrage rekenbaas. Elk goed antwoord kost hem een hartje. Ging een som niet goed? Klik op Veel fout 😬: de baas lacht je uit, en de som komt later terug. Lees zijn grapjes gerust hardop voor."],
+ ["De klas tegen de baas","Bij de sommenspellen speelt de klas samen tegen een praatgrage rekenbaas. Elk goed antwoord kost hem een hartje. Ging een som niet goed? Klik op Veel fout: de baas lacht je uit, en de som komt later terug. Lees zijn grapjes gerust hardop voor."],
  ["Afsluiten","Aan het eind steekt iedereen 1, 2 of 3 vingers op. Klik wat je het meest ziet. Wat lastig was, komt vanzelf terug in een volgende les."]];
 async function briefDownload(){const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Rekenritme voor de vervanger</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;margin:16mm;color:#111}h1{font-size:24px;margin:0 0 4px}.s{color:#555;margin:0 0 14px}
@@ -2872,6 +2880,54 @@ body.playing:not(.autoOn) .stage .qKaart .qAnt{font-size:clamp(32px,4.6vw,72px)}
  #p-quiz .qKaart{margin-top:6px}
 }
 @media(min-width:1200px){#p-quiz .arHp i{width:15px;height:14px;clip-path:path("M7.5 14 1.2 7.6C-1.1 4.7.6 0 4 0 5.8 0 7 1.1 7.5 2.4 8 1.1 9.2 0 11 0 14.4 0 16.1 4.7 13.8 7.6Z")}}
+
+/* game-HUD voor groep 8 */
+.arena{background:#121a33;background-image:linear-gradient(rgba(125,249,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,249,255,.05) 1px,transparent 1px);background-size:18px 18px;border:1px solid #2a3a6b;border-radius:20px;padding:16px 14px!important;color:#e8eefc;box-shadow:0 20px 40px -24px rgba(11,18,38,.8)}
+.arBaas b,#arNaam{color:#fff!important;font-size:15px!important;letter-spacing:.08em;text-transform:uppercase}
+.arMon{filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.arMon .grijns{display:none}.arMon.dans .ogen{display:none}.arMon.dans .grijns{display:inline}
+.arMon.au{animation:glitch .6s steps(2) }
+@keyframes glitch{0%{transform:none;filter:none}15%{transform:translate(-6px,2px) skewX(-8deg);filter:drop-shadow(4px 0 0 #ff4d6d) drop-shadow(-4px 0 0 #7df9ff) brightness(1.8)}35%{transform:translate(5px,-2px) skewX(6deg);filter:drop-shadow(-4px 0 0 #ff4d6d) drop-shadow(4px 0 0 #7df9ff)}60%{transform:translate(-2px,0)}100%{transform:none}}
+.arMon.dans{animation:taunt 1.2s}
+@keyframes taunt{0%,100%{transform:none}20%{transform:translateY(-12px) rotate(-8deg)}40%{transform:translateY(0) rotate(8deg)}60%{transform:translateY(-12px) rotate(-8deg)}80%{transform:scale(1.12)}}
+.arHp{display:grid!important;justify-items:center;gap:4px}
+.hpBalk{display:flex;gap:3px;padding:3px;border-radius:8px;background:#0b1226;border:1px solid #2a3a6b}
+.hpBalk i{width:16px!important;height:12px!important;clip-path:none!important;border-radius:3px;background:#1f2a4d!important}
+.hpBalk i.vol{background:linear-gradient(180deg,#5cf08a,#16a34a)!important}
+.hpBalk i.vol.laag{background:linear-gradient(180deg,#ff8aa0,#e11d48)!important;animation:knipper .6s infinite alternate}
+@keyframes knipper{to{opacity:.45}}
+.arHp small{font-size:12px;font-weight:700;letter-spacing:.1em;color:#9fb0dd}
+.arPraat{background:#0b1226!important;color:#e8eefc!important;border:2px solid #7df9ff!important;border-radius:12px!important;font-weight:600!important;box-shadow:0 0 0 3px rgba(125,249,255,.12)}
+.arPraat::after{border-top-color:#7df9ff!important}
+@media(min-width:1200px){#p-quiz .arPraat::after{border-top-color:transparent!important;border-bottom-color:#7df9ff!important}}
+.arCombo{display:grid!important;justify-items:center}
+.arCombo small{font-size:11px;font-weight:800;letter-spacing:.16em;color:#ffb347}
+.arCombo b{display:flex;align-items:center;gap:4px;font-size:30px!important;color:#ffb347!important}
+.arCombo b svg{width:26px;height:26px}
+.arLev{display:flex!important;align-items:center;gap:10px}
+.arBadge{display:grid!important;place-items:center;width:52px!important;height:56px!important;border-radius:0!important;clip-path:polygon(50% 0,100% 18%,100% 70%,50% 100%,0 70%,0 18%);background:linear-gradient(180deg,#ffd166,#f59e0b)!important;color:#16213e!important;font-size:22px!important;line-height:.9;font-weight:800;box-shadow:none!important}
+.arBadge small{display:block;font-size:9px;letter-spacing:.12em}
+.arRang{display:grid;gap:4px}
+.arRang b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#ffd166}
+.arXp{width:96px!important;height:8px!important;background:#1f2a4d!important}
+.zwef{font-family:Lexend,sans-serif;letter-spacing:.04em}
+.zwef.rood{color:#ff4d6d!important;text-shadow:0 2px 0 #0b1226}
+/* uitslag en level up */
+.klaarK.uit,.klaarK.lvUp{background:#121a33!important;color:#e8eefc;border:1px solid #2a3a6b}
+.klaarK.uit .uitPraat{background:#0b1226;color:#e8eefc;border:2px solid #7df9ff}
+.uitKop{font-size:clamp(46px,6vw,80px)!important;letter-spacing:.08em;color:#fff!important;text-shadow:0 4px 0 #1f4ed8,0 0 30px rgba(125,249,255,.35)}
+.klaarK.verloren .uitKop{text-shadow:0 4px 0 #b91c1c}
+.uitStats{display:flex;gap:12px}
+.uitStats>span{display:grid;justify-items:center;min-width:92px;padding:8px 12px;border-radius:12px;background:#0b1226;border:1px solid #2a3a6b;font-size:12px!important;letter-spacing:.1em;text-transform:uppercase;color:#9fb0dd!important}
+.uitStats b{font-size:28px!important;color:#fff!important;letter-spacing:0;text-shadow:none!important}
+.uitRec{color:#ffd166!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.klaarK.lvUp span,.klaarK.uit>span{color:#c9d4f2}
+.klaarK.lvUp strong{color:#ffd166}
+.lvNr{width:96px!important;height:104px!important;border-radius:0!important;clip-path:polygon(50% 0,100% 18%,100% 70%,50% 100%,0 70%,0 18%);display:grid!important;place-items:center;align-content:center;font-size:44px!important;line-height:.9;background:linear-gradient(180deg,#ffd166,#f59e0b)!important}
+.lvNr small{font-size:12px;letter-spacing:.14em}
+.navLev{background:#121a33!important;color:#ffd166!important;border-color:#2a3a6b!important;letter-spacing:.04em}
+@media(min-width:1200px){#p-quiz{padding-left:calc(clamp(170px,14vw,210px) + 52px)!important}#p-quiz .arena{width:clamp(170px,14vw,210px)}}
+.uitMon.weg{animation:baasWeg 1.4s .9s forwards}
 </style>
 </body>
 </html>
