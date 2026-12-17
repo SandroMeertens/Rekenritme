@@ -367,7 +367,7 @@ body.scoreOn main{padding-bottom:120px}
 @media(max-width:700px){.aGrid{grid-template-columns:repeat(min(var(--c),2),minmax(0,1fr))}}
 </style>
 <main class="wrap">
-  <div class="gHead"><button class="ghost" id="gBack">← Terug</button><h2 id="gTitle"></h2><button class="go" id="gNext" hidden></button><div class="beurt"><button id="gBeurt">Wie legt het uit?</button><span id="beurtNaam"></span></div><button class="ghost" id="gReg" hidden>Spelregels</button></div><p id="gRule"></p><div class="regels" id="gRegels" hidden></div>
+  <div class="gHead"><button class="ghost" id="gBack">← Terug</button><h2 id="gTitle"></h2><button class="go" id="gNext" hidden></button><div class="beurt"><button id="gBeurt">Wie legt het uit?</button><span id="beurtNaam"></span></div><button class="ghost" id="gReg" hidden>Spelregels</button><button class="ghost gSnd" id="gSnd" aria-label="Geluid aan of uit"></button></div><p id="gRule"></p><div class="regels" id="gRegels" hidden></div>
   <p class="keys keysOnder"><kbd>spatie</kbd> volgende · <kbd>←</kbd> terug · <kbd>F</kbd> volledig scherm · <kbd>Esc</kbd> stoppen</p></div>
   <div class="tabs" role="tablist" id="tabs">
     <button role="tab" data-t="tel" aria-selected="true">Doortellen</button>
@@ -508,10 +508,11 @@ body.scoreOn main{padding-bottom:120px}
       <div class="qKop"><span id="qCount"></span></div>
       <div class="big mid" id="qQ"></div>
       <p class="sub" id="qHelp"></p>
+      <p class="qSter" id="qSter" hidden></p>
       <div class="big mid qAnt" id="qA">&nbsp;</div>
       <p class="qUit" id="qUit" hidden></p>
     </div>
-    <div class="row center"><button id="qShow">Antwoord</button><button class="go" id="qNext">Volgende</button></div>
+    <div class="row center"><button id="qShow">Antwoord</button><button class="ghost" id="qFout" hidden title="Er komt straks een soortgelijke som terug">Veel fout? Straks nog eens</button><button class="go" id="qNext">Volgende</button></div>
     
   </section>
 
@@ -698,7 +699,7 @@ const frm=(n,d)=>{[n,d]=simp(n,d);if(d===1)return String(n);if(n>d){const w=Math
 const blokken=[...new Set(L.map(x=>x[0]))];
 $("blok").innerHTML=blokken.map(b=>`<option value="${b}">Blok ${b}</option>`).join("");
 let cur=null;
-function chip(n,vandaag){const r=C[n];if(!r)return"";return `<button class="chip${r[4]?" play":""}${vandaag?" nu":""}" data-n="${esc(n)}"${r[4]?' title="Start meteen op het digibord"':""}>${vandaag?`<em class="nuLab">deze les</em>`:""}${esc(n)}<small>${esc(r[2])}${r[5]?` · p. ${r[5]}`:""}</small></button>`}
+function chip(n,vandaag){const r=C[n];if(!r)return"";const gs=!vandaag&&GESP.has(n);return `<button class="chip${r[4]?" play":""}${vandaag?" nu":""}${gs?" gesp":""}" data-n="${esc(n)}"${r[4]?' title="Start meteen op het digibord"':""}>${vandaag?`<em class="nuLab">deze les</em>`:gs?`<em class="gespLab">✓ deze week gespeeld</em>`:""}${esc(n)}<small>${esc(r[2])}${r[5]?` · p. ${r[5]}`:""}</small></button>`}
 const FB={les:["Verzin de som","Wisbordje · elk doel","Zet het doel van de les op het bord. In tweetallen zoveel mogelijk sommen bedenken die erbij passen; de mooiste gaan klassikaal op het bord en worden samen opgelost."],zelf:["Zoek de fout","Wisbordje · elk doel","Schrijf drie sommen bij het doel op, waarvan er precies één fout is. Ruil met een maatje: wie vindt de fout en verbetert hem?"],auto:["Flitsronde van deze lesweek","Digibord · bordjes omhoog","Acht sommen bij het automatiseerdoel van deze lesweek, met bordjes omhoog. Tik om te starten."]};
 function fbChip(k){const f=FB[k];return `<button class="chip fb" data-fb="${k}"><em>Eigen variant</em>${esc(f[0])}<small>${esc(f[1])}</small></button>`}
 function chips(list,el,k){el.innerHTML=list.length?list.map(chip).join(""):(k?fbChip(k):`<p class="leeg">Geen passend spel.</p>`)}
@@ -706,7 +707,8 @@ function fillLes(){const b=+$("blok").value;$("les").innerHTML=L.filter(x=>x[0]=
 function show(){cur=L[+$("les").value];$("doel").textContent=cur[2];chips(cur[3],$("cLes"),"les");chips(cur[4],$("cAuto"),"auto");chips(cur[5],$("cZelf"),"zelf");$("uitleg").className="uitleg";store.set("rs-les",$("les").value);
  const[aw_,al_]=autoVoorLes(cur[0],parseInt(cur[1]));$("autoBar").innerHTML=`<span><b>Eerste 10 minuten</b> · lesweek ${aw_} les ${al_[0]}: ${esc(al_[1])} · ${esc(wvName(al_[3]))}</span><button class="go" id="abGo">Start automatiseren</button>`;$("abGo").onclick=()=>{autoSel(aw_,al_[0]);lastMode="les";flow=0;startAuto()};
 }
-function alle(){const o=$("fOnd").value,i=$("fInz").value,d=$("fDig").value,q=($("fZoek")?$("fZoek").value:"").trim().toLowerCase();
+let GESP=new Set();
+function alle(){GESP=gespeeld();const o=$("fOnd").value,i=$("fInz").value,d=$("fDig").value,q=($("fZoek")?$("fZoek").value:"").trim().toLowerCase();
  const week=new Set();try{const pp=planVoor(...dagBL());[pp.spel,pp.zelf].forEach(x=>x&&week.add(x))}catch(e){}
  const ns=Object.keys(C).filter(n=>(!o||C[n][0]===o)&&(!i||C[n][1]===i)&&(!d||C[n][4])&&(!q||(n+" "+(C[n][2]||"")+" "+(C[n][3]||"")).toLowerCase().includes(q)));
  $("cAlle").innerHTML=ns.length?ns.map(n=>chip(n,week.has(n))).join(""):`<p class="leeg">Geen spellen met deze keuze.</p>`}
@@ -1059,14 +1061,21 @@ schat:["Schat de deling",lv=>{const d=lv==="P"?rnd(102,499):rnd(lv==="F"?11:13,l
 };
 $("qType").innerHTML=Object.keys(Q).map(k=>`<option value="${k}">${Q[k][0]}</option>`).join("");
 let qCur=null,qN=0;
-function qNew(){qCur=Q[$("qType").value][1]($("qLev").value);qN++;$("qQ").innerHTML=qCur.q;{const L=$("qQ").textContent.trim().length;$("qQ").classList.toggle("lang",L>14);$("qQ").classList.toggle("langer",L>24)}$("qHelp").innerHTML=qCur.h||"";$("qA").innerHTML="&nbsp;";$("qA").className="big mid qAnt";$("qUit").hidden=true;$("qKaart").classList.remove("groen","rood","om");$("qTop").textContent=Q[$("qType").value][0];{const g=($("gTitle").textContent||"").toLowerCase().trim();$("qTop").hidden=!!g&&Q[$("qType").value][0].toLowerCase().startsWith(g)}const inR=((qN-1)%10)+1;
- $("qCount").innerHTML=NIV>=2&&qN%4===0?`Som ${inR} van 10 <span class="bonus">★ bonus</span>`:`Som ${inR} van 10`;
+let qTerug=[],qOpnieuw=false;const GEEN_STER=["koppel","ordB","ordK","deelb"];
+function qNew(){const fam=$("qType").value,lv=$("qLev").value;const t=qTerug.findIndex(x=>x.due<=qN+1&&x.fam===fam);qOpnieuw=t>=0;if(qOpnieuw)qTerug.splice(t,1);
+ qCur=Q[fam][1](lv);qN++;$("qFout").hidden=true;
+ if(!GEEN_STER.includes(fam)){let st;for(let i=0;i<6;i++){st=Q[fam][1]("P");if(st.q!==qCur.q)break}qCur.ster=st;const d=document.createElement("div");d.innerHTML=st.q;
+  $("qSter").innerHTML=`<b>★ Klaar?</b> Probeer ook: <span>${st.q}</span>${st.h&&st.h!==qCur.h?" · "+st.h:""}`;$("qSter").hidden=d.textContent.length>40}else{qCur.ster=null;$("qSter").hidden=true}$("qQ").innerHTML=qCur.q;{const L=$("qQ").textContent.trim().length;$("qQ").classList.toggle("lang",L>14);$("qQ").classList.toggle("langer",L>24)}$("qHelp").innerHTML=qCur.h||"";$("qA").innerHTML="&nbsp;";$("qA").className="big mid qAnt";$("qUit").hidden=true;$("qKaart").classList.remove("groen","rood","om");$("qTop").textContent=Q[$("qType").value][0];{const g=($("gTitle").textContent||"").toLowerCase().trim();$("qTop").hidden=!!g&&Q[$("qType").value][0].toLowerCase().startsWith(g)}const inR=((qN-1)%10)+1;
+ $("qCount").innerHTML=qOpnieuw?`Som ${inR} van 10 <span class="bonus">↻ nog een keer</span>`:NIV>=2&&qN%4===0?`Som ${inR} van 10 <span class="bonus">★ bonus</span>`:`Som ${inR} van 10`;
  $("qDots").innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<inR-1?"af":i===inR-1?"nu":""}"></i>`).join("");
  const k=$("qKaart");k.classList.remove("om","in");void k.offsetWidth;k.classList.add("in")}
-$("qNext").onclick=qNew;$("qShow").onclick=()=>{const k=$("qKaart");if(k.classList.contains("om"))return;
+$("qNext").onclick=qNew;$("qFout").onclick=()=>{qTerug.push({fam:$("qType").value,due:qN+2});$("qFout").hidden=true;$("qFout").blur();sfx("punt")};$("qShow").onclick=()=>{const k=$("qKaart");if(k.classList.contains("om"))return;
  k.classList.remove("in");k.classList.add("draai");
  setTimeout(()=>{const a=$("qA");a.innerHTML=qCur.a;a.className="big mid qAnt toon"+(qCur.goed===false?" nee":"");
-  if(qCur.uit){$("qUit").innerHTML="<b>Zo reken je het:</b> "+qCur.uit;$("qUit").hidden=false}
+  {const st=qCur.ster&&!$("qSter").hidden?`<span class="qUitSter">★ ${qCur.ster.q} → <b>${qCur.ster.a}</b></span>`:"";
+   const u=qCur.uit?`<b>Zo reken je het:</b> ${qCur.uit}<span class="qAnders">Wie rekende het anders?</span>`:"";
+   if(u||st){$("qUit").innerHTML=u+st;$("qUit").hidden=false}}
+  $("qFout").hidden=false;
   k.classList.add("om",qCur.goed===false?"rood":"groen");k.classList.remove(qCur.goed===false?"groen":"rood")},210);
  setTimeout(()=>k.classList.remove("draai"),460);
  if(qN%10===0)setTimeout(()=>{sfx("fanfare");confetti(140,.5,.35);$("qCount").innerHTML="Ronde klaar! 10 sommen gedaan"},600)};$("qType").onchange=()=>{qN=0;qNew()};$("qLev").onchange=qNew;qNew();
@@ -1368,7 +1377,10 @@ function planVoor(b,n){const E=L.filter(x=>x[0]===b);const inR=(x,a,z)=>{const[p
  const mv=doel.match(/^(Doen-les|Test jezelf|Klaar voor de toets|Herhalen|Toets)\s*:\s*(.+)$/);
  if(mv){if(!soort)soort=mv[1];doel=mv[2].replace(/^./,c=>c.toUpperCase())}
  return{b,n,lw,al,entry,spel,zelf,doel,soort}}
-function startSpel(n,entry){cur=entry||null;setHead(n,kort(C[n][3]));lastMode="home";document.body.classList.add("uitLes");if(C[n][4])open(C[n][4])}
+const weekId=()=>{const[b,n]=dagBL();return b+"-"+Math.ceil(n/5)};
+function gespeeld(){try{const o=JSON.parse(store.get("rs-gesp")||"{}");return new Set(o.w===weekId()?o.s:[])}catch(e){return new Set()}}
+function noteerSpel(n){const g=gespeeld();g.add(n);store.set("rs-gesp",JSON.stringify({w:weekId(),s:[...g]}))}
+function startSpel(n,entry){cur=entry||null;try{noteerSpel(n)}catch(e){}setHead(n,kort(C[n][3]));lastMode="home";document.body.classList.add("uitLes");if(C[n][4])open(C[n][4])}
 const kort=s=>String(s).replace(/^(Vervangt[^.]*\.|Versie zonder kist\.|Geen spel uit het boek:)\s*/,"").replace(/\s*Nodig:[^.]*\.?\s*$/i,"");
 let OPEN=0,voetOpen=false,datumOk=false;
 const DAGEN=["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
@@ -1485,13 +1497,13 @@ const _build2=build;build=function(w,l){const S=_build2(w,l);if(!S.length)return
 // podium
 const pod=document.createElement("div");pod.id="podium";pod.hidden=true;document.body.appendChild(pod);
 function lesDoel(){try{const p=planVoor(...dagBL());return p.al[1]+(p.spel?" \u00b7 "+p.spel:"")}catch(e){return ""}}
-function podium(){const o=TM.map((t,i)=>({t,i})).sort((a,b)=>b.t.p-a.t.p);const win=o[0];
- pod.innerHTML=`<div class="podIn"><h2>Eindstand van de les</h2>
- <div class="podRij">${o.map((x,r)=>`<div class="podT r${r}" style="--k:${KL[x.i%4][0]}"><div class="podTop">${mas(x.i)}<b>${esc(x.t.n)}</b><span class="pt">${x.t.p}</span></div><div class="blok">${r+1}</div></div>`).join("")}</div>
- <p class="podSub">${win.t.p>0?esc(win.t.n)+" wint deze les!":"Nog geen punten uitgedeeld."}</p>
- <div class="podDoel"><b>Dit hebben we geoefend</b><span>${esc(lesDoel())}</span><em>Wat ging goed, en wat was nog lastig?</em>${(curAuto&&hgGedaan!==curAuto[0]+"-"+curAuto[1])?`<div class="row center hgRij podHg"><button class="hg g" data-h="goed">Ging goed</button><button class="hg w" data-h="wissel">Wisselend</button><button class="hg l" data-h="lastig">Was lastig</button></div>`:`<em class="hgOk">Genoteerd. Lastige doelen komen vanzelf terug.</em>`}</div>
- <div class="row center"><button class="go xl" id="podSave">Punten opslaan · volgende les</button><button class="ghost" id="podBack">Verder spelen</button></div></div>`;
- pod.hidden=false;sfx("fanfare");confetti(220,.5,.3);say("Applaus voor de winnaar!");
+function podium(){const o=TM.map((t,i)=>({t,i})).sort((a,b)=>b.t.p-a.t.p);const win=o[0];const teams=!$("score").hidden;
+ pod.innerHTML=`<div class="podIn${teams?"":" zonderTeams"}"><h2>${teams?"Eindstand van de les":"Afsluiten"}</h2>
+ ${teams?`<div class="podRij">${o.map((x,r)=>`<div class="podT r${r}" style="--k:${KL[x.i%4][0]}"><div class="podTop">${mas(x.i)}<b>${esc(x.t.n)}</b><span class="pt">${x.t.p}</span></div><div class="blok">${r+1}</div></div>`).join("")}</div>
+ <p class="podSub">${win.t.p>0?esc(win.t.n)+" wint deze les!":"Nog geen punten uitgedeeld."}</p>`:""}
+ <div class="podDoel"><b>Dit hebben we geoefend</b><span>${esc(lesDoel())}</span><em>Iedereen steekt tegelijk 1, 2 of 3 vingers op: hoe goed lukt dit? Klik wat je het meest ziet.</em>${(curAuto&&hgGedaan!==curAuto[0]+"-"+curAuto[1])?`<div class="row center hgRij podHg"><button class="hg l" data-h="lastig">Vooral 1 · lastig</button><button class="hg w" data-h="wissel">Vooral 2 · wisselend</button><button class="hg g" data-h="goed">Vooral 3 · goed</button></div>`:`<em class="hgOk">Genoteerd. Lastige doelen komen vanzelf terug.</em>`}</div>
+ <div class="row center"><button class="go xl" id="podSave">${teams?"Punten opslaan · volgende les":"Naar de volgende les"}</button><button class="ghost" id="podBack">Verder spelen</button></div></div>`;
+ pod.hidden=false;sfx(teams?"fanfare":"ding");if(teams)confetti(220,.5,.3);
  for(const b of pod.querySelectorAll(".podHg .hg"))b.onclick=()=>{if(!curAuto)return;wgZet(curAuto[0],curAuto[1],b.dataset.h);hgGedaan=curAuto[0]+"-"+curAuto[1];sfx("ding");const d=pod.querySelector(".podHg");if(d)d.outerHTML=`<em class="hgOk">Genoteerd. Lastige doelen komen vanzelf terug.</em>`};
  $("podBack").onclick=()=>{pod.hidden=true};
  $("podSave").onclick=()=>{TM.forEach(t=>{t.s=(t.s||0)+t.p;t.p=0});bewaar();scDraw();pod.hidden=true;flow=0;zetDag(stap(dag,1));setMode("home")}};
@@ -1659,14 +1671,16 @@ function kiesBeurt(){const naam="nummer "+(1+Math.floor(Math.random()*AANTAL));
 
 // Iedereen tegelijk: vóór elk antwoord telt het bord af, zodat elk kind eerst kiest.
 let afBezig=false,afT=null;
-function bordjesOmhoog(daarna,eind){if(afBezig)return;afBezig=true;
+let afTel=0;
+function bordjesOmhoog(daarna,eind){if(afBezig)return;afBezig=true;afTel++;
  let o=document.getElementById("aftel");
  if(!o){o=document.createElement("div");o.id="aftel";o.className="aftel";document.body.appendChild(o)}
  const klaar=()=>{clearTimeout(afT);o.hidden=true;afBezig=false;daarna&&daarna()};
  let n=3;const stap=()=>{if(n>0){o.innerHTML=`<div class="afKaart"><b>${n}</b><span>Iedereen een antwoord?</span></div>`;
    const k=o.firstChild;k.classList.add("puls");sfx("tik");n--;afT=setTimeout(stap,650)}
   else{o.innerHTML=`<div class="afKaart nu"><b class="afNu">${eind||"Bordjes omhoog!"}</b></div>`;sfx("woosh");afT=setTimeout(klaar,800)}};
- o.hidden=false;o.onclick=klaar;stap()}
+ o.hidden=false;o.onclick=klaar;
+ if(afTel%3===0){o.innerHTML=`<div class="afKaart buur"><b>⇄</b><span>Vergelijk met je buur</span></div>`;sfx("ding");afT=setTimeout(stap,3000);o.onclick=()=>{clearTimeout(afT);o.onclick=klaar;stap()}}else stap()}
 const AFTELKNOP={qShow:()=>$("qType").value==="deelb"?"Sta op of blijf zitten!":"Bordjes omhoog!",
  pShow:()=>"Bordjes omhoog!",hpShow:()=>"Bordjes omhoog!",aShow:()=>"Wijs nu aan!",dShow:()=>dKlok?"Bordjes omhoog!":"Draai nu!",sTovToon:()=>"Bordjes omhoog!",
  kShow:()=>$("kMode").value==="bingo"?"Roep de uitkomst!":"Bordjes omhoog!"};
@@ -1792,7 +1806,8 @@ const SFX={tik:()=>toon(1200,0,.05,"square",.05),ding:()=>{toon(880,0,.35,"trian
  fanfare:()=>[523,659,784,1047].forEach((f,i)=>toon(f,i*.11,.35,"square",.08)),woosh:()=>toon(300,0,.25,"sawtooth",.04,900),punt:()=>{toon(660,0,.12,"square",.08);toon(990,.1,.2,"square",.08)}};
 function sfx(n){try{SFX[n]&&SFX[n]()}catch(e){}}
 $("nSound").textContent=SND?"Geluid aan":"Geluid uit";$("nSound").setAttribute("aria-pressed",SND);
-$("nSound").onclick=()=>{SND=!SND;store.set("rs-snd",SND?"1":"0");$("nSound").textContent=SND?"Geluid aan":"Geluid uit";$("nSound").setAttribute("aria-pressed",SND);if(SND)sfx("ding")};
+function sndUI(){$("nSound").textContent=SND?"Geluid aan":"Geluid uit";$("nSound").setAttribute("aria-pressed",SND);$("gSnd").innerHTML=SND?"🔊 Geluid aan":"🔇 Geluid uit";$("gSnd").setAttribute("aria-pressed",SND)}
+$("nSound").onclick=$("gSnd").onclick=()=>{SND=!SND;store.set("rs-snd",SND?"1":"0");sndUI();if(SND)sfx("ding")};sndUI();
 // ---------- confetti
 const cv=$("fx")||document.body.appendChild(Object.assign(document.createElement("canvas"),{id:"fx"})),cx=cv.getContext("2d");let parts=[],fxOn=false;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}addEventListener("resize",()=>{fit();try{meetScore()}catch(e){}});fit();
@@ -1891,13 +1906,27 @@ const HELP=[
  ["Ik heb maar vijf minuten","Doe alleen ronde 1. De opwarmer staat los van de rest van de les."],
  ["Ik weet niet of ik op de goede les sta","De app vraagt het als er dagen tussen zitten. Twijfel je, kijk dan bij <b>Weekoverzicht</b> of blader met <b>Vorige les</b> en <b>Volgende les</b>."]];
 const kaartLijst=(arr,kop)=>`<h2 class="uitKop">${esc(kop)}</h2><ol class="plan uitPlan">${arr.map((u,i)=>`<li class="pc"><span class="n"><b>${i+1}</b>${esc(u[0])}${u.length>2?" \u00b7 "+esc(u[1]):""}</span><p>${u.length>2?u[2]:u[1]}</p></li>`).join("")}</ol>`;
+const BRIEF=[["Klaarzetten","Elk kind een wisbordje en een stift. Open Rekenritme op het digibord en druk één keer op Ctrl + Shift + R."],
+ ["Vandaag","Het startscherm toont het doel en drie rondes. Klik bij ronde 1 op Start. Na elke ronde brengt de knop rechtsboven je naar de volgende."],
+ ["Iedereen tegelijk","Klik op Antwoord: het bord telt af (3, 2, 1) en dan gaan alle bordjes tegelijk omhoog. Elke derde keer vergelijken de kinderen eerst met hun buur."],
+ ["Spelregels","Elk spel opent met de spelregels. Lees ze hardop voor en klik op Begrepen. Opnieuw lezen kan via de knop Spelregels."],
+ ["Veel fout?","Klik op Veel fout? Straks nog eens. Twee sommen later komt een soortgelijke som terug."],
+ ["Afsluiten","Aan het eind steekt iedereen 1, 2 of 3 vingers op. Klik wat je het meest ziet. Wat lastig was, komt vanzelf terug in een volgende les."]];
+async function briefDownload(){const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Rekenritme voor de vervanger</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:16mm;color:#111}h1{font-size:24px;margin:0 0 4px}.s{color:#555;margin:0 0 14px}
+.k{border:2px solid #111;border-radius:10px;padding:10px 14px;margin:0 0 9px;break-inside:avoid}.k b{display:block;font-size:17px;margin-bottom:2px}
+@page{margin:12mm}</style></head><body><h1>Rekenritme · zo werkt het</h1><p class="s">Voor de vervanger. Geen voorbereiding nodig, alleen wisbordjes.</p>
+${BRIEF.map((x,i)=>`<div class="k"><b>${i+1}. ${esc(x[0])}</b>${esc(x[1])}</div>`).join("")}</body></html>`;
+ const hoe=await bewaarBestand("Rekenritme voor de vervanger.html",doc);$("bMeld").textContent=hoe?"Opgeslagen. Open het bestand en print het op A4.":""}
 function uitView(){$("uitBody").innerHTML=`<p class="mtext">Alles wat je nodig hebt om deze rekenles te draaien, ook als je de klas niet kent.</p>
+ <div class="row"><button class="go" id="bDown">Briefje voor de vervanger (A4)</button><span class="mtext" id="bMeld"></span></div>
+ ${kaartLijst(BRIEF,"Zo werkt het in zes stappen")}
  ${kaartLijst(RONDES,"De les in vier stappen")}
  ${kaartLijst(UIT,"De opwarmer van dichtbij")}
  ${kaartLijst(TEAMUIT,"Werken met teams")}
  ${kaartLijst(HELP,"Als er iets niet lukt")}
  <div class="sig"><div class="sigKop op">Tips</div><ul class="tipL">${TIPS.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`}
-$("nUit").onclick=()=>{setMode("uitleg");uitView()};
+$("nUit").onclick=()=>{setMode("uitleg");uitView();$("bDown").onclick=briefDownload};
 $("uitDone").onclick=()=>setMode("home");
 // spelkaarten
 const kaartSpellen=()=>Object.keys(C).filter(n=>C[n][1]!=="Les");
@@ -2611,6 +2640,16 @@ body.playing:not(.autoOn) .stage .qKaart .qAnt{font-size:clamp(32px,4.6vw,72px)}
 .tovOpd{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 22px}
 .tovOpd .sub{margin:0}.tovOpd .row{margin:0}
 .tovAan .srow{height:24px}.tovAan .srow button{font-size:11px}.tovAan .strook{gap:3px 10px;margin-top:8px}
+.qSter{margin:2px auto 0;font-size:clamp(15px,1.4vw,19px);color:var(--mut)}
+.qSter b{color:#b45309}.qSter span{color:var(--ink);font-weight:700}
+.qKaart.om .qSter{display:none}
+.qUit{font-size:clamp(19px,1.9vw,26px)!important;color:#3b4766!important}
+.qAnders{display:block;margin-top:6px;font-weight:700;color:#1f4ed8}
+.qUitSter{display:block;margin-top:6px;color:#b45309}
+.afKaart.buur{border-color:#f0c97a!important}.afKaart.buur b{color:#b45309}
+.gSnd{font-size:14px}
+.regKaart{font-size:clamp(17px,1.5vw,21px)}
+.chip.gesp{opacity:.78}.gespLab{display:block;font-style:normal;font-size:11px;font-weight:700;color:#15803d;margin-bottom:2px}
 </style>
 </body>
 </html>
