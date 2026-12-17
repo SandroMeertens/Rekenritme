@@ -503,7 +503,7 @@ body.scoreOn main{padding-bottom:120px}
       <label>Niveau <select id="qLev"><option value="F">F</option><option value="S" selected>S</option><option value="P">Plus</option></select></label>
     </div></details>
     <div class="arena" id="arena">
-      <div class="arLev" title="Level van de klas"><span class="arBadge" id="arLev">1</span><span class="arRang"><b id="arTitel"></b><span class="arXp"><i id="arXpBar"></i></span></span></div>
+      <div class="arLev" hidden><span id="arLev"></span><b id="arTitel"></b><i id="arXpBar"></i></div><div class="arTijd"><small>SPEEDRUN</small><b id="arTijd">0:00</b><span id="arRecT"></span></div>
       <div class="arBaas"><div class="arPraat" id="arPraat"></div><div class="arMon" id="arMon"></div><b id="arNaam"></b><span class="arHp" id="arHp"></span></div>
       <div class="arCombo" id="arCombo"></div>
     </div>
@@ -1076,14 +1076,14 @@ let qTerug=[],qOpnieuw=false;const GEEN_STER=["koppel","ordB","ordK","deelb"];
 const BAZEN=[["Kommakraker","#1f4ed8",0],["Breukbert","#7c3aed",1],["Professor Procent","#0f766e",2],["Deeldolf","#b91c1c",3],["Tafeltrol Trudy","#c2410c",1],["Schattebout","#475569",2]];
 const TITELS=["Rookie","Rekentalent","Sprongmeester","Pro","Expert","Elite","Master","Grootmeester","Legende","Rekenlegende"];
 const BAASPRAAT={
- start:["Haha! Deze sommen zijn veel te moeilijk voor jullie!","Ik heb vanochtend drie rekenboeken opgegeten. Met jam.","Mijn oma rekent sneller dan jullie. En die slaapt.","Ik heb mijn tanden gepoetst met een kommagetal.","Pas op, ik ben gevaarlijk. Ik heb één keer een 6 gehaald!","Wie mij verslaat, krijgt… niks. Haha!","Ik heb mijn wifi uitgezet. Nu kan ik niet verliezen."],
- raak:["Au! Mijn komma!","Hé! Dat was te snel!","Oei, mijn neus!","Dat telt niet! …Oké, het telt.","Dat was een geluksschot. Toch?","Nee! Niet mijn lievelingssom!","Ik voel me ineens een stuk kleiner.","Wie heeft jullie leren rekenen?!","Pfff. Geluk gehad.","Lag! Dat was lag!","Dat doet pijn aan mijn rekenhart!","Ik zie sterretjes. En sommen."],
- baas:["DUBBEL AU!","Dat was mijn reservehartje!","Niet eerlijk, ik had mijn baas-som net gestreken!"],
- bijna:["Oké oké, ik geef me bijna over…","Mag ik even naar de wc?","Time-out! Ik moet even huilen.","Kunnen we niet gewoon vrienden zijn?","Mijn batterij staat op 2 procent!"],
- mis:["Hihihi! Die zag ik aankomen!","Haha! Ik doe een dansje!","Strikvraag! Sorry, niet sorry.","Jaaa! Ik blijf lekker heel!","Ik voel me weer helemaal fit!"],
- win:["Neeeee! Ik word weggesommeerd!","Ik kom terug… met moeilijkere sommen!","Dit vertel ik aan mijn moeder!","Oké, jullie zijn goed. Maar ik ben knapper."],
- weg:["Doei! Ik ren weg met mijn laatste hartjes!","Tot de volgende ronde, rekenbaasjes!","Haha! Ik ben te snel voor jullie!"]};
-const BAASHP=8;
+ start:["Bro denkt dat hij kan rekenen.","Ik ben de eindbaas. Jullie zijn NPC's.","Jullie hebben nul aura. Bewijs maar van niet.","Skill issue incoming.","Pak je wisbordje. Of ben je bang?","Ik heb deze sommen zelf gemaakt. Succes, haha.","Mijn rekenmachine heeft meer rizz dan jullie."],
+ raak:["Au. Dat was rude.","Oké. Lucky shot.","Ik laat jullie expres winnen.","Mijn aura gaat omlaag…","Dit is cringe voor mij.","W voor de klas. L voor mij.","Ik had lag!","Wie heeft hier de cheatcodes?","Rustig, rustig. Ik was even afgeleid.","Dat telt niet, ik keek niet."],
+ baas:["Dubbele schade?! Ik ga dit aan mijn moeder vertellen.","Kritieke treffer. Dat doet pijn aan mijn ego."],
+ bijna:["Ik ga even mijn moeder bellen.","Batterij 1 procent…","Time-out? Nee? Oké…","Ik voel me niet zo lekker eigenlijk."],
+ mis:["HAHA. Skill issue.","Dikke L.","NPC-gedrag, ik zei het toch.","Bro, serieus?","Lekker bezig. Voor mij dan.","Ik word er weer helemaal fit van."],
+ win:["GG. Ik ga ragequitten.","Ik kom terug in deel 2.","Niet eerlijk, ik had lag.","Oké, jullie zijn goed. Zeg het tegen niemand."],
+ weg:["Ez. Doei!","Jullie zijn nog niet klaar voor mij.","Ik ga gamen. Jullie gaan oefenen.","Te makkelijk. Volgende keer beter, NPC's."]};
+const BAASHP=10;
 let GAME={xp:0},AR={hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[0]},praatT=null,laatstePraat="";
 try{GAME=Object.assign(GAME,JSON.parse(store.get("rs-game")||"{}"))}catch(e){}
 const levelVan=xp=>{let l=1,nodig=150,tot=0;while(xp>=tot+nodig){tot+=nodig;l++;nodig=150+l*60}return{l,van:tot,tot:tot+nodig}};
@@ -1110,7 +1110,10 @@ function arTeken(){const L=levelVan(GAME.xp);$("arLev").innerHTML=`<small>LVL</s
  $("arMon").classList.toggle("bang",AR.hp>0&&AR.hp<=2);
  $("arCombo").innerHTML=AR.reeks>=2?`<small>STREAK</small><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="currentColor"/></svg>${AR.reeks}</b>`:"";$("arCombo").classList.toggle("heet",AR.reeks>=3);
  const lv=document.getElementById("navLev");if(lv)lv.textContent=`Level ${L.l} · ${titelVan(L.l)}`}
-function arNieuw(){const fam=$("qType").value;let h=0;for(const c of fam)h=(h*31+c.charCodeAt(0))%997;AR={hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[(h+Math.floor(qN/10))%BAZEN.length]};
+let tijdT=null,tijdStart=0;const mmss=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+function tijdTik(){const t=Math.floor((Date.now()-tijdStart)/1000);const e=document.getElementById("arTijd");if(e)e.textContent=mmss(t)}
+function arNieuw(){clearInterval(tijdT);tijdStart=Date.now();tijdT=setInterval(()=>{if(!document.body.classList.contains("paused"))tijdTik();else tijdStart+=1000},1000);tijdTik();{let r={};try{r=JSON.parse(store.get("rs-tijd")||"{}")}catch(e){}const fam=$("qType").value;$("arRecT").textContent=r[fam]?"record "+mmss(r[fam]):""}
+const fam=$("qType").value;let h=0;for(const c of fam)h=(h*31+c.charCodeAt(0))%997;AR={hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[(h+Math.floor(qN/10))%BAZEN.length]};
  $("arMon").innerHTML=baasSvg(AR.baas[1],AR.baas[2]);arTeken();setTimeout(()=>zeg("start"),500)}
 function zwef(t,cls){const z=document.createElement("span");z.className="zwef "+(cls||"");z.textContent=t;$("arena").appendChild(z);setTimeout(()=>z.remove(),1100)}
 function arRaak(){if(!qCur||qCur.geteld)return;qCur.geteld=true;AR.reeks++;AR.hits++;const d=qCur.vorm==="baas"?2:1,xp=10*d*(AR.reeks>=3?2:1);
@@ -1120,9 +1123,9 @@ function arMis(){if(!qCur||!qCur.geteld||qCur.mis)return;qCur.mis=true;AR.reeks=
 let lvWacht=0;
 function geefXp(x){const voor=levelVan(GAME.xp).l;GAME.xp=Math.max(0,GAME.xp+x);store.set("rs-game",JSON.stringify(GAME));const na=levelVan(GAME.xp).l;if(na>voor)lvWacht=na}
 function levelUp(l){const o=document.createElement("div");o.className="klaarO";o.innerHTML=`<div class="klaarK lvUp"><span class="lvNr"><small>LVL</small>${l}</span><b class="uitKop">LEVEL UP</b><span>De klas is nu <strong>${titelVan(l)}</strong></span></div>`;document.body.appendChild(o);sfx("fanfare");confetti(220,.5,.3);o.onclick=()=>o.remove();setTimeout(()=>o.remove(),3200)}
-function arUitslag(daarna){const win=AR.dmg>=BAASHP,sc=AR.hits;let rec={};try{rec=JSON.parse(store.get("rs-rec")||"{}")}catch(e){}const fam=$("qType").value,oud=rec[fam]||0,nieuw=sc>oud&&oud>0;if(sc>oud){rec[fam]=sc;store.set("rs-rec",JSON.stringify(rec))}
+function arUitslag(daarna){clearInterval(tijdT);const tt=Math.floor((Date.now()-tijdStart)/1000);const win=AR.dmg>=BAASHP,sc=AR.hits;let tr={};try{tr=JSON.parse(store.get("rs-tijd")||"{}")}catch(e){}const fam0=$("qType").value,snelst=win&&(!tr[fam0]||tt<tr[fam0]);if(snelst){tr[fam0]=tt;store.set("rs-tijd",JSON.stringify(tr))}let rec={};try{rec=JSON.parse(store.get("rs-rec")||"{}")}catch(e){}const fam=$("qType").value,oud=rec[fam]||0,nieuw=sc>oud&&oud>0;if(sc>oud){rec[fam]=sc;store.set("rs-rec",JSON.stringify(rec))}
  if(win)geefXp(50);const zin=BAASPRAAT[win?"win":"weg"][Math.floor(Math.random()*BAASPRAAT[win?"win":"weg"].length)];const o=document.createElement("div");o.className="klaarO";
- o.innerHTML=`<div class="klaarK uit${win?" win":" verloren"}"><div class="uitPraat">“${zin}”</div><div class="uitMon${win?" weg":" rent"}">${baasSvg(AR.baas[1],AR.baas[2])}</div><b class="uitKop">${win?"GEWONNEN":"ONTSNAPT"}</b><span class="uitStats"><span><b>${sc}/10</b>goed</span><span><b>${AR.max||0}</b>beste streak</span>${win?`<span><b>+50</b>XP</span>`:""}</span>${nieuw?`<span class="uitRec">Nieuw klasrecord!</span>`:""}<button class="go xl" id="uitVerder">Nog een ronde</button></div>`;
+ o.innerHTML=`<div class="klaarK uit${win?" win":" verloren"}"><div class="uitPraat">“${zin}”</div><div class="uitMon${win?" weg":" rent"}">${baasSvg(AR.baas[1],AR.baas[2])}</div><b class="uitKop">${win?"GEWONNEN":"ONTSNAPT"}</b><span class="uitStats"><span><b>${sc}/10</b>goed</span><span><b>${mmss(tt)}</b>${snelst?"snelste ooit!":"tijd"}</span><span><b>${AR.max||0}</b>beste streak</span>${win?`<span><b>+50</b>XP</span>`:""}</span>${nieuw?`<span class="uitRec">Nieuw klasrecord!</span>`:""}<button class="go xl" id="uitVerder">Nog een ronde</button></div>`;
  document.body.appendChild(o);sfx(win?"fanfare":"tuut");if(win){setTimeout(()=>sfx("prut"),700);confetti(260,.5,.3)}const weg=()=>{o.remove();daarna();if(lvWacht){const l=lvWacht;lvWacht=0;setTimeout(()=>levelUp(l),300)}};o.querySelector("#uitVerder").onclick=weg}
 const VORM=["bord","bord","staan","bord","vier","fout","bord","verzin","bord","baas"],VORMNAAM={bord:"",staan:"Staan of zitten",vier:"Kies uit vier",fout:"Zoek de fout",verzin:"Verzin de som",baas:"Baas-som"},
  ALLEEN_BORD=["koppel","ordB","ordK","deelb"],LVOP={F:"S",S:"P",P:"P"};
@@ -1147,11 +1150,11 @@ function maakVorm(o,fam,lv,vorm){o.vorm="bord";if(ALLEEN_BORD.includes(fam)||vor
  if(vorm==="verzin"){if(tekst(o.a).length>14)return o;return Object.assign(o,{vorm,q:`<span class="qVz">${o.a}</span>`,h:"Dit is het antwoord. Bedenk zelf een som die erbij past. Hoe moeilijker, hoe beter!",a:`Bijvoorbeeld: ${q}`})}
  return o}
 function qNew(){const fam=$("qType").value,lv0=$("qLev").value;const t=qTerug.findIndex(x=>x.due<=qN+1&&x.fam===fam);qOpnieuw=t>=0;if(qOpnieuw)qTerug.splice(t,1);
- const nR=(qN%10)+1;if(nR===1){qFoutR=0;arNieuw()}const vorm=qOpnieuw?"bord":VORM[nR-1],lv=nR>=9?LVOP[lv0]:lv0;
+ const nR=(qN%10)+1;if(nR===1){qFoutR=0;arNieuw()}const vorm=qOpnieuw?"bord":VORM[nR-1],lv=nR>=7?LVOP[lv0]:lv0;
  qCur=maakVorm(Q[fam][1](lv),fam,lv,vorm);qN++;$("qFout").hidden=true;
- if(!GEEN_STER.includes(fam)&&(qCur.vorm==="bord"||qCur.vorm==="baas")){let st;for(let i=0;i<6;i++){st=Q[fam][1]("P");if(st.q!==qCur.q)break}qCur.ster=st;const d=document.createElement("div");d.innerHTML=st.q;
+ if(false){let st;for(let i=0;i<6;i++){st=Q[fam][1]("P");if(st.q!==qCur.q)break}qCur.ster=st;const d=document.createElement("div");d.innerHTML=st.q;
   $("qSter").innerHTML=`<b>★ Klaar?</b> Probeer ook: <span>${st.q}</span>${st.h&&st.h!==qCur.h?" · "+st.h:""}`;$("qSter").hidden=d.textContent.length>40}else{qCur.ster=null;$("qSter").hidden=true}$("qQ").innerHTML=qCur.q;{const L=$("qQ").textContent.trim().length;$("qQ").classList.toggle("lang",L>14);$("qQ").classList.toggle("langer",L>24)}$("qHelp").innerHTML=qCur.h||"";$("qA").innerHTML="&nbsp;";$("qA").className="big mid qAnt";$("qUit").hidden=true;$("qKaart").classList.remove("groen","rood","om");$("qTop").textContent=Q[$("qType").value][0];{const g=($("gTitle").textContent||"").toLowerCase().trim();$("qTop").hidden=!!g&&Q[$("qType").value][0].toLowerCase().startsWith(g)}const inR=((qN-1)%10)+1;
- $("qCount").innerHTML=qOpnieuw?`Som ${inR} van 10 <span class="bonus">↻ nog een keer</span>`:VORMNAAM[qCur.vorm]?`Som ${inR} van 10 <span class="vormLab v-${qCur.vorm}">${qCur.vorm==="baas"?"👑 ":""}${VORMNAAM[qCur.vorm]}</span>`:inR>=9?`Som ${inR} van 10 <span class="vormLab v-op">Moeilijker</span>`:`Som ${inR} van 10`;
+ $("qCount").innerHTML=qOpnieuw?`Som ${inR} van 10 <span class="bonus">↻ nog een keer</span>`:VORMNAAM[qCur.vorm]?`Som ${inR} van 10 <span class="vormLab v-${qCur.vorm}">${qCur.vorm==="baas"?"👑 ":""}${VORMNAAM[qCur.vorm]}</span>`:inR>=7?`Som ${inR} van 10 <span class="vormLab v-op">Moeilijker</span>`:`Som ${inR} van 10`;
  $("qKaart").classList.toggle("baas",qCur.vorm==="baas");
  $("qDots").innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<inR-1?"af":i===inR-1?"nu":""}"></i>`).join("");
  const k=$("qKaart");k.classList.remove("om","in");void k.offsetWidth;k.classList.add("in")}
@@ -1159,7 +1162,7 @@ $("qNext").onclick=()=>{if($("qNext").classList.contains("uitslag")){$("qNext").
  k.classList.remove("in");k.classList.add("draai");
  setTimeout(()=>{const a=$("qA");a.innerHTML=qCur.a;a.className="big mid qAnt toon"+(qCur.goed===false?" nee":"");
   {const st=qCur.ster&&!$("qSter").hidden?`<span class="qUitSter">★ ${qCur.ster.q} → <b>${qCur.ster.a}</b></span>`:"";
-   const u=qCur.uit?`<b>Zo reken je het:</b> ${qCur.uit}<span class="qAnders">Wie rekende het anders?</span>`:"";
+   const u=qCur.uit?`<b>Zo reken je het:</b> ${qCur.uit}`:"";
    if(u||st){$("qUit").innerHTML=u+st;$("qUit").hidden=false}}
   $("qFout").hidden=false;arRaak();if(qN%10===0){$("qNext").textContent="Uitslag ›";$("qNext").classList.add("uitslag")}
   k.classList.add("om",qCur.goed===false?"rood":"groen");k.classList.remove(qCur.goed===false?"groen":"rood")},210);
@@ -2975,6 +2978,15 @@ body.playing:not(.autoOn) .stage .qKaart .qAnt{font-size:clamp(32px,4.6vw,72px)}
 .klaarK:not(.uit):not(.lvUp) b{color:#fff!important}
 .klaarK:not(.uit):not(.lvUp) span{color:#c9d4f2}
 .pc{overflow:visible!important}
+
+/* simpeler HUD: baas, HP, praat, streak, speedrun */
+.arTijd{display:grid;justify-items:center;gap:0;order:3}
+.arTijd small{font-size:11px;font-weight:800;letter-spacing:.16em;color:#9fb0dd}
+.arTijd b{font-size:30px;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:.02em}
+.arTijd span{font-size:12px;color:var(--goud,#ffd166);font-weight:700}
+.arLev[hidden]{display:none!important}
+@media(max-width:1199px){.arena{grid-template-columns:auto 1fr auto}}
+.hpBalk i{width:12px!important}
 </style>
 </body>
 </html>
