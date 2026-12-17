@@ -1076,13 +1076,13 @@ let qTerug=[],qOpnieuw=false;const GEEN_STER=["koppel","ordB","ordK","deelb"];
 const BAZEN=[["Kommakraker","#1f4ed8",0],["Breukbert","#7c3aed",1],["Professor Procent","#0f766e",2],["Deeldolf","#b91c1c",3],["Tafeltrol Trudy","#c2410c",1],["Schattebout","#475569",2]];
 const TITELS=["Rookie","Rekentalent","Sprongmeester","Pro","Expert","Elite","Master","Grootmeester","Legende","Rekenlegende"];
 const BAASPRAAT={
- start:["Bro denkt dat hij kan rekenen.","Ik ben de eindbaas. Jullie zijn NPC's.","Jullie hebben nul aura. Bewijs maar van niet.","Skill issue incoming.","Pak je wisbordje. Of ben je bang?","Ik heb deze sommen zelf gemaakt. Succes, haha.","Mijn rekenmachine heeft meer rizz dan jullie."],
- raak:["Au. Dat was rude.","Oké. Lucky shot.","Ik laat jullie expres winnen.","Mijn aura gaat omlaag…","Dit is cringe voor mij.","W voor de klas. L voor mij.","Ik had lag!","Wie heeft hier de cheatcodes?","Rustig, rustig. Ik was even afgeleid.","Dat telt niet, ik keek niet."],
- baas:["Dubbele schade?! Ik ga dit aan mijn moeder vertellen.","Kritieke treffer. Dat doet pijn aan mijn ego."],
- bijna:["Ik ga even mijn moeder bellen.","Batterij 1 procent…","Time-out? Nee? Oké…","Ik voel me niet zo lekker eigenlijk."],
- mis:["HAHA. Skill issue.","Dikke L.","NPC-gedrag, ik zei het toch.","Bro, serieus?","Lekker bezig. Voor mij dan.","Ik word er weer helemaal fit van."],
- win:["GG. Ik ga ragequitten.","Ik kom terug in deel 2.","Niet eerlijk, ik had lag.","Oké, jullie zijn goed. Zeg het tegen niemand."],
- weg:["Ez. Doei!","Jullie zijn nog niet klaar voor mij.","Ik ga gamen. Jullie gaan oefenen.","Te makkelijk. Volgende keer beter, NPC's."]};
+ start:["Hoi. Ik ben de baas.","Ik ben heel eng. Boe!","Ik kan supergoed rekenen. Denk ik.","Mijn sokken zijn binnenstebuiten.","Wees lief, ik ben nieuw."],
+ raak:["Au! Mijn komma!","Au! Mijn neus!","Oei, mijn kapsel!","Dat deed pijn!","Hé! Niet zo snel!","Ik zie sterretjes.","Mama!","Help!","Oeps."],
+ baas:["Dubbel au!","Au au au!"],
+ bijna:["Mag ik naar de wc?","Ik wil naar huis.","Ik zweet!"],
+ mis:["Hihi!","Ja! Dansje!","Haha, mis!","Yes!"],
+ win:["Neeee!","Ik ga het tegen mijn moeder zeggen!","Ik kom terug!"],
+ weg:["Doei!","Haha, gemist!","Ik ren weg!"]};
 const BAASHP=10;
 let GAME={xp:0},AR={hp:BAASHP,dmg:0,reeks:0,hits:0,baas:BAZEN[0]},praatT=null,laatstePraat="";
 try{GAME=Object.assign(GAME,JSON.parse(store.get("rs-game")||"{}"))}catch(e){}
