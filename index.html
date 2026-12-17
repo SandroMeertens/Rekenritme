@@ -506,7 +506,8 @@ body.scoreOn main{padding-bottom:120px}
     <p class="sub" id="qTop" style="margin-top:18px"></p><p class="sub" id="qCount" style="font-size:16px"></p>
     <div class="big mid" id="qQ"></div>
     <p class="sub" id="qHelp"></p>
-    <div class="big red mid" id="qA" style="font-size:clamp(34px,7vw,84px)">&nbsp;</div>
+    <div class="big mid qAnt" id="qA" style="font-size:clamp(34px,7vw,84px)">&nbsp;</div>
+    <p class="qUit" id="qUit" hidden></p>
     <div class="row center"><button id="qShow">Antwoord</button><button class="go" id="qNext">Volgende</button></div>
     
   </section>
@@ -527,18 +528,20 @@ body.scoreOn main{padding-bottom:120px}
       <label>Spel <select id="kMode"><option value="bingo">Tafelbingo</option><option value="snel">Kommasnelweg</option><option value="dicht">Dicht-dichter-dichtst</option></select></label>
       <label id="kTafL">Tafels <select id="kTaf"><option value="2-5">2 t/m 5</option><option value="6-9" selected>6 t/m 9</option><option value="1-10">1 t/m 10</option><option value="6-12">6 t/m 12</option></select></label>
     </div></details>
-    <p class="hint" id="kRule"></p>
+    <p class="hint" id="kRule" hidden></p>
+    <p class="sub" id="kTel" style="font-size:15px;margin:0"></p>
     <div class="big" id="kBig">?</div>
-    <p class="sub red" id="kAns"></p>
+    <p class="sub kAntw" id="kAns"></p>
     <div class="row center"><button id="kShow">Antwoord</button><button class="go" id="kNext">Trek</button><button id="kReset">Nieuw spel</button></div>
     <div class="trail" id="kTrail"></div>
   </section>
 
   <section class="stage" id="p-bal" hidden>
     <details class="set"><summary>Instellingen</summary><div class="row"><label>Niveau <select id="bLev"><option value="F">F</option><option value="S" selected>S</option><option value="P">Plus</option></select></label></div></details>
-    <div class="nums" id="bNums"></div>
-    <div class="row center"><button class="go" id="bNew">Nieuwe getallen</button></div>
-    <p class="sub">Maak zoveel mogelijk sommen met twee van deze getallen: + &nbsp; − &nbsp; × &nbsp; :</p>
+    <p class="sub balOp">Maak zoveel mogelijk sommen met twee van deze getallen <span class="balTek">+ − × :</span></p>
+    <div class="ballen" id="bNums"></div>
+    <ul class="balVond" id="bVond" hidden></ul>
+    <div class="row center"><button id="bShow">Sommen laten zien</button><button class="go" id="bNew">Nieuwe getallen</button></div>
     
   </section>
 
@@ -999,28 +1002,50 @@ dDraw();$("dCmd").textContent="Begin op 12 uur";
 
 // ---------- wisbordjesronde
 const yesQ=()=>Math.random()<.5;
+const euro=v=>"€ "+(Number.isInteger(Math.round(v*100)/100)?nl(Math.round(v*100)/100):(Math.round(v*100)/100).toLocaleString("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2}));
+const cijfersom=n=>String(n).split("").reduce((a,c)=>a+(+c||0),0);
+function deelRegel(n,k){const t=String(n),som=cijfersom(n),l1=+t.slice(-1),l2=+t.slice(-2),l3=+t.slice(-3);
+ const R={2:[l1%2===0,`Het laatste cijfer is ${l1}: ${l1%2===0?"even":"oneven"}.`],
+  3:[som%3===0,`Cijfersom ${t.split("").join(" + ")} = ${som}; ${som} is ${som%3===0?"":"niet "}deelbaar door 3.`],
+  4:[l2%4===0,`Kijk naar de laatste twee cijfers: ${l2} is ${l2%4===0?"":"niet "}deelbaar door 4.`],
+  5:[l1===0||l1===5,`Het getal eindigt op ${l1}${l1===0||l1===5?"":", niet op 0 of 5"}.`],
+  8:[l3%8===0,`Kijk naar de laatste drie cijfers: ${l3} is ${l3%8===0?"":"niet "}deelbaar door 8.`],
+  9:[som%9===0,`Cijfersom ${t.split("").join(" + ")} = ${som}; ${som} is ${som%9===0?"":"niet "}deelbaar door 9.`],
+  10:[l1===0,`Het getal eindigt ${l1===0?"":"niet "}op 0.`],
+  25:[l2%25===0,`Het eindigt op ${String(l2).padStart(2,"0")}${l2%25===0?"":", niet op 00, 25, 50 of 75"}.`]};
+ if(R[k])return R[k][1];
+ const dub={6:[2,3],12:[3,4],15:[3,5]}[k];
+ if(dub)return `Deelbaar door ${k} = deelbaar door ${dub[0]} én door ${dub[1]}. `+dub.map(d=>R[d][1]).join(" ");
+ return ""}
 const Q={
-compl:["Aanvullen tot 1",lv=>{if(lv==="P"&&yesQ()){const w=rnd(1,3),d=pick([3,4,5,6,8,10,12]),t=rnd(1,d-1);return{q:`${w}${fr(t,d)} + … = ${w+1}`,a:fr(d-t,d)}}const d=pick(lv==="F"?[2,3,4,5,6,8,10]:[5,6,7,8,9,10,12,15,20]),t=rnd(1,d-1);return{q:`${fr(t,d)} + … = 1`,a:fr(d-t,d)}}],
-van:["Breuk van een bedrag (Wat kost het?)",lv=>{const d=pick(lv==="F"?[2,3,4,5,10]:lv==="S"?[3,4,5,6,8,10,12]:[6,7,8,9,12,15,20]),t=rnd(1,d-1),A=d*rnd(lv==="F"?2:3,lv==="P"?60:30);if(lv==="P"&&yesQ())return{q:`${fr(t,d)} deel kost € ${nl(A*t/d)}`,a:`€ ${nl(A)}`,h:"Wat kost het hele ding?"};return{q:`${fr(t,d)} van € ${nl(A)}`,a:`€ ${nl(A*t/d)}`,h:"Hoeveel betaal je? Welke som hoort erbij?"}}],
-gelijk:["Gelijkwaardige breuken (Codenaam)",lv=>{const d=rnd(2,lv==="P"?9:6),t=rnd(1,d-1),[a,b]=simp(t,d),m=rnd(2,lv==="F"?4:lv==="S"?6:12);return Math.random()<.5||lv==="F"?{q:`${fr(a,b)} = ${fr("?",b*m)}`,a:fr(a*m,b*m)}:{q:`${fr(a*m,b*m)} = ${fr("?",b)}`,a:fr(a,b)}}],
+compl:["Aanvullen tot 1",lv=>{if(lv==="P"&&yesQ()){const w=rnd(1,3),d=pick([3,4,5,6,8,10,12]),t=rnd(1,d-1);return{q:`${w}${fr(t,d)} + … = ${w+1}`,a:fr(d-t,d),uit:`1 hele is ${fr(d,d)}. Je hebt ${fr(t,d)}, dus er moet nog ${fr(d-t,d)} bij.`}}const d=pick(lv==="F"?[2,3,4,5,6,8,10]:[5,6,7,8,9,10,12,15,20]),t=rnd(1,d-1);return{q:`${fr(t,d)} + … = 1`,a:fr(d-t,d),uit:`1 hele is ${fr(d,d)}. ${d} − ${t} = ${d-t}, dus ${fr(d-t,d)}.`}}],
+van:["Breuk van een bedrag (Wat kost het?)",lv=>{const d=pick(lv==="F"?[2,3,4,5,10]:lv==="S"?[3,4,5,6,8,10,12]:[6,7,8,9,12,15,20]),t=rnd(1,d-1),A=d*rnd(lv==="F"?2:3,lv==="P"?60:30);if(lv==="P"&&yesQ())return{q:`${fr(t,d)} deel kost ${euro(A*t/d)}`,a:euro(A),h:"Wat kost het hele ding?",uit:`${fr(t,d)} is ${euro(A*t/d)}, dus ${fr(1,d)} is ${euro(A/d)}. Het hele ding is ${d} × ${euro(A/d)} = ${euro(A)}.`};return{q:`${fr(t,d)} van ${euro(A)}`,a:euro(A*t/d),h:"Hoeveel betaal je? Welke som hoort erbij?",uit:`${fr(1,d)} van ${euro(A)} is ${euro(A)} : ${d} = ${euro(A/d)}. ${fr(t,d)} is ${t} × ${euro(A/d)} = ${euro(A*t/d)}.`}}],
+gelijk:["Gelijkwaardige breuken (Codenaam)",lv=>{const d=rnd(2,lv==="P"?9:6),t=rnd(1,d-1),[a,b]=simp(t,d),m=rnd(2,lv==="F"?4:lv==="S"?6:12);return Math.random()<.5||lv==="F"?{q:`${fr(a,b)} = ${fr("?",b*m)}`,a:fr(a*m,b*m),uit:`De noemer gaat van ${b} naar ${b*m}: dat is × ${m}. Dan de teller ook: ${a} × ${m} = ${a*m}.`}:{q:`${fr(a*m,b*m)} = ${fr("?",b)}`,a:fr(a,b),uit:`De noemer gaat van ${b*m} naar ${b}: dat is : ${m}. Dan de teller ook: ${a*m} : ${m} = ${a}.`}}],
 plus:["Breuken optellen (De som van Jasja)",lv=>{let d1,d2;if(lv==="F"){d1=pick([2,4,8]);d2=pick([2,4,8])}else{d1=rnd(2,lv==="P"?12:8);d2=rnd(2,lv==="P"?12:8)}const t1=rnd(1,d1-1),t2=rnd(1,d2-1);if(lv==="P"){const w1=rnd(1,4),w2=rnd(1,3);return{q:`${w1}${fr(t1,d1)} + ${w2}${fr(t2,d2)}`,a:frm((w1*d1+t1)*d2+(w2*d2+t2)*d1,d1*d2)}}return{q:`${fr(t1,d1)} + ${fr(t2,d2)}`,a:frm(t1*d2+t2*d1,d1*d2)}}],
 min:["Breuken aftrekken (Hoeveel strook verschil?)",lv=>{let d1,d2,t1,t2;do{if(lv==="F"){d1=pick([2,4,8]);d2=pick([2,4,8])}else{d1=rnd(2,lv==="P"?12:8);d2=rnd(2,lv==="P"?12:8)}t1=rnd(1,d1-1);t2=rnd(1,d2-1)}while(t1*d2===t2*d1);if(t1*d2<t2*d1){[t1,t2]=[t2,t1];[d1,d2]=[d2,d1]}if(lv==="P"){const w=rnd(2,5);return{q:`${w}${fr(t2,d2)} − ${fr(t1,d1)}`,a:frm((w*d2+t2)*d1-t1*d2,d1*d2),h:"Lukt het niet in één keer? Leen een hele."}}return{q:`${fr(t1,d1)} − ${fr(t2,d2)}`,a:frm(t1*d2-t2*d1,d1*d2)}}],
 keer:["Breuk keer breuk",lv=>{const d1=rnd(2,lv==="P"?9:6),d2=rnd(2,lv==="P"?9:6),t1=rnd(1,d1-1),t2=rnd(1,d2-1);if(lv==="P"){const w1=rnd(1,3),w2=rnd(1,3);return{q:`${w1}${fr(t1,d1)} × ${w2}${fr(t2,d2)}`,a:frm((w1*d1+t1)*(w2*d2+t2),d1*d2),h:"Schrijf beide gemengde getallen eerst als breuk"}}if(lv==="S"&&Math.random()<.4){const w=rnd(1,3);return{q:`${fr(t1,d1)} × ${w}${fr(t2,d2)}`,a:frm(t1*(w*d2+t2),d1*d2),h:"Gemengd getal: eerst splitsen of als breuk schrijven"}}return{q:`${fr(t1,d1)} × ${fr(t2,d2)}`,a:frm(t1*t2,d1*d2)}}],
 deel:["Delen door een breuk",lv=>{if(lv==="F"){const w=rnd(1,5),d=pick([2,3,4,5]);return{q:`${w} : ${fr(1,d)}`,a:String(w*d),h:`Hoe vaak past ${fr(1,d)} in ${w}?`}}const d1=pick([2,3,4,6,8]),d2=pick([2,3,4,6,8]),t1=rnd(1,lv==="P"?d1*4-1:d1*2-1),t2=rnd(1,d2-1);if(lv==="P"){const w=rnd(1,2);return{q:`${frm(t1,d1)} : ${w}${fr(t2,d2)}`,a:frm(t1*d2,d1*(w*d2+t2))}}return{q:`${frm(t1,d1)} : ${fr(t2,d2)}`,a:frm(t1*d2,d1*t2)}}],
 ordB:["Ordenrace breuken",lv=>{const ds=lv==="F"?[2,3,4,5,8,10]:lv==="S"?[2,3,4,5,6,7,8,9,10,12]:[3,5,6,7,8,9,11,12,15];const s=new Map();while(s.size<(lv==="P"?6:5)){const d=pick(ds),t=rnd(1,lv==="F"?d-1:d+2);const v=t/d;if(![...s.keys()].some(k=>Math.abs(k-v)<1e-9))s.set(v,[t,d])}const list=[...s.entries()];return{q:list.map(e=>frm(...e[1])).join(" &nbsp; "),a:list.sort((a,b)=>a[0]-b[0]).map(e=>frm(...e[1])).join(" &lt; "),h:"Zet ze op volgorde, van klein naar groot"}}],
 ordK:["Ordenrace kommagetallen",lv=>{const s=new Set();while(s.size<(lv==="P"?6:5))s.add(lv==="F"?rnd(1,99)/100:lv==="S"?rnd(1,1999)/1000*pick([1,1,10]):rnd(1,9999)/pick([1000,10000]));const a=[...s];return{q:a.map(v=>nl(v)).join(" &nbsp; "),a:a.sort((x,y)=>x-y).map(v=>nl(v)).join(" &lt; "),h:"Zet ze op volgorde, van klein naar groot"}}],
-k10:["Kommagetal × of : 10, 100, 1000",lv=>{const v=rnd(1,9999)/pick(lv==="F"?[10,100]:[10,100,1000]),f=pick(lv==="F"?[10,100]:lv==="S"?[10,100,1000]:[100,1000,0.1,0.01]),keer=Math.random()<.5;return{q:`${nl(v)} ${keer?"×":":"} ${nl(f)}`,a:nl(keer?v*f:v/f,7)}}],
-kk:["Kommagetal × kommagetal",lv=>{const a=rnd(1,lv==="P"?99:9)/pick(lv==="F"?[10]:[10,100]),b=rnd(2,9)/pick(lv==="P"?[10,100]:[1,10]);return{q:`${nl(a)} × ${nl(b)}`,a:nl(a*b,6)}}],
-plak:["Komma plakken (schatten)",lv=>{const a=rnd(11,lv==="F"?49:99),b=rnd(101,999),da=lv==="P"?pick([1,2]):1,db=pick([1,2]);const A=a/10**da,Bv=b/10**db;return{q:`${nl(A)} × ${nl(Bv)}`,a:nl(A*Bv,6),h:`Zonder komma: ${a} × ${b} = ${nl(a*b)}. Waar komt de komma? Schat eerst.`}}],
-omzet:["Drie namen: breuk, kommagetal, procent",lv=>{const P=lv==="F"?[[1,2],[1,4],[3,4],[1,5],[1,10],[3,10],[2,5]]:lv==="S"?[[1,8],[3,8],[1,20],[3,20],[1,25],[3,5],[4,5],[7,10],[9,10],[1,50],[3,4],[7,20]]:[[5,8],[7,8],[9,20],[11,25],[3,40],[7,50],[1,40],[13,20],[3,200],[5,4],[7,4],[3,2]];const[t,d]=pick(P),v=t/d,w=rnd(0,2);const reps=[fr(t,d),nl(v),nl(v*100)+"%"];return{q:reps[w],a:reps.filter((_,i)=>i!==w).join(" &nbsp;=&nbsp; "),h:"Schrijf de andere twee namen op"}}],
-proc:["Procenten en korting",lv=>{const p=pick(lv==="F"?[20,40,50,60,80,100,200]:lv==="S"?[24,36,45,60,80,120,250,400]:[64,85,120,240,360,48,96,750]),q=pick(lv==="F"?[10,25,50]:lv==="S"?[15,20,30,35,40,75]:[12.5,15,35,45,60,5,2.5]);const nw=p*(100-q)/100;if(lv!=="F"&&Math.random()<(lv==="P"?.5:.4))return{q:`Na ${nl(q)}% korting: € ${nl(nw,2)}`,a:`€ ${nl(p)}`,h:"Wat was de oude prijs?"};if(lv==="P"&&yesQ()){const up=pick([10,20,25,50,150]);return{q:`€ ${nl(p)} wordt ${up}% duurder`,a:`€ ${nl(p*(100+up)/100,2)}`,h:"Wat is de nieuwe prijs?"}}return{q:`€ ${nl(p)} met ${nl(q)}% korting`,a:`€ ${nl(nw,2)}`,h:`Wat betaal je? (korting: € ${nl(p-nw,2)})`}}],
-deelb:["Deelbaar? Sta op!",lv=>{const k=pick(lv==="F"?[2,5,10,3]:lv==="S"?[3,4,8,9,6]:[6,8,9,12,15,25]);const ja=Math.random()<.5;let n=k*rnd(lv==="F"?11:120,lv==="F"?99:lv==="S"?1200:9000);if(!ja)n+=rnd(1,k-1);return{q:`${nl(n)} : ${k}`,a:ja?`Ja! ${nl(n)} : ${k} = ${nl(n/k)}`:`Nee, rest ${n%k}`,h:`Is dit getal deelbaar door ${k}? Sta op bij ja.`}}],
-schat:["Schat de deling",lv=>{const d=lv==="P"?rnd(102,499):rnd(lv==="F"?11:13,lv==="F"?25:49),q=rnd(lv==="F"?20:110,lv==="F"?99:450),r=rnd(0,d-1),n=d*q+r;return{q:`${nl(n)} : ${d}`,a:`± ${nl(Math.round(n/d/10)*10)} (precies: ${q}${r?` rest ${r}`:""})`,h:"Schat eerst. Daarna precies uitrekenen."}}]
+k10:["Kommagetal × of : 10, 100, 1000",lv=>{const v=rnd(1,9999)/pick(lv==="F"?[10,100]:[10,100,1000]),f=pick(lv==="F"?[10,100]:lv==="S"?[10,100,1000]:[100,1000,0.1,0.01]),keer=Math.random()<.5;const zt=f>=1?Math.round(Math.log10(f)):Math.round(-Math.log10(f)),rechts=(keer&&f>=1)||(!keer&&f<1);return{q:`${nl(v)} ${keer?"×":":"} ${nl(f)}`,a:nl(keer?v*f:v/f,7),uit:`${keer?"Keer":"Gedeeld door"} ${nl(f)}: de cijfers schuiven ${zt} ${zt===1?"plaats":"plaatsen"} naar ${rechts?"links (het getal wordt groter)":"rechts (het getal wordt kleiner)"}.`}}],
+kk:["Kommagetal × kommagetal",lv=>{const a=rnd(1,lv==="P"?99:9)/pick(lv==="F"?[10]:[10,100]),b=rnd(2,9)/pick(lv==="P"?[10,100]:[1,10]);const dc=x=>(String(nl(x,6)).split(",")[1]||"").length,ia=Math.round(a*10**dc(a)),ib=Math.round(b*10**dc(b));return{q:`${nl(a)} × ${nl(b)}`,a:nl(a*b,6),uit:`Zonder komma: ${ia} × ${ib} = ${nl(ia*ib)}. Achter de komma: ${dc(a)} + ${dc(b)} = ${dc(a)+dc(b)} ${dc(a)+dc(b)===1?"cijfer":"cijfers"}, dus ${nl(a*b,6)}.`}}],
+plak:["Komma plakken (schatten)",lv=>{const a=rnd(11,lv==="F"?49:99),b=rnd(101,999),da=lv==="P"?pick([1,2]):1,db=pick([1,2]);let bb=b,dbb=db;while(bb%10===0&&dbb>0){bb/=10;dbb--}const A=a/10**da,Bv=bb/10**dbb;const sA=Math.max(1,Math.round(A)),sB=Math.round(Bv);return{q:`${nl(A)} × ${nl(Bv)}`,a:nl(A*Bv,6),h:`Zonder komma: ${a} × ${bb} = ${nl(a*bb)}. Waar komt de komma? Schat eerst.`,uit:`Schat: ongeveer ${nl(sA)} × ${nl(sB)} = ${nl(sA*sB)}. Dus niet ${nl(a*bb)} maar ${nl(A*Bv,6)}.`}}],
+omzet:["Drie namen: breuk, kommagetal, procent",lv=>{const P=lv==="F"?[[1,2],[1,4],[3,4],[1,5],[1,10],[3,10],[2,5]]:lv==="S"?[[1,8],[3,8],[1,20],[3,20],[1,25],[3,5],[4,5],[7,10],[9,10],[1,50],[3,4],[7,20]]:[[5,8],[7,8],[9,20],[11,25],[3,40],[7,50],[1,40],[13,20],[3,200],[5,4],[7,4],[3,2]];const[t,d]=pick(P),v=t/d,w=rnd(0,2);const reps=[fr(t,d),nl(v),nl(v*100)+"%"];return{q:reps[w],a:reps.filter((_,i)=>i!==w).join(" &nbsp;=&nbsp; "),h:"Schrijf de andere twee namen op",uit:`${fr(t,d)} = ${t} : ${d} = ${nl(v)}. Keer 100 geeft het procent: ${nl(v*100)}%.`}}],
+proc:["Procenten en korting",lv=>{const p=pick(lv==="F"?[20,40,50,60,80,100,200]:lv==="S"?[24,36,45,60,80,120,250,400]:[64,85,120,240,360,48,96,750]),q=pick(lv==="F"?[10,25,50]:lv==="S"?[15,20,30,35,40,75]:[12.5,15,35,45,60,5,2.5]);const nw=p*(100-q)/100;if(lv!=="F"&&Math.random()<(lv==="P"?.5:.4))return{q:`Na ${nl(q)}% korting: ${euro(nw)}`,a:euro(p),h:"Wat was de oude prijs?",uit:`Je betaalt nog ${nl(100-q)}%. ${nl(100-q)}% is ${euro(nw)}, dus 1% is ${euro(nw/(100-q))} en 100% is ${euro(p)}.`};if(lv==="P"&&yesQ()){const up=pick([10,20,25,50,150]);return{q:`${euro(p)} wordt ${up}% duurder`,a:euro(p*(100+up)/100),h:"Wat is de nieuwe prijs?",uit:`${up}% van ${euro(p)} is ${euro(p*up/100)}. ${euro(p)} + ${euro(p*up/100)} = ${euro(p*(100+up)/100)}.`}}return{q:`${euro(p)} met ${nl(q)}% korting`,a:euro(nw),h:"Wat betaal je?",uit:`${nl(q)}% van ${euro(p)} is ${euro(p-nw)}. ${euro(p)} − ${euro(p-nw)} = ${euro(nw)}.`}}],
+deelb:["Deelbaar? Sta op!",lv=>{const k=pick(lv==="F"?[2,5,10,3]:lv==="S"?[3,4,8,9,6]:[6,8,9,12,15,25]);const ja=Math.random()<.5;let n=k*rnd(lv==="F"?11:120,lv==="F"?99:lv==="S"?1200:9000);if(!ja)n+=rnd(1,k-1);return{q:`${nl(n)}`,a:ja?"Ja, deelbaar":"Nee, niet deelbaar",goed:ja,h:`Is dit getal deelbaar door <b>${k}</b>? Sta op bij ja.`,uit:deelRegel(n,k)+(ja?` ${nl(n)} : ${k} = ${nl(n/k)}.`:` ${nl(n)} : ${k} = ${nl(Math.floor(n/k))} rest ${n%k}.`)}}],
+schat:["Schat de deling",lv=>{const d=lv==="P"?rnd(102,499):rnd(lv==="F"?11:13,lv==="F"?25:49),q=rnd(lv==="F"?20:110,lv==="F"?99:450),r=rnd(0,d-1),n=d*q+r;const echt=n/d,mooi=x=>x>=1000?Math.round(x/50)*50:x>=20?Math.round(x/10)*10:Math.max(1,Math.round(x));
+ const kand=new Set([Math.floor(d/10)*10,Math.ceil(d/10)*10]);
+ if(d<100&&(d%5===0||d<20))kand.add(d);
+ if(d>=100)for(const st of[50,100]){kand.add(Math.floor(d/st)*st);kand.add(Math.ceil(d/st)*st)}
+ let dR=d,qR=mooi(echt),fout=Infinity;
+ for(const c of kand){if(c<=0)continue;const qc=mooi(n/c),f=Math.abs(qc-echt)/echt+(d>=100&&c%50?0.06:0);if(f<fout){fout=f;dR=c;qR=qc}}
+ const nR=qR*dR;
+ return{q:`${nl(n)} : ${d}`,a:`± ${nl(qR)}`,h:"Schat eerst. Daarna precies uitrekenen.",uit:`Schatting: ${nl(nR)} : ${nl(dR)} = ${nl(qR)} · Precies: ${q}${r?` rest ${r}`:""}`}}]
 };
 $("qType").innerHTML=Object.keys(Q).map(k=>`<option value="${k}">${Q[k][0]}</option>`).join("");
 let qCur=null,qN=0;
-function qNew(){qCur=Q[$("qType").value][1]($("qLev").value);qN++;$("qQ").innerHTML=qCur.q;$("qHelp").innerHTML=qCur.h||"";$("qA").innerHTML="&nbsp;";$("qTop").textContent=Q[$("qType").value][0];{const g=($("gTitle").textContent||"").toLowerCase().trim();$("qTop").hidden=!!g&&Q[$("qType").value][0].toLowerCase().startsWith(g)}$("qCount").innerHTML=NIV>=2&&qN%4===0?`<span class="bonus">Som ${qN} · Bonus ★ dubbele punten</span>`:`Som ${qN}`}
-$("qNext").onclick=qNew;$("qShow").onclick=()=>{$("qA").innerHTML=qCur.a};$("qType").onchange=()=>{qN=0;qNew()};$("qLev").onchange=qNew;qNew();
+function qNew(){qCur=Q[$("qType").value][1]($("qLev").value);qN++;$("qQ").innerHTML=qCur.q;$("qHelp").innerHTML=qCur.h||"";$("qA").innerHTML="&nbsp;";$("qA").className="big mid qAnt";$("qUit").hidden=true;$("qTop").textContent=Q[$("qType").value][0];{const g=($("gTitle").textContent||"").toLowerCase().trim();$("qTop").hidden=!!g&&Q[$("qType").value][0].toLowerCase().startsWith(g)}$("qCount").innerHTML=NIV>=2&&qN%4===0?`<span class="bonus">Som ${qN} · Bonus ★ dubbele punten</span>`:`Som ${qN}`}
+$("qNext").onclick=qNew;$("qShow").onclick=()=>{const a=$("qA");a.innerHTML=qCur.a;a.className="big mid qAnt toon"+(qCur.goed===false?" nee":"");if(qCur.uit){$("qUit").innerHTML="<b>Zo reken je het:</b> "+qCur.uit;$("qUit").hidden=false}};$("qType").onchange=()=>{qN=0;qNew()};$("qLev").onchange=qNew;qNew();
 
 // ---------- strokenbord
 let sLab=true;
@@ -1032,19 +1057,40 @@ $("sClr").onclick=()=>document.querySelectorAll(".srow button.on").forEach(b=>b.
 // ---------- getallentrekker
 let kGot=[],kAns="",kSeen=new Set();
 const RULE={bingo:"Teken een rooster van 4 × 4 op je wisbordje en vul 16 verschillende uitkomsten van deze tafels in. Het bord trekt een keersom: staat de uitkomst bij jou, kruis hem dan uit. Een rij vol = bingo!",snel:"Teken 4 vakjes naast elkaar. Elk getrokken getal zet je meteen in een vakje, of je laat het liggen (3 keer mag). Wie heeft als eerste 4 getallen op volgorde van klein naar groot?",dicht:"Maak met de 4 cijfers (elk één keer) en een komma een getal dat zo dicht mogelijk bij het doelgetal ligt."};
-function trekReset(){const m=$("kMode").value;$("kTafL").hidden=m!=="bingo";$("kRule").textContent=RULE[m];kGot=[];kSeen=new Set();$("kBig").textContent="?";$("kAns").textContent="";$("kTrail").innerHTML="";$("kNext").textContent=m==="dicht"?"Nieuwe opgave":"Trek"}
+function trekReset(){const m=$("kMode").value;$("kTafL").hidden=m!=="bingo";$("kShow").hidden=m==="snel";if($("kTel"))$("kTel").textContent="";$("kAns").classList.remove("toon");$("kRule").textContent=RULE[m];kGot=[];kSeen=new Set();$("kBig").textContent="?";$("kAns").textContent="";$("kTrail").innerHTML="";$("kNext").textContent=m==="dicht"?"Nieuwe opgave":"Trek"}
 function best(dg,target){let bv=null,bs="";const perm=(a,p=[])=>{if(!a.length){for(let c=1;c<=4;c++){if(p[0]===0&&c>1)continue;const s=p.slice(0,c).join("")+(c<4?","+p.slice(c).join(""):"");const v=parseFloat(s.replace(",","."));if(bv===null||Math.abs(v-target)<Math.abs(bv-target)){bv=v;bs=s}}return}a.forEach((x,i)=>perm(a.filter((_,j)=>j!==i),[...p,x]))};perm(dg);return bs}
-$("kNext").onclick=()=>{const m=$("kMode").value;$("kAns").textContent="";
+$("kNext").onclick=()=>{const m=$("kMode").value;$("kAns").textContent="";$("kAns").classList.remove("toon");
  if(m==="bingo"){const[a,b]=$("kTaf").value.split("-").map(Number);let x,y,key,n=0;do{x=rnd(a,b);y=rnd(1,10);key=x+"x"+y;n++}while(kSeen.has(key)&&n<300);kSeen.add(key);$("kBig").textContent=`${y} × ${x}`;kAns=String(x*y);kGot.push(`${y} × ${x} = ${x*y}`)}
  else if(m==="snel"){let v,n=0;do{v=rnd(1,55);n++}while(kSeen.has(v)&&n<300);kSeen.add(v);$("kBig").textContent=nl(v/100);kAns="";kGot.push(nl(v/100))}
- else{const dg=[];while(dg.length<4){const c=rnd(0,9);if(!dg.includes(c))dg.push(c)}const t=rnd(100,9999)/100;$("kBig").innerHTML=`${dg.join(" &nbsp;")}<div class="sub">doelgetal: <b class="red">${nl(t)}</b></div>`;kAns="Beste getal: "+best(dg,t);kGot=[]}
- $("kTrail").innerHTML=kGot.slice(-12).map(s=>`<span>${esc(s)}</span>`).join("")};
-$("kShow").onclick=()=>{$("kAns").textContent=kAns||"Geen antwoord bij dit spel"};
+ else{const dg=[];while(dg.length<4){const c=rnd(0,9);if(!dg.includes(c))dg.push(c)}const t=rnd(100,9999)/100;
+  $("kBig").innerHTML=`<div class="kDoel">Doelgetal <b>${nl(t)}</b></div><div class="kCijfers">${dg.map((c,i)=>`<span class="kCijfer" style="--i:${i}">${c}</span>`).join("")}</div>`;
+  const bs=best(dg,t),bv=parseFloat(bs.replace(",","."));kAns=`Beste getal: ${bs} · verschil ${nl(Math.round(Math.abs(bv-t)*100)/100)}`;kGot=[]}
+ // het lopende antwoord niet verklappen: de lijst toont alleen eerdere trekkingen
+ const eerder=m==="bingo"?kGot.slice(0,-1):kGot;
+ $("kTrail").innerHTML=eerder.slice(-12).map(s=>`<span>${esc(s)}</span>`).join("");
+ $("kTel").textContent=m==="dicht"?"":`${m==="bingo"?"Som":"Getal"} ${kGot.length}`;
+ $("kBig").classList.remove("klop");void $("kBig").offsetWidth;$("kBig").classList.add("klop")};
+$("kShow").onclick=()=>{if(!kAns)return;$("kAns").textContent=kAns;$("kAns").classList.add("toon")};
 $("kMode").onchange=trekReset;$("kReset").onclick=trekReset;$("kTaf").onchange=trekReset;trekReset();
 
 // ---------- ballen met getallen
-function balNew(){const lv=$("bLev").value,F=lv==="F";const a=lv==="P"?rnd(11,25):rnd(2,9),b=rnd(3,9);let set=F?[a,b,a*b,a*10,b*10,a*b*10,100]:lv==="P"?[a,b,a*b,a*20,b*25,a*b*10,a*b*100,1.5]:[a,b,a*b,a*10,b*100,a*b*10,a*b*100];set=[...new Set(set)].sort((p,q)=>p-q);$("bNums").innerHTML=set.map(v=>`<span>${v.toLocaleString("nl-NL")}</span>`).join("")}
-$("bNew").onclick=balNew;$("bLev").onchange=balNew;balNew();
+function balNew(){const lv=$("bLev").value,F=lv==="F";const a=lv==="P"?rnd(11,25):rnd(2,9),b=rnd(3,9);let set=F?[a,b,a*b,a*10,b*10,a*b*10,100]:lv==="P"?[a,b,a*b,a*20,b*25,a*b*10,a*b*100,1.5]:[a,b,a*b,a*10,b*100,a*b*10,a*b*100];set=[...new Set(set)].sort((p,q)=>p-q);bSet=set;bToon=0;
+ $("bNums").innerHTML=set.map((v,i)=>`<span class="bal" style="--i:${i}">${v.toLocaleString("nl-NL")}</span>`).join("");
+ $("bVond").innerHTML="";$("bVond").hidden=true;$("bShow").textContent="Sommen laten zien";$("bShow").disabled=false}
+// sommen die met twee getallen van het bord kloppen, mooiste eerst
+let bSet=[],bToon=0;
+function balSommen(){const S=bSet,uit=[],zie=new Set(),f=v=>v.toLocaleString("nl-NL");
+ const voeg=(t,w)=>{if(!zie.has(t)){zie.add(t);uit.push([t,w])}};
+ for(const a of S)for(const b of S){if(a===b)continue;
+  const p=a*b;if(a<b&&S.includes(p)){voeg(`${f(a)} × ${f(b)} = ${f(p)}`,3);voeg(`${f(p)} : ${f(a)} = ${f(b)}`,3)}
+  if(S.includes(a+b)&&a<b)voeg(`${f(a)} + ${f(b)} = ${f(a+b)}`,2);
+  if(a>b&&S.includes(a-b))voeg(`${f(a)} − ${f(b)} = ${f(a-b)}`,2)}
+ for(const a of S)for(const b of S){if(a<b){const p=a*b;if(Number.isInteger(p)&&p<=100000)voeg(`${f(a)} × ${f(b)} = ${f(p)}`,1)}}
+ return uit.sort((x,y)=>y[1]-x[1]).map(x=>x[0])}
+function balToon(){const L=balSommen();if(bToon>=L.length){$("bShow").disabled=true;return}
+ $("bVond").hidden=false;$("bVond").insertAdjacentHTML("beforeend",`<li>${L[bToon]}</li>`);bToon++;sfx("ding");
+ $("bShow").textContent=bToon>=Math.min(L.length,8)?"Klaar":"Nog een som";if(bToon>=Math.min(L.length,8))$("bShow").disabled=true}
+$("bNew").onclick=balNew;$("bShow").onclick=balToon;$("bLev").onchange=balNew;balNew();
 
 // ---------- timer
 let left=300,run=null;const tf=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
@@ -1714,9 +1760,9 @@ const _runStep=runStep;runStep=function(){_runStep();const st=RS[ri];if(!st)retu
  else if(h.includes("Klaar met automatiseren")){sfx("fanfare");confetti(160);say(pick(PRAAT.eind))}
  else if(ri===0){say(pick(PRAAT.start))}
  else if(st.rev||!st.dur)sfx("woosh")};
-const _next=next;$("arNext").onclick=()=>{const st=RS[ri];const wasRev=st&&st.rev&&!rev;_next();if(wasRev){sfx("ding");confetti(50,.5,.45)}};
+const _next=next;$("arNext").onclick=()=>{const st=RS[ri];const wasRev=st&&st.rev&&!rev;_next();if(wasRev){sfx("ding")}};
 let lastSec=-1;setInterval(()=>{const on=curTab()==="auto"&&document.body.classList.contains("playing")&&tick&&aDur>0;const s=on?Math.ceil(aLeft):-1;$("p-auto").classList.toggle("hurry",on&&s<=3);if(on&&s!==lastSec&&s<=3&&s>0&&!paused)sfx("tik");if(on&&lastSec===1&&s<=0&&aDur>5)sfx("gong");lastSec=s},100);
-for(const id of["pShow","qShow","aShow","dShow","kShow","rOpen"])$(id).addEventListener("click",()=>{sfx("ding");confetti(45,.5,.45)});
+for(const id of["pShow","qShow","aShow","dShow","kShow","rOpen"])$(id).addEventListener("click",()=>{sfx("ding")});
 for(const id of["pNew","qNext","aNew","dNext","kNext","bNew","tNext"])$(id).addEventListener("click",()=>sfx("woosh"));
 $("rTry").addEventListener("click",()=>{if($("rMsg").textContent.startsWith("Goed")){sfx("fanfare");confetti(160);say("Geraden! Knap!")}else sfx("tik")});
 $("tNext").addEventListener("click",()=>{if($("tBig").classList.contains("red")){sfx("ding");say("Heel getal! Zitten!")}});
@@ -2385,6 +2431,40 @@ body.playing:not(.autoOn) .stage .big.mid{font-size:clamp(44px,6vw,104px)}
 #p-polder .big{margin:4px 0}
 body.paused .stage::after{border-radius:28px}
 #vHome .dayHead>h1{font-size:clamp(26px,2.8vw,42px)}
+
+/* quiz: antwoord en rekenroute */
+.qAnt{min-height:1.1em;color:var(--ink)}
+.qAnt.toon{color:#15803d;animation:telKlop .3s ease-out}
+.qAnt.toon.nee{color:var(--red)}
+.qUit{max-width:64ch;margin:6px auto 4px;text-align:center;font-size:clamp(16px,1.6vw,22px);color:var(--mut);
+ background:#f3f6fd;border:1px solid #dfe6f7;border-radius:16px;padding:10px 18px}
+.qUit b{color:var(--ink)}
+#qHelp b{color:var(--yel)}
+/* ballen met getallen */
+.balOp{font-size:clamp(17px,1.8vw,24px);margin:6px 0 4px}
+.balTek{display:inline-block;margin-left:8px;font-weight:700;color:var(--yel);letter-spacing:.3em}
+.ballen{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,1.6vw,22px);margin:22px auto;max-width:1000px}
+.bal{display:grid;place-items:center;min-width:clamp(86px,8.5vw,128px);height:clamp(86px,8.5vw,128px);padding:0 14px;border-radius:999px;
+ font-size:clamp(26px,3vw,46px);font-weight:800;color:#fff;letter-spacing:-.01em;
+ background:radial-gradient(circle at 32% 28%,#6f93f3 0%,#2a59de 45%,#163aa6 100%);
+ box-shadow:inset 0 -6px 12px rgba(0,0,0,.18),0 10px 22px -10px rgba(31,78,216,.7);
+ animation:balIn .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes balIn{from{transform:translateY(-24px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.balVond{list-style:none;padding:0;margin:4px auto 10px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1000px}
+.balVond li{background:#f3f6fd;border:1px solid #dfe6f7;border-radius:999px;padding:6px 16px;font-size:clamp(16px,1.6vw,22px);font-weight:600;animation:telKlop .3s ease-out}
+
+/* getallentrekker */
+.kAntw{min-height:1.3em;font-size:clamp(22px,2.6vw,38px) !important;font-weight:800;color:var(--ink)}
+.kAntw.toon{color:#15803d;animation:telKlop .3s ease-out}
+#kTrail span{background:#f3f6fd;border:1px solid #dfe6f7;border-radius:999px;padding:4px 14px;font-size:clamp(15px,1.5vw,20px);color:var(--mut)}
+.kDoel{font-size:clamp(20px,2.2vw,32px);font-weight:600;color:var(--mut);margin-bottom:14px}
+.kDoel b{color:var(--yel);font-size:1.5em;margin-left:8px}
+.kCijfers{display:flex;justify-content:center;gap:clamp(10px,1.4vw,20px)}
+.kCijfer{display:grid;place-items:center;width:clamp(70px,7vw,112px);height:clamp(86px,8.6vw,136px);border-radius:18px;
+ background:linear-gradient(180deg,#fff,#eef3ff);border:2px solid #c7d4f5;box-shadow:0 10px 22px -14px rgba(31,78,216,.6);
+ font-size:clamp(44px,5vw,80px);font-weight:800;color:var(--ink);animation:balIn .4s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*70ms)}
+.kDoel{letter-spacing:0;line-height:1.2}
+.kDoel b{letter-spacing:0}
 </style>
 </body>
 </html>
