@@ -206,29 +206,31 @@ p.bonus{display:table}
   <div class="nr"><button class="nb" id="nToday">Vandaag</button><button class="nb" id="nHelp">Hulp</button><button class="nb" id="nSet" aria-expanded="false">Meer</button></div>
 </div>
 <div class="setPanel" id="setPanel" hidden><div class="wrap setIn">
-  <section class="mGroep gTools"><h3>Lesgereedschap</h3><div class="mRij">
-    <button class="nb" id="nKies" aria-pressed="false">Zelf kiezen</button>
+  <section class="mGroep "><h3>Extra oefenen</h3><div class="mLijst">
+    <button class="nb" id="nKies" aria-pressed="false">Zelf een spel kiezen</button>
     <button class="nb" id="nScores" aria-pressed="false">Tempotoets</button>
-    <button class="nb" id="nGroei">Groei van de klas</button>
     <button class="nb" id="nMuur" aria-pressed="false">Bareka-muurtje</button>
+  </div></section>
+  <section class="mGroep "><h3>Overzicht</h3><div class="mLijst">
+    <button class="nb" id="nGroei">Groei van de klas</button>
     <button class="nb" id="nWeek" aria-pressed="false">Weekoverzicht</button>
+    <button class="nb" id="nKaart" aria-pressed="false">Spelkaarten printen</button>
     <button class="nb" id="nStand" aria-pressed="false">Standen &amp; seizoen</button>
+  </div></section>
+  <section class="mGroep mInst"><h3>Instellingen</h3><div class="mLijst">
+    <div class="mNiv"><span class="mLab">Niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button data-n="1">Rustig</button><button data-n="2">Groep 8</button><button data-n="3">Pittig</button></div></div>
+    <button class="nb" id="nPlus" aria-pressed="true">Plus-som aan</button>
+    <button class="nb" id="nSound" aria-pressed="true">Geluid aan</button>
+    <button class="nb" id="nScore" aria-pressed="false">Teamspel</button>
+    <label class="veld vSmal"><span>Kinderen in de klas</span><input type="number" id="setAantal" min="1" max="40"></label>
+  </div></section>
+  <section class="mGroep "><h3>Dit digibord</h3><div class="mLijst">
+    <button class="nb" id="nFull">Groot scherm</button>
+    <button class="nb go" id="nApp" hidden></button>
     <button class="nb" id="nBewaar">Gegevens bewaren</button>
     <button class="nb" id="nTerug">Gegevens terugzetten</button>
     <input type="file" id="nBestand" accept="application/json,.json" hidden>
-    <button class="nb" id="nKaart" aria-pressed="false">Spelkaarten</button>
     <button class="nb" id="nUit" hidden aria-pressed="false">Uitleg &amp; handleiding</button>
-  </div></section>
-  <section class="mGroep"><h3>Instellen</h3><div class="mRij">
-    <span class="mLab">Niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button data-n="1">Rustig</button><button data-n="2">Groep 8</button><button data-n="3">Pittig</button></div>
-    <button class="nb" id="nScore" aria-pressed="false">Teamspel</button>
-    <button class="nb" id="nPlus" aria-pressed="true">Plus-som aan</button>
-    <button class="nb" id="nSound" aria-pressed="true">Geluid aan</button>
-    <label class="veld vSmal"><span>Kinderen in de klas</span><input type="number" id="setAantal" min="1" max="40"></label>
-  </div></section>
-  <section class="mGroep"><h3>Scherm</h3><div class="mRij">
-    <button class="nb" id="nFull">Groot scherm</button>
-    <button class="nb go" id="nApp" hidden></button>
     <claude-share class="nb" hidden><button class="nb" id="nDeel">Delen</button></claude-share>
     <span class="mStat" id="nSync">Alleen dit apparaat</span>
   </div></section>
@@ -1910,7 +1912,13 @@ function somHtml(f,s,toon){const w=toon?"":FLITSWENK;
 
 // ---------- toetsenbord en presenter
 const curTab=()=>TABS.find(t=>!$("p-"+t).hidden);
-function primair(){const t=curTab();const c=id=>$(id).click();
+const PAREN={pat:["pShow","pNew",()=>$("pAns").textContent.trim()],tafel:["aShow","aNew",()=>aShown],draai:["dShow","dNext",()=>dShown],
+ trek:["kShow","kNext",()=>$("kShow").hidden||$("kAns").textContent.trim()||$("kBig").querySelector(".kStart")],
+ happer:["hpShow","hpNew",()=>!hpNu||!$("hpAnt").hidden]};
+function hoofdknop(){const t=curTab(),x=PAREN[t];if(!x)return;const op=!!x[2]();$(x[0]).classList.toggle("go",!op);$(x[1]).classList.toggle("go",t==="happer"?op&&!document.querySelector("#hpKies .flap:not(.af)"):op)}
+for(const id of["p-pat","p-tafel","p-draai","p-trek","p-happer"])new MutationObserver(hoofdknop).observe($(id),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden"]});
+$("qKaart").addEventListener("click",()=>{if(!$("qShow").hidden)$("qShow").click()});
+function primair(){const t=curTab();if(PAREN[t]){hoofdknop();const b=PAREN[t].slice(0,2).map($).find(b=>b.classList.contains("go")&&!b.hidden);if(b)b.click();return}const c=id=>$(id).click();
  if(t==="auto"){const v=document.getElementById("arVolg");return v?v.click():c($("arGoed").hidden?"arNext":"arGoed")}if(t==="tel")return c("tNext");
  if(t==="pat")return $("pAns").textContent.trim()?c("pNew"):c("pShow");
  if(t==="quiz")return c($("qGoed").hidden?"qShow":"qGoed");
@@ -3083,6 +3091,66 @@ body.autoOn .gHead p#gRule{display:block!important;margin:6px 0!important;font-w
 .groeiK h2{margin:0;font-size:32px}.groeiK p{margin:0;font-size:18px;color:#3b4766}.groeiT{overflow:auto}
 .groeiK table{width:100%;border-collapse:collapse;font-size:18px;font-variant-numeric:tabular-nums}.groeiK th{text-align:left;font-size:14px;color:#5b6787;padding:8px 10px;position:sticky;top:0;background:#fff}.groeiK td{padding:11px 10px;border-top:1px solid #e3e8f4}.groeiK .sneller{color:#15803d}
 @media(max-height:820px){.stage .row>button{min-height:46px!important}body.playing .stage:not(#p-auto){padding-top:10px!important;padding-bottom:10px!important}body.playing .gHead{padding-top:4px!important;margin-bottom:4px!important}}
+
+/* ===== indeling: het hele bord gebruiken, knoppen op een vaste plek ===== */
+.mLijst{display:grid;gap:6px;justify-items:stretch}
+.mLijst .nb{width:100%;text-align:left;justify-content:flex-start;min-height:48px;border-radius:12px!important;border:1px solid #e0e7f5!important;background:#fff;padding:0 16px!important;font-size:16px!important;color:#16213e!important}
+.mLijst .nb:hover{background:#e8eefc!important}.mLijst .nb[hidden]{display:none!important}
+.setIn{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px!important;padding-top:22px!important;padding-bottom:26px!important;align-items:start}
+.mGroep{max-width:none!important;flex:none!important}.mGroep h3{font-size:14px!important;margin:0 0 10px!important}
+.mNiv{display:grid;gap:6px}.mNiv .mLab{font-size:14px;color:#5b6787;margin:0}.mNiv .seg{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.mNiv .seg button{min-height:48px;font-size:16px}
+.mLijst .veld{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:12px;margin:0}.mLijst .veld span{font-size:15px!important;letter-spacing:0!important;text-transform:none!important;color:#16213e}.mLijst .veld input{width:84px;min-height:44px}
+@media(min-width:1000px){
+ body.playing .nav{display:none!important}
+ body.playing .top{display:none!important}
+ body.playing main.wrap{min-height:100vh;max-width:none!important;padding:0 clamp(18px,2vw,40px) 18px!important;display:flex;flex-direction:column;box-sizing:border-box}
+ body.playing .gHead{display:flex;align-items:center;flex-wrap:nowrap;gap:14px;padding:14px 0 12px!important;margin:0!important;flex:none}
+ body.playing .gHead h2{font-size:clamp(26px,2.2vw,40px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0!important}
+ body.playing #beurtNaam{order:3}body.playing #gReg{order:5;margin-left:auto}body.playing #gOpt{order:6}body.playing #gNext{order:7;white-space:nowrap}
+ body.autoOn #gOpt{margin-left:auto}
+ body.playing:not(.autoOn) #gRule{display:none!important}
+ body.autoOn #gRule{position:absolute;left:0;right:0;top:22px;text-align:center;margin:0 auto!important;pointer-events:none;max-width:60vw}
+ body.playing .stage:not([hidden]){flex:1;display:flex!important;flex-direction:column;align-items:stretch;justify-content:center;max-width:none!important;width:100%;margin:0!important;padding:26px clamp(20px,2.4vw,48px) 24px!important;box-sizing:border-box;min-height:0}
+ body.playing .stage>.row.center:last-of-type{margin-top:auto!important;padding-top:18px;position:relative;min-height:72px;align-items:center;flex:none}
+ body.playing .stage>.qKaart,body.playing .stage>.spelKaart,body.playing .stage>.telKaart{margin:auto!important;width:min(100%,1240px)!important;max-width:none!important}
+ body.playing #p-trek #kBig{width:min(100%,1240px);margin:auto}
+ body.playing .stage .row.center>button{min-height:64px!important;border-radius:18px!important}
+ body.playing .stage .row.center>button.go,body.playing .oGoed,body.playing .oFout{min-width:270px;font-size:clamp(21px,1.45vw,28px)!important;font-weight:700}
+ #p-auto .row.center>#arPrev{position:absolute;left:0;bottom:4px}#p-auto .row.center>#arPause{position:absolute;left:170px;bottom:4px}
+ #p-auto #arStage{flex:1;min-height:0!important}
+ #p-auto .kSom{font-size:clamp(56px,6.4vw,132px)}
+ /* startscherm */
+ #vHome .dayHead{min-height:clamp(120px,17vh,190px)!important;align-items:center}
+ #vHome .dayHead h1{font-size:clamp(32px,2.9vw,56px)!important}
+ #vHome #plan{grid-auto-rows:1fr;min-height:clamp(300px,calc(100vh - 480px),520px)}
+ #vHome .pc{padding:28px 30px 30px!important}
+ #vHome .pc h3{font-size:clamp(24px,1.8vw,35px)!important}#vHome .pc p{font-size:clamp(17px,1.2vw,23px)!important}
+ #vHome .pc .acts{width:100%}#vHome .pc .acts button{flex:1;min-height:64px!important;font-size:22px!important;border-radius:18px!important}
+ #vHome .pc:not(.volgende):not(.done) .acts .go{background:#fff!important;color:#1f4ed8!important;border:2px solid #b9caf3!important;box-shadow:0 4px 0 #dbe5fb!important}
+ #vHome .lesRij .arrow{width:52px;height:52px;font-size:24px}#vHome .lesRij .kick2{font-size:17px!important}
+}
+@media(min-width:1000px) and (max-height:820px){body.playing .stage:not([hidden]){padding:14px 24px!important}body.playing .stage .row.center>button{min-height:52px!important}body.playing .stage>.row.center:last-of-type{min-height:58px;padding-top:8px}body.playing .gHead{padding:8px 0!important}#vHome #plan{min-height:0}}
+
+@media(min-width:1000px){
+ body.playing .gHead h2{line-height:1.35!important}
+ body.playing #p-pat>#pHint{order:-1;text-align:center;font-size:17px;margin:0}
+ body.playing #p-draai .clock{width:auto!important;height:min(50vh,560px)!important;margin:12px auto!important}
+ body.playing #p-polder .plVeld svg{width:min(52vh,600px)!important}
+ body.playing #p-bal .ballen{margin:auto!important;max-width:1300px}
+ body.playing #p-strook .strook{flex:1;grid-auto-rows:1fr;margin-top:12px}
+ body.playing #p-strook .strook>*{min-height:0}
+ body.playing #p-strook .hint{font-size:17px;margin:10px 0 0}
+}
+@media(min-width:1600px) and (min-height:860px){
+ body.playing .stage>.qKaart,body.playing .stage>.spelKaart,body.playing .stage>.telKaart,body.playing #p-trek #kBig{zoom:1.25}
+ body.playing #p-bal .bal{min-width:172px;height:172px;font-size:60px}body.playing #p-bal .balOp{font-size:28px}
+ body.playing #p-strook .strook{font-size:22px}body.playing #p-strook .strook b{font-size:22px}
+}
+
+@media(min-width:1000px){body.playing #p-strook .strook{align-items:stretch}body.playing #p-strook .strook>b{align-self:center}body.playing #p-strook .srow button{height:100%!important;min-height:0!important;font-size:clamp(13px,1.05vw,22px)!important}}
+
+@media(min-width:1000px){body.playing #p-strook .srow{height:auto!important}body.playing #p-strook .strook{gap:6px 12px!important}}
+@media(max-width:999px){#vHome .dayHead h1{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:22px!important;line-height:1.25!important}}
 </style>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
