@@ -2,17 +2,16 @@
 
 ![Rekenritme: automatiseren met de hele klas](voorbeeld.png)
 
-Een digibord-app voor de rekenles in groep 8, gekoppeld aan **De wereld in getallen 5.1**.
+Een digibord-app om elke dag een kwartier te automatiseren met groep 8. De lessen volgen de blokken en weken van **De wereld in getallen 5.1**.
 
 **Open de app: https://sandromeertens.github.io/Rekenritme/**
 
 ## Zo werkt een les
 
 1. **Flitssommen.** Iedereen schrijft het antwoord op een wisbordje en steekt het tegelijk omhoog. De leerkracht klikt op *Meeste goed* of *Veel fout*; lastige sommen komen terug: deze ronde, de volgende les en later nog twee keer. Het tempo past zich per onderdeel aan de klas aan.
-2. **Een spel bij het doel van de les.** De app kiest het spel. De spelregels staan op het startscherm.
-3. **Zelfstandig spel**, in tweetallen of alleen.
+2. **Eén spel** dat dezelfde vaardigheid oefent. De app kiest het spel en zet de regels op het bord. De laatste les van de week is dat een tempotoets.
 
-De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes nodig. Onder **Hulp** staat in zes stappen hoe het werkt, met een briefje om te printen.
+De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes nodig. Onder **Hulp** staat in vier stappen hoe het werkt, met een briefje om te printen.
 
 Onder **Meer → Groei van de klas** zie je per onderdeel hoeveel sommen goed gingen en hoe snel.
 

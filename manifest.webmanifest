@@ -1,7 +1,7 @@
 {
   "name": "Rekenritme groep 8",
   "short_name": "Rekenritme",
-  "description": "Digibord-app voor de rekenles in groep 8.",
+  "description": "Digibord-app voor automatiseren in groep 8.",
   "lang": "nl",
   "start_url": "./",
   "scope": "./",

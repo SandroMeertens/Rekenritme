@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rekenritme groep 8</title>
-<meta name="description" content="Tien minuten automatiseren met de hele klas, een spel bij het doel en zelfstandig werk. Voor groep 8, bij De wereld in getallen 5.1.">
+<meta name="description" content="Elke dag een kwartier automatiseren met de hele klas: eerst flitsen, dan één spel met dezelfde sommen. Voor groep 8.">
 <meta name="theme-color" content="#121a33">
 <link rel="icon" type="image/png" sizes="192x192" href="icoon-192.png">
 <link rel="apple-touch-icon" href="icoon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL">
-<meta property="og:title" content="Rekenritme groep 8"><meta property="og:description" content="Tien minuten automatiseren met de hele klas, een spel bij het doel en zelfstandig werk. Voor groep 8, bij De wereld in getallen 5.1.">
+<meta property="og:title" content="Rekenritme groep 8"><meta property="og:description" content="Elke dag een kwartier automatiseren met de hele klas: eerst flitsen, dan één spel met dezelfde sommen. Voor groep 8.">
 <meta property="og:url" content="https://sandromeertens.github.io/Rekenritme/"><meta property="og:image" content="https://sandromeertens.github.io/Rekenritme/voorbeeld.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -249,7 +249,7 @@ p.bonus{display:table}
       <div class="dayFoot"><button class="terugKn" id="scDone">Terug naar vandaag</button></div>
     </div>
     <div id="vUitleg" hidden>
-      <div class="dayHead"><div><p class="kick2">Voor de leerkracht</p><h1>Zo werkt de rekenles</h1></div></div>
+      <div class="dayHead"><div><p class="kick2">Voor de leerkracht</p><h1>Zo werkt Rekenritme</h1></div></div>
       <div id="uitBody"></div>
       <div class="dayFoot"><button class="terugKn" id="uitDone">Terug naar vandaag</button></div>
     </div>
@@ -271,7 +271,7 @@ p.bonus{display:table}
       <div class="muur" id="muur"></div>
             <div class="dayFoot"><button class="terugKn" id="mDone">Terug naar vandaag</button></div>
     </div>
-    <p class="modeKop" id="modeKop" hidden>Zelf kiezen</p><div class="mode" id="modeBar" hidden><button id="mLes" aria-pressed="false">Spellen per les</button><button id="mAuto" aria-pressed="false">Automatiseren per lesweek</button><button id="mAlle" aria-pressed="false">Alle spellen</button><button id="mTiles" aria-pressed="false">Digibordspellen</button></div>
+    <p class="modeKop" id="modeKop" hidden>Zelf kiezen</p><div class="mode" id="modeBar" hidden><button id="mLes" hidden aria-pressed="false">Spellen per les</button><button id="mAuto" aria-pressed="false">Alleen flitsen</button><button id="mAlle" aria-pressed="false">Alle spellen</button><button id="mTiles" hidden aria-pressed="false">Digibordspellen</button></div>
     <div id="vTiles" hidden><div class="tiles" id="hTiles"></div></div>
     <div id="vLes" hidden>
       <div class="pick">
@@ -289,13 +289,13 @@ p.bonus{display:table}
     <div id="vAuto" hidden>
       <div class="pick"><label for="aw">Lesweek</label><select id="aw"></select></div>
       <div class="lesKn" id="al"></div>
-      <div class="pick" style="margin-top:12px"><span id="aInfo" class="aInfo"></span><button class="go" id="aStart">Start de 10 minuten</button></div>
+      <div class="pick" style="margin-top:12px"><span id="aInfo" class="aInfo"></span><button class="go" id="aStart">Start</button></div>
     </div>
     <div id="vAlle" hidden>
       <div class="pick">
         <label for="fOnd">Onderwerp</label><select id="fOnd"><option value="">Alles</option><option>Breuken</option><option>Kommagetallen</option><option>Breuken, kommagetallen, procenten</option><option>Hoofdrekenen en schatten</option></select>
         <label for="fInz">Inzet</label><select id="fInz"><option value="">Alles</option><option>Les</option><option>Automatiseren</option><option>Zelfstandig</option></select>
-        <label for="fDig">Digibord</label><select id="fDig"><option value="">Alles</option><option value="1">Alleen speelbaar op digibord</option></select>
+        <label for="fDig">Digibord</label><select id="fDig"><option value="">Alles</option><option value="1" selected>Alleen speelbaar op digibord</option></select>
         <label for="fZoek">Zoeken</label><input type="search" id="fZoek" placeholder="naam of materiaal…" autocomplete="off">
       </div>
       <div class="alle" id="cAlle"></div>
@@ -727,14 +727,14 @@ function show(){cur=L[+$("les").value];$("doel").textContent=cur[2];chips(cur[3]
 }
 let GESP=new Set();
 function alle(){GESP=gespeeld();const o=$("fOnd").value,i=$("fInz").value,d=$("fDig").value,q=($("fZoek")?$("fZoek").value:"").trim().toLowerCase();
- const week=new Set();try{const pp=planVoor(...dagBL());[pp.spel,pp.zelf].forEach(x=>x&&week.add(x))}catch(e){}
+ const week=new Set();try{const pp=planVoor(...dagBL());if(pp.spel)week.add(pp.spel)}catch(e){}
  const ns=Object.keys(C).filter(n=>(!o||C[n][0]===o)&&(!i||C[n][1]===i)&&(!d||C[n][4])&&(!q||(n+" "+(C[n][2]||"")+" "+(C[n][3]||"")).toLowerCase().includes(q)));
  $("cAlle").innerHTML=ns.length?ns.map(n=>chip(n,week.has(n))).join(""):`<p class="leeg">Geen spellen met deze keuze.</p>`}
 $("blok").onchange=()=>{fillLes();show()};$("les").onchange=show;
 for(const id of["fOnd","fInz","fDig"])$(id).onchange=alle;
 if($("fZoek")){$("fZoek").oninput=alle;$("fZoek").onsearch=alle};
 function setMode(m){stopRun();{const t=$("nToday");if(t)t.setAttribute("aria-current",m==="home"?"page":"false")}document.body.classList.remove("playing");document.body.classList.remove("autoOn");document.body.classList.remove("uitLes");{const g=$("gRegels");if(g)g.hidden=true}$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);for(const[b,v,k]of[["mHome","vHome","home"],["mLes","vLes","les"],["mAuto","vAuto","auto"],["mAlle","vAlle","alle"],["mTiles","vTiles","tiles"],["nMuur","vMuur","muur"],["nScores","vScores","scores"],["nUit","vUitleg","uitleg"],["nKaart","vKaarten","kaarten"],["nWeek","vWeek","week"]]){if(k!=="home")$(b).setAttribute("aria-pressed",m===k);$(v).hidden=m!==k}$("modeBar").hidden=m!=="les"&&m!=="auto"&&m!=="alle"&&m!=="tiles";$("modeKop").hidden=$("modeBar").hidden;$("nKies").setAttribute("aria-pressed",m!=="home");$("legend").hidden=m!=="les"&&m!=="alle";if(m==="home")renderDay();$("uitleg").className="uitleg";if(m==="alle"){cur=null;alle()}if(m==="les")show();window.scrollTo(0,0)}
-$("mHome").onclick=()=>setMode("home");$("nToday").onclick=()=>setMode("home");$("nKies").onclick=()=>{lastMode="les";setMode("les")};$("mTiles").onclick=()=>{lastMode="tiles";setMode("tiles")};
+$("mHome").onclick=()=>setMode("home");$("nToday").onclick=()=>setMode("home");$("nKies").onclick=()=>{lastMode="alle";setMode("alle")};$("mTiles").onclick=()=>{lastMode="tiles";setMode("tiles")};
 $("nSet").onclick=()=>{const o=$("setPanel").hidden;$("setPanel").hidden=!o;$("nSet").setAttribute("aria-expanded",o)};
 $("mLes").onclick=()=>setMode("les");$("mAlle").onclick=()=>setMode("alle");$("mAuto").onclick=()=>setMode("auto");$("gBack").onclick=()=>setMode(lastMode);
 let lastMode="home";for(const id of["mHome","mLes","mAlle","mAuto"])$(id).addEventListener("click",()=>{lastMode={mHome:"home",mLes:"les",mAlle:"alle",mAuto:"auto"}[id]});
@@ -752,11 +752,11 @@ function open(d){const t=d[0],p=Object.assign({},VOORAF[SPELNU]||{},(cur&&cur[6]
  if(t==="raad"){$("rMode").value=p.raad||"k3";raadNew()}
  if(t==="tafel"){if(p.tafel)$("aMode").value=p.tafel;tafNew()}
  if(t==="quiz"){$("qType").value=d[1];qN=0;qTerug=[];qNew()}
- if(t==="trek"){$("kMode").value=d[1];trekReset();if(d[1]==="dicht")$("kNext").click()}
+ if(t==="trek"){$("kMode").value=d[1];if(p.taf)$("kTaf").value=p.taf;trekReset();if(d[1]==="dicht")$("kNext").click()}
  if(t==="happer")hpNew(d[1]||"komma");
  if(t==="keuze"){if(p.mc)$("mcSrt").value=p.mc;mcNew()}
  tab(t)}
-const GM={auto:["Eerste 10 minuten",""],tel:["Doortellen","Tel door met de sprong. Bij een heel getal: zitten!"],pat:["De patiënt","De dokter noemt een getal, de patiënt hoort maar een deel."],raad:["Raad mijn getal","Raad het geheime getal in zo weinig mogelijk beurten. Kies steeds het midden."],tafel:["Tafel van 1","Je tafelblad is 1. Wijs het getal aan."],draai:["Breuken draaien","Sta op. Je neus is de wijzer. Draai mee."],quiz:["Wisbordjesronde","Schrijf het antwoord op je wisbordje en houd het omhoog."],strook:["Strokenbord","Kleur delen en vergelijk de breuken."],trek:["Getallentrekker","Het bord trekt, jij vult je wisbordje in."],bal:["Ballen met getallen","Maak zoveel mogelijk sommen met de getallen."],tijd:["Timer",""],
+const GM={auto:["Flitsen",""],tel:["Doortellen","Tel door met de sprong. Bij een heel getal: zitten!"],pat:["De patiënt","De dokter noemt een getal, de patiënt hoort maar een deel."],raad:["Raad mijn getal","Raad het geheime getal in zo weinig mogelijk beurten. Kies steeds het midden."],tafel:["Tafel van 1","Je tafelblad is 1. Wijs het getal aan."],draai:["Breuken draaien","Sta op. Je neus is de wijzer. Draai mee."],quiz:["Wisbordjesronde","Schrijf het antwoord op je wisbordje en houd het omhoog."],strook:["Strokenbord","Kleur delen en vergelijk de breuken."],trek:["Getallentrekker","Het bord trekt, jij vult je wisbordje in."],bal:["Ballen met getallen","Maak zoveel mogelijk sommen met de getallen."],tijd:["Timer",""],
 keuze:["Multiple choice","Kies het goede antwoord en leg uit waarom de andere fout zijn."],
 happer:["Happertje","Kies een nummer, lees de opdracht en los hem samen op."],
 kaartje:["Mijn kommagetal","Eén getal, zoveel mogelijk betekenissen."],
@@ -784,7 +784,7 @@ const spelIcoon=n=>{const k=SPELVAN[n]||(C[n]&&/breuk/i.test(C[n][0])?"strook":"
 function binnen(){const st=document.querySelector(".stage:not([hidden])");if(!st)return;st.classList.remove("binnen");void st.offsetWidth;st.classList.add("binnen")}
 function rondeKlaar(sc,nieuw,rec){const o=document.createElement("div");o.className="klaarO";o.innerHTML=`<div class="klaarK"><span class="klaarIc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z"/></svg></span><b>Ronde klaar!</b><span>${sc==null?"10 sommen samen gedaan":`Klasscore <strong>${sc} van 10</strong>${nieuw?" · nieuw klasrecord!":` · record ${rec}`}`}</span></div>`;document.body.appendChild(o);const weg=()=>o.remove();o.onclick=weg;setTimeout(weg,3200)}
 function setHead(t,r){SPELNU=t;$("gTitle").textContent=t;{const ic=$("gIcon");if(ic){ic.innerHTML=C[t]?spelIcoon(t):"";ic.hidden=!C[t]}}setTimeout(binnen,0);$("gRule").textContent=(r||"").replace(/^./,c=>c.toUpperCase());headSet=true;toonRegels(t)}
-function nextBtn(){const g=$("gNext");if(typeof flow==="undefined"||!(flow===2||flow===3)){g.hidden=true;return}const p=planVoor(...dagBL());g.hidden=false;g.textContent=flow===2?(p.zelf&&C[p.zelf][4]?"Naar ronde 3: "+p.zelf+" ›":"Terug naar vandaag ›"):"Les klaar ✓"}
+function nextBtn(){const g=$("gNext");g.hidden=typeof flow==="undefined"||flow!==2;g.textContent="Les klaar ✓"}
 function stopRun(){if(typeof tick!=="undefined"&&tick){clearInterval(tick);tick=null}}
 const TABS=["auto","tel","pat","raad","tafel","draai","quiz","strook","trek","bal","tijd","keuze","happer","kaartje","polder"];
 
@@ -1291,11 +1291,11 @@ const VERZIN={"8":["2 × 4","16 : 2","5 + 3","10 − 2","64 : 8","0,5 × 16"],"1
 const A=[
 ["Tafels 1 t/m 10",[[1,"Tafels van 2, 5 en 10",g("t",[2,5,10]),"duo"],[2,"Tafels van 3, 4 en 6",g("t",[3,4,6]),"soz"],[3,"Tafels van 7, 8 en 9",g("t",[7,8,9]),"bingo"],[4,"Alle tafels door elkaar",g("t",[2,3,4,5,6,7,8,9]),"vh"]],"Tafelbingo"],
 ["Deeltafels",[[6,"Delen door 2, 5 en 10",g("d",[2,5,10]),"duo"],[7,"Delen door 3, 4 en 6",g("d",[3,4,6]),"zdf"],[8,"Delen door 7, 8 en 9",g("d",[7,8,9]),"bingo"],[9,"Keer en delen door elkaar",mix(g("t",[3,4,6,7,8,9]),g("d",[3,4,6,7,8,9])),"verzin:8"]],"Tafelbingo"],
-["Vermenigvuldigen met nullen",[[11,"Tafelsom keer een tiental",g("n1"),"dictee"],[12,"Tiental keer tiental",g("n2"),"vh"],[13,"Met honderdtallen",g("n3"),"soz"],[14,"Door elkaar",mix(g("n1"),g("n2"),g("n3")),"zdf"]],"Ballen met getallen"],
-["Herhalen",[[16,"Tafels",g("t",[2,3,4,5,6,7,8,9]),"duo"],[17,"Deeltafels",g("d",[2,3,4,5,6,7,8,9]),"bingo"],[18,"Vermenigvuldigen met nullen",mix(g("n1"),g("n2"),g("n3")),"vh"],[19,"Alles door elkaar",mix(g("t",[6,7,8,9]),g("d",[6,7,8,9]),g("n2")),"dictee"]],"Tafelbingo"],
+["Vermenigvuldigen met nullen",[[11,"Tafelsom keer een tiental",g("n1"),"dictee"],[12,"Tiental keer tiental",g("n2"),"vh"],[13,"Vermenigvuldigen met honderdtallen",g("n3"),"soz"],[14,"Door elkaar",mix(g("n1"),g("n2"),g("n3")),"zdf"]],"Ballen met getallen"],
+["Herhalen",[[16,"Tafels van 2 t/m 9",g("t",[2,3,4,5,6,7,8,9]),"duo"],[17,"Deeltafels",g("d",[2,3,4,5,6,7,8,9]),"bingo"],[18,"Vermenigvuldigen met nullen",mix(g("n1"),g("n2"),g("n3")),"vh"],[19,"Alles door elkaar",mix(g("t",[6,7,8,9]),g("d",[6,7,8,9]),g("n2")),"dictee"]],"Tafelbingo"],
 ["Afronden",[[1,"Afronden op tientallen en honderdtallen",g("af1"),"soz"],[2,"Afronden op duizendtallen",g("af2"),"vh"],[3,"Kommagetallen afronden op helen",g("af3"),"zdf"],[4,"Afronden om te schatten",g("af4"),"dictee"]],"In zo min mogelijk beurten"],
 ["Breuken vereenvoudigen en gelijknamig maken",[[6,"Vereenvoudigen door te delen door 2",g("vr",[2,4]),"soz"],[7,"Vereenvoudigen door te delen door 3, 4 of 5",g("vr",[3,4,5]),"bingo"],[8,"Gelijkwaardige breuken maken",g("gw"),"verzin:1/2"],[9,"Gelijknamig maken",g("gn"),"vh"]],"Codenaam"],
-["Tijd omrekenen",[[11,"Uren en minuten",g("ti1"),"soz"],[12,"Minuten en seconden",g("ti2"),"vh"],[13,"Terugrekenen",g("ti3"),"bingo"],[14,"Tijd met kommagetallen",g("ti4"),"vkng:tijd"]],"Hoe laat is het?"],
+["Tijd omrekenen",[[11,"Uren en minuten",g("ti1"),"soz"],[12,"Minuten en seconden",g("ti2"),"vh"],[13,"Tijd terugrekenen, zoals 90 minuten = 1,5 uur",g("ti3"),"bingo"],[14,"Tijd met kommagetallen",g("ti4"),"vkng:tijd"]],"Hoe laat is het?"],
 ["Herhalen",[[16,"Afronden",mix(g("af1"),g("af2"),g("af3")),"soz"],[17,"Breuken vereenvoudigen en gelijknamig maken",mix(g("vr",[2,3,4]),g("gn")),"zdf"],[18,"Tijd omrekenen",mix(g("ti1"),g("ti2"),g("ti3")),"bingo"],[19,"Alles door elkaar",mix(g("af2"),g("vr",[2,3]),g("ti1")),"dictee"]],"Hoe laat is het?"],
 ["Keer en gedeeld door 10, 100, 1000",[[1,"Hele getallen keer 10, 100, 1000",g("x1"),"duo"],[2,"Hele getallen gedeeld door 10, 100, 1000",g("x2"),"soz"],[3,"Kommagetallen keer 10, 100, 1000",g("x3"),"vh"],[4,"Kommagetallen gedeeld door 10 en 100",g("x4"),"zdf"]],"Kommagetal keer 10, 100, 1000"],
 ["Breuk, kommagetal en procent koppelen",[[6,"Halven en kwarten",g("kp",["A"]),"soz"],[7,"Vijfden en tienden",g("kp",["B"]),"bingo"],[8,"Van procent naar breuk",g("kpb",["A","B"]),"vh"],[9,"Alles door elkaar",g("kp",["A","B"]),"vkng:kop"]],"Drie namen"],
@@ -1305,9 +1305,9 @@ const A=[
 ["Vermenigvuldigen en delen met kommagetallen",[[6,"Heel getal keer tienden",g("m1"),"soz"],[7,"Keer 0,5 en keer 0,25",g("m2"),"vh"],[8,"Kommagetal delen door een heel getal",g("m3"),"bingo"],[9,"Keer en delen door elkaar",mix(g("m1"),g("m2"),g("m3")),"zdf"]],"Kommagetal keer kommagetal"],
 ["Gewichtsmaten omrekenen",[[11,"Van kilogram naar gram",g("cv",GEW0),"soz"],[12,"Van gram naar kilogram",g("cv",GEW1),"vh"],[13,"Ton en milligram",g("cv",GEW2),"zdf"],[14,"Door elkaar",g("cv",GEW),"vkng:gew"]],"Tikkie turbo"],
 ["Herhalen",[[16,"Vermenigvuldigen en delen met nullen",mix(g("n4"),g("dn"),g("dt")),"duo"],[17,"Vermenigvuldigen en delen met kommagetallen",mix(g("m1"),g("m2"),g("m3")),"bingo"],[18,"Gewichtsmaten omrekenen",g("cv",GEW),"vh"],[19,"Alles door elkaar",mix(g("dt"),g("m2"),g("cv",GEW)),"dictee"]],"Ballen met getallen"],
-["Deel van een hoeveelheid",[[1,"De helft, een derde en een kwart",g("dv",{d:[2,3,4]}),"duo"],[2,"Een vijfde, een achtste en een tiende",g("dv",{d:[5,8,10]}),"soz"],[3,"Meer dan één deel",g("dv",{d:[3,4,5,8,10],meer:1}),"vh"],[4,"Door elkaar, ook met geld en maten",g("dv",{d:[2,3,4,5,8,10],meer:1,geld:1,big:1}),"zdf"]],"Wat antwoordt de patiënt?"],
+["Deel van een hoeveelheid",[[1,"De helft, een derde en een kwart",g("dv",{d:[2,3,4]}),"duo"],[2,"Een vijfde, een achtste en een tiende",g("dv",{d:[5,8,10]}),"soz"],[3,"Meer dan één deel, zoals 3/4 deel",g("dv",{d:[3,4,5,8,10],meer:1}),"vh"],[4,"Deel van een hoeveelheid, ook met geld en maten",g("dv",{d:[2,3,4,5,8,10],meer:1,geld:1,big:1}),"zdf"]],"Wat antwoordt de patiënt?"],
 ["Procenten van een getal",[[6,"50% en 10%",g("pc",[50,10]),"soz"],[7,"25% en 1%",g("pc",[25,1]),"vh"],[8,"Verder rekenen vanuit 10% en 1%",g("pc",[20,30,5,15,2,3,40,60]),"bingo"],[9,"Door elkaar",g("pc",[50,10,25,1,20,5,75]),"zdf"]],"Kortingsronde"],
-["Optellen en aftrekken tot 100 en met ronde getallen",[[11,"Optellen tot 100",g("o1"),"duo"],[12,"Aftrekken tot 100",g("o2"),"soz"],[13,"Aanvullen tot 100 en tot 1000",g("o3"),"vh"],[14,"Ronde getallen",g("o4"),"dictee"]],"Ballen met getallen"],
+["Optellen en aftrekken tot 100 en met ronde getallen",[[11,"Optellen tot 100",g("o1"),"duo"],[12,"Aftrekken tot 100",g("o2"),"soz"],[13,"Aanvullen tot 100 en tot 1000",g("o3"),"vh"],[14,"Optellen en aftrekken met ronde getallen",g("o4"),"dictee"]],"Ballen met getallen"],
 ["Herhalen",[[16,"Deel van een hoeveelheid",g("dv",{d:[2,3,4,5,8,10],meer:1}),"duo"],[17,"Procenten van een getal",g("pc",[50,10,25,1,20,5]),"bingo"],[18,"Optellen en aftrekken",mix(g("o1"),g("o2"),g("o3")),"dictee"],[19,"Alles door elkaar",mix(g("dv",{d:[3,4,5],meer:1}),g("pc",[10,25,50]),g("o3")),"vh"]],"Wat antwoordt de patiënt?"],
 ["Helen en gemengde getallen",[[1,"Hoeveel helen is de breuk?",g("h1"),"soz"],[2,"Van breuk naar gemengd getal",g("h2"),"vh"],[3,"Van gemengd getal naar breuk",g("h3"),"bingo"],[4,"Door elkaar",mix(g("h1"),g("h2"),g("h3")),"vkng:hg"]],"Breuken draaien"],
 ["Deelbaarheid",[[6,"Deelbaar door 2, 5 of 10?",g("db",[2,5,10]),"soz"],[7,"Deelbaar door 4?",g("db",[4]),"zdf"],[8,"Deelbaar door 3 of 9?",g("db",[3,9]),"vh"],[9,"Door elkaar",g("db",[2,3,4,5,9,10]),"verzin:360"]],"Deelbaar? Sta op!"],
@@ -1332,7 +1332,20 @@ A.forEach((w,i)=>{if(i===35)return;const ls=w[1],fs=ls.map(x=>x[2]);ls.push([ls[
 A[35][1]=[[16,"Tempotoets hele getallen",HG,"toets"],[17,"Tempotoets kommagetallen",KG,"toets"],[18,"Tempotoets breuken en procenten",BG,"toets"],[19,"Tempotoets meten",MG,"toets"],[20,"Twaalf sommen uit alle domeinen",mix(HG,KG,BG,MG),"bingo"]]}
 const WV={duo:"Flitsduo",soz:"Staan of zitten",vh:"Vier hoeken",bingo:"Bingo",zdf:"Zoek de fout",dictee:"Sommendictee",verzin:"Verzin de som",vkng:"Van klein naar groot",toets:"Tempotoets"};
 const wvName=c=>WV[c.split(":")[0]];
+// het spel van de les: alleen een digibordspel als het dezelfde vaardigheid oefent, anders een werkvorm met de flitssommen
+const SPELPLAN={"1-4":["Tafelbingo",{taf:"1-10"}],"3-14":["Ballen met getallen"],"5-4":["Schat de deling"],"6-8":["Codenaam"],"6-9":["Raad de toverstrook"],"7-11":["Hoe laat is het?"],"8-17":["Codenaam"],
+ "9-3":["Kommagetal keer 10, 100, 1000"],"9-4":["Kommagetal delen door 10, 100, 1000"],"10-7":["Kommahapperen"],"10-9":["Drie namen"],"12-16":["Kommagetal keer 10, 100, 1000"],"12-17":["Breukentafelrace"],"13-4":["Ballen met getallen"],
+ "14-6":["Tikkie treuzel",{tel:["0","0,3"]}],"14-7":["Tikkie treuzel",{tel:["0","0,25"]}],"16-16":["Ballen met getallen"],"17-3":["Wat antwoordt de patiënt?",{pat:"3/4"}],"17-4":["Breukenhapperen (2)"],"18-8":["Multiple choice",{mc:"proc"}],"18-9":["Kortingsronde"],
+ "20-16":["Wat antwoordt de patiënt?",{pat:"2/3"}],"20-17":["Kortingsronde"],"22-9":["Deelbaar? Sta op!"],"24-17":["Deelbaar? Sta op!"],"25-1":["Tafelbingo",{taf:"6-9"}],"28-16":["Tafelbingo",{taf:"6-12"}],
+ "29-1":["Tikkie treuzel",{tel:["0","0,3"]}],"29-2":["Tikkie treuzel",{tel:["6","0,2",1]}],"29-3":["Tikkie turbo"],"32-16":["Tikkie turbo",{tel:["0","0,75"]}],"33-1":["Tikkie turbo",{tel:["0","0,6"]}],"33-2":["Tikkie turbo",{tel:["0","0,25"]}],"35-11":["Drie namen"],"35-13":["Kommahapperen"]};
+// de kop boven de les: altijd de vaardigheid die geoefend wordt
+function onderwerp(lw,n){const x=A[lw-1][1].find(y=>y[0]===n)||A[lw-1][1][0],wk=A[lw-1][0],blok=Math.ceil(lw/4);let t=x[1];
+ if(lw===36)return t.replace(/^Tempotoets (.)/,(m,c)=>c.toUpperCase());
+ if(x[3]==="toets")t=n===20?`Alles van blok ${blok} door elkaar`:wk;
+ else if(/^(Alles )?door elkaar$/i.test(t))t=wk==="Herhalen"?`Alles van blok ${blok} door elkaar`:wk+(/door elkaar/.test(wk)?"":": door elkaar");
+ return t.replace(/ \(optioneel\)/,"")}
 const WVU={duo:"in tweetallen: allebei schrijven, tegelijk laten zien",soz:"staan bij een goede som, zitten bij een foute",vh:"naar de hoek lopen met het goede antwoord",bingo:"rooster vullen en uitkomsten wegstrepen",zdf:"zoeken welke van de drie sommen fout is",dictee:"tien sommen achter elkaar, alleen antwoorden opschrijven",verzin:"zelf sommen bedenken bij \u00e9\u00e9n antwoord",vkng:"kaarten op volgorde zetten, van klein naar groot",toets:"twintig sommen in twee minuten"};
+const WVT={duo:"Tweetallen maken samen de sommen van het bord. Allebei schrijven, tegelijk laten zien.",soz:"Klopt de som op het bord? Ga staan. Klopt hij niet? Blijf zitten.",vh:"Elke hoek van het lokaal is een antwoord. Iedereen loopt naar de goede hoek.",bingo:"Vul een rooster van 3 bij 3 met antwoorden. Drie op een rij is bingo.",zdf:"Eén van de drie sommen is fout. Iedereen schrijft op welke, en wat het wel is.",dictee:"Tien sommen achter elkaar. Iedereen schrijft alleen de antwoorden op.",verzin:"Het bord geeft het antwoord. Iedereen bedenkt zoveel mogelijk sommen.",vkng:"Vijf kaarten op het bord. Iedereen zet ze op volgorde, van klein naar groot.",toets:"20 sommen in 2 minuten. Iedereen schrijft alleen de antwoorden op. Daarna kijken jullie samen na."};
 const wvUit=c=>WVU[c.split(":")[0]]||"";
 
 // weergave
@@ -1360,7 +1373,7 @@ function uniq(gen,n,maxA){const out=[],seen=new Set();let k=0;while(out.length<n
 let RS=[],ri=0,rev=false,tick=null,aLeft=0,aDur=0,paused=false,curAuto=null;
 const ar=$("arStage");
 function bar(on){$("arBar").style.visibility=on?"visible":"hidden"}
-function runStep(){clearInterval(tick);tick=null;rev=false;const st=RS[ri];if(!st)return;if(st.herh){const terug=st.klaar;herhaalFout(st);if(terug&&runStep.terug){ri--}else ri++;return runStep()}$("arFout").hidden=$("arGoed").hidden=!st.hit;$("arNext").hidden=!!st.hit;if(st.eind&&AUTOGAME){setTimeout(()=>arUitslag(()=>{if(ri<RS.length-1){ri++;runStep()}},"Verder"),300)}else if(st.eind){setTimeout(()=>{if(RS[ri]===st&&ri<RS.length-1){ri++;runStep()}},10)}$("arKick").textContent=st.k||"";ar.innerHTML=st.html(false);aDur=st.tempo?TEMPO:st.dur||0;aLeft=aDur;bar(!!aDur);$("arPause").hidden=!aDur;$("arNext").textContent=st.start?"Start":st.rev?"Antwoord":"Volgende";$("arPrev").hidden=!ri;if(st.slot)$("arNext").hidden=true;{const d=String(st.k||"").split(" · ").slice(2).join(" · ");$("gRule").textContent="Ronde 1 · opwarmer"+(d?" · "+d:"")}if(st.after)st.after();if(aDur){paused=false;$("arPause").textContent="Pauze";tick=setInterval(()=>{if(paused)return;aLeft-=.1;$("arFill").style.width=Math.max(0,aLeft/aDur*100)+"%";$("arSec").textContent=Math.ceil(Math.max(0,aLeft));if(aLeft<=0){clearInterval(tick);tick=null;if(st.stop){bar(false);$("arPause").hidden=true}else next()}},100);$("arFill").style.width="100%";$("arSec").textContent=aDur}}
+function runStep(){clearInterval(tick);tick=null;rev=false;const st=RS[ri];if(!st)return;if(st.herh){const terug=st.klaar;herhaalFout(st);if(terug&&runStep.terug){ri--}else ri++;return runStep()}$("arFout").hidden=$("arGoed").hidden=!st.hit;$("arNext").hidden=!!st.hit;if(st.eind&&AUTOGAME){setTimeout(()=>arUitslag(()=>{if(ri<RS.length-1){ri++;runStep()}else volgendeStap()},ri<RS.length-1||flow!==1?"Verder":`Naar het spel: ${esc(planVoor(...dagBL()).naam)} ›`),300)}else if(st.eind){setTimeout(()=>{if(RS[ri]===st&&ri<RS.length-1){ri++;runStep()}},10)}$("arKick").textContent=st.k||"";ar.innerHTML=st.html(false);aDur=st.tempo?TEMPO:st.dur||0;aLeft=aDur;bar(!!aDur);$("arPause").hidden=!aDur;$("arNext").textContent=st.start?"Start":st.rev?"Antwoord":"Volgende";$("arPrev").hidden=!ri;if(st.slot)$("arNext").hidden=true;{const d=String(st.k||"").split(" · ").slice(2).join(" · ");$("gRule").textContent=DEEL===2?d:"Flitsen"+(d?" · "+d:"")}if(st.after)st.after();if(aDur){paused=false;$("arPause").textContent="Pauze";tick=setInterval(()=>{if(paused)return;aLeft-=.1;$("arFill").style.width=Math.max(0,aLeft/aDur*100)+"%";$("arSec").textContent=Math.ceil(Math.max(0,aLeft));if(aLeft<=0){clearInterval(tick);tick=null;if(st.stop){bar(false);$("arPause").hidden=true}else next()}},100);$("arFill").style.width="100%";$("arSec").textContent=aDur}}
 function next(){const st=RS[ri];if(st&&st.rev&&!rev){rev=true;clearInterval(tick);bar(false);ar.innerHTML=st.html(true);$("arNext").textContent="Volgende";return}if(ri<RS.length-1){ri++;runStep()}}
 $("arNext").onclick=next;$("arFout").onclick=()=>arOordeel(false);$("arGoed").onclick=()=>arOordeel(true);$("arPrev").onclick=()=>{if(ri>0){ri--;runStep.terug=1;runStep();runStep.terug=0}};
 $("arPause").onclick=()=>{paused=!paused;$("arPause").textContent=paused?"Verder":"Pauze";document.body.classList.toggle("paused",paused)};
@@ -1416,11 +1429,11 @@ function groeiView(){const o=leesJ("rs-tempo",{}),t=leesTerug(),r=Object.entries
  d.innerHTML=`<div class="groeiK" role="dialog" aria-label="Groei van de klas"><h2>Groei van de klas</h2>
  ${r.length?`<p>Het lastigste staat bovenaan. ${t.l.length?`Er ${t.l.length===1?"staat":"staan"} nog <b>${t.l.length}</b> ${t.l.length===1?"som":"sommen"} klaar om terug te komen.`:"Er staan geen lastige sommen meer open."}</p>
  <div class="groeiT"><table><thead><tr><th>Onderdeel</th><th>Laatste keer</th><th>Tijd per som</th><th>Rondes</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x.t)}</td><td>${x.sc} van ${x.van} goed</td><td>${x.a===x.nu?`${x.nu} sec`:`${x.a} → <b class="${x.nu<x.a?"sneller":""}">${x.nu} sec</b>`}</td><td>${x.k}</td></tr>`).join("")}</tbody></table></div>`
- :`<p>Hier zie je per onderdeel hoeveel sommen goed gingen en of de klas sneller wordt. Doe eerst een keer ronde 1.</p>`}
+ :`<p>Hier zie je per onderdeel hoeveel sommen goed gingen en of de klas sneller wordt. Doe eerst een keer het flitsen.</p>`}
  <div class="row center"><button class="go xl" id="uitVerder">Sluiten</button></div></div>`;
  document.body.appendChild(d);const weg=()=>d.remove();d.querySelector("#uitVerder").onclick=weg;d.onclick=e=>{if(e.target===d)weg()}}
-function build(w,l){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||[];if(!gen)return[];const toets=act==="toets";const S=[];const K=`Lesweek ${w} · les ${nr}`;
- S.push({k:K,start:1,html:()=>`<h2 class="aH">${esc(flits)}</h2><ol class="aRules stapL"><li><b>Reken en schrijf.</b> Zet het antwoord op je wisbordje.${PLUS&&!toets?` Kies ★ basis of ★★ plus.`:""}</li><li><b>Balk leeg?</b> Alle bordjes tegelijk omhoog.</li><li><b>Leerkracht:</b> kijk rond en klik op Meeste goed of Veel fout.</li></ol><p class="sub kl">${flitsN(gen,act)} sommen van ${TEMPO} seconden, daarna ${esc(wvName(act))}</p>`});
+function build(w,l,deel=0){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||[];if(!gen)return[];const toets=act==="toets";const S=[];const K=`Lesweek ${w} · les ${nr}`;
+ S.push({k:K,start:1,html:()=>`<h2 class="aH">${esc(flits)}</h2><ol class="aRules stapL"><li><b>Reken en schrijf.</b> Zet het antwoord op je wisbordje.${PLUS&&!toets?` Kies ★ basis of ★★ plus.`:""}</li><li><b>Balk leeg?</b> Alle bordjes tegelijk omhoog.</li><li><b>Leerkracht:</b> kijk rond en klik op Meeste goed of Veel fout.</li></ol><p class="sub kl">${flitsN(gen,act)} sommen van ${TEMPO} seconden</p>`});if(deel===2)S.length=0;else{
  muurSteps(S,K);if(!toets){if(lastigVan(w,l).length)lastigSteps(S,K,w,l);else herhaalSteps(S,K,w,l)}const N=flitsN(gen,act);
  const paren=reeks(gen,N);
  paren.forEach(([b_,p_],i)=>{const k=`${K} · som ${i+1} van ${N}`;
@@ -1430,7 +1443,7 @@ function build(w,l){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||[];if(!
   if(i===N-1)S.push({k:K,herh:1,html:()=>""});
   if(i===N-1)S.push({k:K+" · uitslag",stop:1,eind:1,html:()=>""});
   });
- const[c,x]=act.split(":"),KA=`${K} · ${wvName(act)}`;
+ }const[c,x]=deel===1?[""]:act.split(":"),KA=`${K} · ${wvName(act)}`;
  if(c==="soz"){S.push({k:KA,html:()=>rules("Staan of zitten",["Er komt een som met antwoord in beeld.","Klopt de som? Ga staan.","Klopt de som niet? Blijf zitten."])});const ss=uniq(gen,6);const w2=new Set([0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,3));ss.forEach((s,i)=>{const f=w2.has(i)?(fouten(s)[0]||wrong(s.a)):null;S.push({k:`${KA} · ${i+1} van 6`,rev:1,html:r=>big(vol({q:s.q,a:f||s.a},false))+(r?`<p class="sub ${f?"red":"okT"}" style="font-size:clamp(24px,4vw,44px)">${f?"\u2718 Niet waar: "+D(s.a):"\u2714 Waar: staan!"}</p>`:"")})})}
  if(c==="vh"){S.push({k:KA,html:()=>rules("Vier hoeken",["Elke hoek van het lokaal is een antwoord: A, B, C of D.","Reken de som uit in je hoofd.","Op mijn teken loop je naar de goede hoek."])});uniq(gen,4).forEach((s,i)=>{const o=[s.a];for(const wv of fouten(s)){if(o.length>=4)break;if(!o.includes(wv))o.push(wv)}let k=0;while(o.length<4&&k<80){const wv=wrong(s.a);if(!o.includes(wv))o.push(wv);k++}while(o.length<4)o.push(o[0]+"0");o.sort(()=>Math.random()-.5);S.push({k:`${KA} · vraag ${i+1} van 4`,rev:1,html:r=>big(zonder(s))+`<div class="aGrid" style="--c:2">${o.map((v,j)=>`<div class="aCard ${r&&v===s.a?"ok":""} ${r&&v!==s.a?"dim":""}"><b class="aL">${"ABCD"[j]}</b> ${D(v)}${r&&v===s.a?' <span aria-hidden="true">\u2714</span>':""}</div>`).join("")}</div>`})})}
  if(c==="bingo"){const ss=uniq(gen,12,9);S.push({k:KA,html:()=>rules("Bingo",["Teken een rooster van 3 bij 3 op je wisbordje.","Kies 9 van deze 12 antwoorden en zet ze in je rooster.","Zie je de som? Kruis het antwoord aan. Drie op een rij is bingo!"])+grid([...ss].sort((p,q)=>p.a.localeCompare(q.a,"nl",{numeric:true})),s=>`<b>${D(s.a)}</b>`,6)});ss.forEach((s,i)=>S.push({k:`${KA} · som ${i+1} van 12`,dur:12,html:()=>big(zonder(s))}));S.push({k:`${KA} · antwoorden`,html:()=>grid(ss,(s,i)=>`${i+1}. ${vol(s)}`,2)})}
@@ -1440,7 +1453,8 @@ function build(w,l){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||[];if(!
  if(c==="verzin"){S.push({k:KA,dur:60,stop:1,html:()=>`<p class="sub">Bedenk zoveel mogelijk sommen. Schrijf ze op je wisbordje.</p>`+big(x==="360"?"Door welke getallen is 360 deelbaar?":`Het antwoord is ${D(x)}`)});S.push({k:`${KA} · voorbeelden`,html:()=>grid(VERZIN[x],s=>`<b>${D(s)}</b>`,3)})}
  if(c==="vkng"){const it=VK[x].map((v,i)=>v).sort(()=>Math.random()-.5);if(it.every((v,i)=>!i||v[1]>it[i-1][1]))it.reverse();const L5="ABCDE";S.push({k:KA,rev:1,html:r=>`<p class="sub">Zet de letters op volgorde op je wisbordje, van klein naar groot.</p>`+(r?grid(it.map((v,i)=>[v,L5[i]]).sort((p,q)=>p[0][1]-q[0][1]),([v,l])=>`<b class="aL">${l}</b> <b>${D(v[0])}</b><div class="okT">= ${D(v[2])}</div>`,5):grid(it,(v,i)=>`<b class="aL">${L5[i]}</b> <b>${D(v[0])}</b>`,5))})}
  if(c==="toets"){const ss=uniq(gen,20);S.push({k:KA,html:()=>rules("Tempotoets: 20 sommen in 2 min",["Zet de nummers 1 t/m 20 onder elkaar.","Schrijf alleen de antwoorden op.","Weet je er één niet? Sla hem over."])});S.push({k:KA,dur:120,html:()=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> ${zonder(s)}`,4)});S.push({k:KA,html:()=>big("Stop! Pen neer.","red")+`<p class="sub">Pak een andere kleur. We kijken samen na.</p>`});S.push({k:`${KA} · antwoorden`,html:()=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> ${vol(s)}`,4)})}
- S.push({k:K,slot:1,html:()=>{const p=planVoor(...dagBL()),sp=flow===1&&p.spel&&C[p.spel][4]?p.spel:"";return `<h2 class="aH">Ronde 1 klaar!</h2><div class="row center"><button class="go xl" id="arVolg">${sp?`Naar ronde 2: ${esc(sp)} ›`:"Terug naar vandaag"}</button>${sp?`<button id="arHome">Terug naar vandaag</button>`:`<span id="arHome" hidden></span>`}</div>`},after:()=>{if(flow===1)markeer(1);$("arHome").onclick=()=>{flow=0;setMode("home")};$("arVolg").onclick=()=>{if(flow!==1)flow=1;volgendeStap()}}});
+ if(deel===1)return S;
+ S.push({k:K,slot:1,html:()=>`<h2 class="aH">Klaar!</h2><div class="row center"><button class="go xl" id="arVolg">${flow===2?"Les klaar ✓":"Terug"}</button></div>`,after:()=>{$("arVolg").onclick=()=>volgendeStap();if(flow===2)volgendeStap()}});
  return S}
 function volgende(w,l){const ls=A[w-1][1].map(x=>x[0]),i=ls.indexOf(l);if(i<ls.length-1)return[w,ls[i+1]];return[Math.min(36,w+1),A[Math.min(36,w+1)-1][1][0][0]]}
 $("aw").innerHTML=A.map((w,i)=>`<option value="${i+1}">Lesweek ${i+1} · blok ${Math.ceil((i+1)/4)} week ${i%4+1} · ${esc(w[0])}</option>`).join("");
@@ -1449,7 +1463,8 @@ function autoSel(w,l){$("aw").value=w;lesKnoppen(l);store.set("rs-auto",w*100+l)
 $("aw").onchange=()=>autoSel(+$("aw").value,A[+$("aw").value-1][1][0][0]);
 $("al").onclick=e=>{const b=e.target.closest("button");if(b)autoSel(+$("aw").value,+b.dataset.l)};
 let AUTOGAME=false;
-function startAuto(){TEMPO=TSTART=tempoVan(tKey());FOUD=[];RS=build(curAuto[0],curAuto[1]);ri=0;{FLASTIG=[];const n=RS.filter(x=>x.g&&x.g.tel).length;AUTOGAME=n>0;if(AUTOGAME)arNieuw("flits-"+curAuto[0]+"-"+curAuto[1],n)}const s=A[curAuto[0]-1][1].find(x=>x[0]===curAuto[1]);setHead(s[1],`Lesweek ${curAuto[0]} · les ${s[0]} · ${wvName(s[3])} · ${FLITS} sec per som`);tab("auto");runStep()}
+let DEEL=0;
+function startAuto(deel=0){DEEL=deel;TEMPO=TSTART=tempoVan(tKey());FOUD=[];RS=build(curAuto[0],curAuto[1],deel);ri=0;{FLASTIG=[];const n=RS.filter(x=>x.g&&x.g.tel).length;AUTOGAME=n>0;if(AUTOGAME)arNieuw("flits-"+curAuto[0]+"-"+curAuto[1],n)}const s=A[curAuto[0]-1][1].find(x=>x[0]===curAuto[1]);setHead(s[1],`Lesweek ${curAuto[0]} · les ${s[0]} · ${wvName(s[3])} · ${FLITS} sec per som`);tab("auto");runStep()}
 function homeUpd(){if(typeof renderDay==="function")renderDay()}
 $("aStart").onclick=()=>{lastMode="auto";flow=0;startAuto()};
 // koppeling vanuit Per les: blok b, les n -> lesweek (b-1)*4 + week
@@ -1487,20 +1502,8 @@ function zelfBouw(){const m={},tel={};
 function zelfVoor(lw,n,spel,b){if(!ZELFMAP)ZELFMAP=zelfBouw();
  const g=ZELFMAP[(b||1)*100+n];if(g&&g!==spel)return g;
  const k=zelfKand(lw,spel);return k.length?k[n%k.length]:null}
-function planVoor(b,n){const E=L.filter(x=>x[0]===b);const inR=(x,a,z)=>{const[p,q]=rng(x[1]);return q>=a&&p<=z};const isDoen=x=>{const[p0,q0]=rng(x[1]);return p0===13&&q0===13};let en=E.filter(x=>inR(x,n,n)),soort="";
- if(!en.length){if(n%5===0&&n<20){en=E.filter(x=>inR(x,n-4,n-1)&&!isDoen(x));soort="Test jezelf"}else if(n===13||n===14){en=E.filter(x=>inR(x,1,12));soort=n===13?"Doen-les":"Klaar voor de toets"}else if(n>=16&&n<=18){const w=n-15;en=E.filter(x=>inR(x,w*5-4,w*5-1)&&!isDoen(x));soort=`Herhalen week ${w}`}else if(n>=19){soort="Toets"}}
- if(!en.length&&n<19&&!soort){const wk=Math.ceil(n/5);const prev=E.filter(x=>{const[q1,q2]=rng(x[1]);return Math.ceil(q1/5)===wk&&q2<n});if(prev.length)en=[prev[prev.length-1]]}
- if(!en.length&&n<19)en=E;
- const pickR=a=>a.length?a[n%a.length]:null;const entry=pickR(en);
- const playable=x=>C[x]&&C[x][4];let spel=null,zelf=null;
- if(entry&&n<19){const ca=[...entry[4],...entry[3]];spel=ca.find(playable)||ca[0]||null;zelf=entry[5].find(x=>x!==spel)||[...entry[3],...entry[4]].find(x=>x!==spel&&C[x]&&C[x][1]==="Zelfstandig")||null}
- const lw=(b-1)*4+Math.ceil(n/5),al=A[lw-1][1].find(x=>x[0]===n)||A[lw-1][1][0];
- const doen=n===13;
- if(n<19&&!doen){if(!spel)spel=spelVoor(lw,n);if(!zelf)zelf=zelfVoor(lw,n,spel,b)}
- let doel=entry?entry[2]:(soort==="Toets"?"Laten zien wat je in het vorige blok hebt geleerd":soort);
- const mv=doel.match(/^(Doen-les|Test jezelf|Klaar voor de toets|Herhalen|Toets)\s*:\s*(.+)$/);
- if(mv){if(!soort)soort=mv[1];doel=mv[2].replace(/^./,c=>c.toUpperCase())}
- return{b,n,lw,al,entry,spel,zelf,doel,soort}}
+function planVoor(b,n){const lw=(b-1)*4+Math.ceil(n/5),al=A[lw-1][1].find(x=>x[0]===n)||A[lw-1][1][0],sp=SPELPLAN[lw+"-"+n],doel=onderwerp(lw,al[0]);
+ return{b,n,lw,al,entry:[b,""+n,doel,[],[],[],sp&&sp[1]||{}],spel:sp?sp[0]:null,zelf:null,naam:sp?sp[0]:wvName(al[3]),doel,soort:""}}
 const weekId=()=>{const[b,n]=dagBL();return b+"-"+Math.ceil(n/5)};
 function gespeeld(){try{const o=JSON.parse(store.get("rs-gesp")||"{}");return new Set(o.w===weekId()?o.s:[])}catch(e){return new Set()}}
 function noteerSpel(n){const g=gespeeld();g.add(n);store.set("rs-gesp",JSON.stringify({w:weekId(),s:[...g]}))}
@@ -1524,15 +1527,7 @@ function datumCheck(){const el=$("dCheck");if(!el)return;
  $("dcJa").onclick=()=>{datumOk=true;store.set("rs-datum",nu);renderDay()};
  $("dcNext").onclick=()=>{datumOk=true;zetDag(stap(dag,w))}}
 // het doel past altijd op één regel: kleiner maken tot het past
-function passDoel(){const h=$("dDoel"),k=h&&h.parentElement;if(!h)return;
- const krimp=min=>{let fs=parseFloat(getComputedStyle(h).fontSize);
-  while(h.scrollWidth>h.clientWidth+1&&fs>min){fs-=.5;h.style.fontSize=fs+"px"}
-  return h.scrollWidth<=h.clientWidth+1};
- h.style.whiteSpace="nowrap";h.style.fontSize="";k.classList.remove("kopWrap");
- if(krimp(26))return;                      // past naast de lesregel
- k.classList.add("kopWrap");h.style.fontSize="";  // lesregel eronder, doel weer groot
- if(krimp(17))return;
- h.style.whiteSpace="normal"}
+function passDoel(){}
 addEventListener("resize",()=>{try{passDoel()}catch(e){}});
 const PCICO=['<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
  '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/>',
@@ -1547,19 +1542,20 @@ function pcVersier(){const lis=[...document.querySelectorAll("#plan .pc")];let v
 function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").title=`Blok ${b}, week ${Math.ceil(n/5)}, les ${n}`;$("dWhen").textContent=`B${b} · W${Math.ceil(n/5)} · L${n}`;{$("dDoel").textContent=(p.doel||p.al[1]).replace(/^./,c=>c.toUpperCase());passDoel()}
  const dn=gedaan();
  const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><span class="n"><b>${d?"✓":i}</b>${esc(kop)}</span><h3>${i>1&&C[tit]?`<span class="pcIc">${spelIcoon(tit)}</span>`:""}${D(tit)}</h3><p>${esc(txt)}</p><div class="pcFoot"><div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:`<span class="geenKn">${off?"Niet van toepassing":"Op papier \u00b7 geen bord nodig"}</span>`}${extra||""}${d?'<span class="ok">gedaan</span>':""}</div></div></li>`};
- const t=p.al[3]==="toets";let h=card(1,"Ronde 1 · opwarmer · 10 min",p.al[1],`${flitsN(p.al[2],p.al[3])} flitssommen op het wisbordje, daarna ${wvName(p.al[3])}.`,"Start","pc1",0,"","Wisbordje en stift");
- h+=p.spel?card(2,"Ronde 2 · hoofdspel · ± 15 min",p.spel,kort(C[p.spel][3]),C[p.spel][4]?"Start":"",`pc2`,0,0,C[p.spel][2]):card(2,"Ronde 2 · hoofdspel · ± 15 min",p.n===13?"Doen-les uit het boek":"Les uit het boek",p.n===13?"Vandaag doe je de doen-les van deze week uit De wereld in getallen.":p.n>=19?"Toetsdag: de toets gaat voor.":"Werk deze les uit het boek; er hoort geen spel bij.","","pc2",1);
- h+=p.zelf?card(3,(C[p.zelf][4]?"Ronde 3 · samen oefenen":"Ronde 3 · zelf werken")+" · ± 20 min",p.zelf,kort(C[p.zelf][3]),C[p.zelf][4]?"Start":"","pc3",0,0,C[p.zelf][2]):card(3,"Ronde 3 · zelf werken · ± 20 min","Werk uit het werkboek",p.n>=19?"Toetsdag: de kinderen maken de toets.":"De kinderen werken zelfstandig verder in het werkboek.","","pc3",1);
+ const N=flitsN(p.al[2],p.al[3]);
+ let h=card(1,"Stap 1 · 5 min","Flitsen",`${N} sommen op het wisbordje. Iedereen schrijft, alle bordjes gaan tegelijk omhoog.`,"Start","pc1",0);
+ h+=card(2,"Stap 2 · ± 8 min",p.naam,p.spel?kort(C[p.spel][3]):WVT[p.al[3].split(":")[0]],"Start","pc2",0);
  $("plan").innerHTML=h;pcVersier();
- $("pc1").onclick=()=>{autoSel(p.lw,p.al[0]);lastMode="home";flow=1;startAuto()};
- if($("pc2"))$("pc2").onclick=()=>{flow=2;startSpel(p.spel,p.entry)};if($("pc3"))$("pc3").onclick=()=>{flow=3;startSpel(p.zelf,p.entry)};
+ $("pc1").onclick=()=>{autoSel(p.lw,p.al[0]);lastMode="home";flow=1;startAuto(1)};
+ $("pc2").onclick=startDagSpel;
  for(const li of $("plan").querySelectorAll("li.klein"))li.addEventListener("click",e=>{if(e.target.closest("button"))return;OPEN=+li.dataset.i;renderDay()});
  datumCheck();
  const nx=[1,2,3].find(i=>!dn.has(i)&&$("pc"+i)&&$("pc"+i).tagName==="BUTTON");}
 let flow=0;
 function gedaan(){try{const o=JSON.parse(store.get("rs-done")||"{}");return new Set(o.d===dag?o.s:[])}catch(e){return new Set()}}
 function markeer(i){const s=gedaan();s.add(i);store.set("rs-done",JSON.stringify({d:dag,s:[...s]}))}
-function volgendeStap(){const p=planVoor(...dagBL());if(flow===1){markeer(1);if(p.spel&&C[p.spel][4]){flow=2;startSpel(p.spel,p.entry);return}}else if(flow===2){markeer(2);if(p.zelf&&C[p.zelf][4]){flow=3;startSpel(p.zelf,p.entry);return}}else if(flow===3){markeer(3);flow=0;zetDag(stap(dag,1))}flow=0;setMode("home")}
+function startDagSpel(){const p=planVoor(...dagBL());autoSel(p.lw,p.al[0]);lastMode="home";flow=2;if(p.spel)startSpel(p.spel,p.entry);else startAuto(2)}
+function volgendeStap(){if(flow===1){markeer(1);startDagSpel();return}if(flow===2){markeer(2);podium();return}flow=0;setMode(lastMode||"home")}
 $("gNext").onclick=()=>volgendeStap();
 const vandaagStr=()=>new Date().toISOString().slice(0,10);
 function zetDag(d){dag=d;OPEN=0;store.set("rs-dag",dag);store.set("rs-datum",vandaagStr());renderDay()}
@@ -1617,14 +1613,14 @@ addEventListener("keydown",e=>{const o=document.querySelector(".klaarO");if(!o||
 document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA")return;if(e.ctrlKey||e.metaKey||e.altKey)return;
  const n=+e.key;if(n>=1&&n<=TM.length&&!$("score").hidden){punt(n-1,1);e.preventDefault()}});
 // duel in de opwarmer
-const _build2=build;build=function(w,l){const S=_build2(w,l);if(!S.length)return S;const r=A[w-1][1].find(x=>x[0]===l);if(!r||r[3]==="toets"||$("score").hidden)return S;
+const _build2=build;build=function(w,l,deel=0){const S=_build2(w,l,deel);if(!S.length||deel===2)return S;const r=A[w-1][1].find(x=>x[0]===l);if(!r||r[3]==="toets"||$("score").hidden)return S;
  const d=uniq(r[2],1)[0];if(!d)return S;
  S.splice(S.length-1,0,{k:"Duel · wie is het eerst?",rev:1,html:rev=>{const o=TM.map((t,i)=>({t,i})).sort((a,b)=>a.t.p-b.t.p).slice(0,2);
   return `<p class="bonus duelCard">Duel ★ 2 punten</p><p class="sub">${o.map(x=>esc(x.t.n)).join(" &nbsp;tegen&nbsp; ")}</p>`+big(rev?vol(d):zonder(d))+(rev?"":`<p class="hint" style="text-align:center">Eén kind per team. Wie het eerst het goede antwoord roept, wint.</p>`)}});
  return S};
 // podium
 const pod=document.createElement("div");pod.id="podium";pod.hidden=true;document.body.appendChild(pod);
-function lesDoel(){try{const p=planVoor(...dagBL());return p.al[1]+(p.spel?" \u00b7 "+p.spel:"")}catch(e){return ""}}
+function lesDoel(){try{const p=planVoor(...dagBL());return p.doel}catch(e){return ""}}
 function podium(){const o=TM.map((t,i)=>({t,i})).sort((a,b)=>b.t.p-a.t.p);const win=o[0];const teams=!$("score").hidden;
  pod.innerHTML=`<div class="podIn${teams?"":" zonderTeams"}"><h2>${teams?"Eindstand van de les":"Afsluiten"}</h2>
  ${teams?`<div class="podRij">${o.map((x,r)=>`<div class="podT r${r}" style="--k:${KL[x.i%4][0]}"><div class="podTop">${mas(x.i)}<b>${esc(x.t.n)}</b><span class="pt">${x.t.p}</span></div><div class="blok">${r+1}</div></div>`).join("")}</div>
@@ -1669,8 +1665,7 @@ $("nBestand").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)retur
 $("nStand").onclick=()=>{voetOpen=!voetOpen;$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);$("nStand").setAttribute("aria-pressed",voetOpen?"true":"false");setMode("home");
  if(voetOpen)setTimeout(()=>{const w=document.querySelector("#vHome .homeFoot");if(w)w.scrollIntoView({behavior:"smooth",block:"start"})},60)};
 // spel automatisch aan bij de start van een les
-// na ronde 3 eerst het podium
-const _volgende=volgendeStap;volgendeStap=function(){if(flow===3){markeer(3);podium();return}_volgende()};
+
 
 // ---------- 1. onthouden wat lastig was
 let WG={};try{const v=JSON.parse(store.get("rs-wg"));if(v&&typeof v==="object")WG=v}catch(e){}
@@ -1789,7 +1784,7 @@ function scoreView(){const[b,n]=dagBL();const hk=SCKEY||(toetsLes(n)?sleutel(b,n
   MT[hk]={h:hh,m};bewaarM();sfx("ding");scoreView()}}
 function duiding(ms){const l=ms[ms.length-1],p=pct(l);let t=`Bij ${label(l)} haalde ${MT[l].h} van de ${MT[l].m} kinderen de norm van ${NORM}. Dat is ${p}%.`;
  if(ms.length>1){const v=pct(ms[ms.length-2]),d=p-v;t+=d>0?` Dat is ${d} procentpunt beter dan de vorige keer.`:d<0?` Dat is ${-d} procentpunt minder dan de vorige keer.`:" Gelijk aan de vorige keer.";}
- if(p<50)t+=" Onder de helft: neem dit doel er de komende weken vaker bij in de opwarmer.";
+ if(p<50)t+=" Onder de helft: neem dit doel er de komende weken vaker bij in het flitsen.";
  return t}
 $("nScores").onclick=()=>{setMode("scores");scoreView()};
 $("scDone").onclick=()=>setMode("home");
@@ -2029,16 +2024,6 @@ const _rd3=renderDay;renderDay=function(){_rd3();const[b,n]=dagBL();const oud=do
   $("plan").insertAdjacentHTML("afterend",`<div class="toetsBan"><span><b>Tempotoets vandaag</b> · ${m?m.h+" van de "+m.m+" haalden de norm":"tel na afloop hoeveel kinderen de norm haalden"}</span><button class="mini" id="banSc">${m?"Aanpassen":"Meting invoeren"}</button></div>`);
   $("banSc").onclick=()=>{SCKEY=k;setMode("scores");scoreView()}}};
 // ---------- uitleg en spelkaarten
-const UIT=[["Klaarzetten","30 seconden","Wisbordje en stift voor iedereen op tafel. De app staat op Vandaag. Klik op Start bij ronde 1."],
-["Flitsen","3 minuten","De som staat in beeld, iedereen rekent en schrijft. Bij <b>Bordjes omhoog!</b> laat iedereen tegelijk zien. Daarna komt het antwoord. Jij loopt rond en kijkt: wie schrijft niets, wie gokt, wie wist het meteen?"],
-["Werkvorm","4 minuten","De app kiest de werkvorm van die dag en legt de regels uit op het bord. Jij leest ze voor en bedient de knoppen. Iedereen doet mee, niemand zit stil."],
-["Afsluiten","1 minuut","Tik op <b>Opties</b> en dan <b>Wie legt het uit?</b> en laat dat kind één som uitleggen. Daarna brengt <b>Volgende stap</b> je naar het spel bij de les."]];
-const TIPS=["Te makkelijk of te moeilijk? Zet het niveau een stap hoger of lager onder Instellingen.","Zijn er kinderen die alles al weten? Zet de plus-som aan, dan hebben ze altijd werk.","Drukke groep? Zet het geluid uit onder Instellingen; de balk blijft de tijd aangeven.","De plus-som is het niveau van de methode. De basis-som is een stap makkelijker, voor kinderen die dat nodig hebben."];
-const RONDES=[
- ["Ronde 1 · opwarmer","10 minuten","De app flitst de sommen. Iedereen rekent op zijn wisbordje en houdt het bij <b>Bordjes omhoog!</b> tegelijk omhoog. Daarna komt het antwoord op een groen vlak. Jij loopt rond en kijkt mee."],
- ["Ronde 2 · hoofdspel","ongeveer 15 minuten","Het spel van de dag. Staat er een knop <b>Start</b> bij, dan draait het spel op het digibord en staan de regels op het bord. Staat er geen knop, dan speel je het met het materiaal dat bij <b>Nodig</b> staat."],
- ["Ronde 3 · zelf werken","ongeveer 20 minuten","De kinderen werken zelfstandig, met het spel uit de kaart of met het werkboek. Jij kunt bij een groepje gaan zitten."],
- ["Afsluiten","1 minuut","Aan het eind van ronde 3 staat rechtsboven <b>Les klaar \u2713</b>; die zet de volgende les klaar. Of gebruik de pijltjes naast <b>B1 \u00b7 W1 \u00b7 L1</b> bovenaan. Na ronde 1 vraagt de app of het doel lastig was; dat komt dan later vanzelf terug."]];
 const TEAMUIT=[
  ["Teams aanzetten","Onder <b>Meer \u2192 Teamspel</b>. Er verschijnt een balk onderaan met de teams."],
  ["Punten geven","Tik op <b>+1</b>, of druk op de cijfertoets van dat team. Een punt geef je als het hele team de som goed heeft."],
@@ -2046,26 +2031,24 @@ const TEAMUIT=[
 const HELP=[
  ["Te moeilijk of te makkelijk","Kies onder <b>Meer</b> het niveau Rustig, Groep 8 of Pittig."],
  ["Wordt de klas beter?","Kijk onder <b>Meer → Groei van de klas</b>. Daar staat per onderdeel hoeveel sommen goed gingen en hoe snel."],
- ["Maar vijf minuten","Doe alleen ronde 1. Die staat los van de rest."],
+ ["Maar vijf minuten","Doe alleen stap 1, het flitsen."],
  ["Niet de goede les","Blader op het startscherm met de pijltjes, of kies onder <b>Meer → Weekoverzicht</b>."],
- ["Een som overslaan of teruggaan","Klik in ronde 1 op <b>Vorige</b> of <b>Pauze</b>. Met <b>← Vandaag</b> stop je."],
+ ["Een som overslaan of teruggaan","Klik bij het flitsen op <b>Vorige</b> of <b>Pauze</b>. Met <b>← Vandaag</b> stop je."],
  ["Klas te druk","Zet tijdens een spel het geluid uit onder <b>Opties</b>."]];
 const kaartLijst=(arr,kop)=>`<h2 class="uitKop">${esc(kop)}</h2><ol class="plan uitPlan">${arr.map((u,i)=>`<li class="pc"><span class="n"><b>${i+1}</b>${esc(u[0])}${u.length>2?" \u00b7 "+esc(u[1]):""}</span><p>${u.length>2?u[2]:u[1]}</p></li>`).join("")}</ol>`;
-const BRIEF=[["Klaarzetten","Geef elk kind een wisbordje en een stift. Open Rekenritme op het digibord. B1 · W1 · L1 betekent blok 1, week 1, les 1. Met de pijltjes kies je een andere les."],
- ["Ronde 1 · opwarmer, 10 minuten","Klik op Start. De sommen komen vanzelf. Elk kind kiest ★ basis of ★★ plus en schrijft het antwoord op. Balk leeg? Alle bordjes tegelijk omhoog."],
- ["Goed of fout?","Kijk rond en klik op Meeste goed of Veel fout. Daarna komt de volgende som. Sommen met veel fout komen vanzelf terug: deze ronde, de volgende les en later nog eens. Gaat het goed, dan krijgt de klas steeds iets minder tijd per som."],
- ["Ronde 2 en 3 · een spel","Lees de spelregels hardop voor en klik op Begrepen. Iedereen doet tegelijk mee. De knop bovenaan brengt je naar de volgende ronde."],
- ["Antwoord laten zien","Klik op Antwoord. Het bord telt af: 3, 2, 1, bordjes omhoog. Soms staat er eerst: vergelijk met je buur."],
- ["Afsluiten","Klik op Les klaar. Iedereen steekt 1, 2 of 3 vingers op. Klik wat je het meest ziet. De app zet daarna de volgende les klaar."]];
+const BRIEF=[["Klaarzetten","Iedereen heeft een wisbordje en een stift. Kijk of de les klopt: B1 · W1 · L1 is blok 1, week 1, les 1."],
+ ["Flitsen","Klik op Start. Iedereen schrijft het antwoord op. Balk leeg? Alle bordjes tegelijk omhoog. Kijk rond en klik op Meeste goed of Veel fout."],
+ ["Spel","Lees de regels hardop voor. Iedereen speelt tegelijk mee. De blauwe knop is altijd de volgende stap."],
+ ["Klaar","Klik op Les klaar. Iedereen steekt 1, 2 of 3 vingers op: hoe goed lukt het? Daarna staat de volgende les klaar."]];
 async function briefDownload(){const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Rekenritme voor de vervanger</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;margin:16mm;color:#111}h1{font-size:24px;margin:0 0 4px}.s{color:#555;margin:0 0 14px}
 .k{border:2px solid #111;border-radius:10px;padding:10px 14px;margin:0 0 9px;break-inside:avoid}.k b{display:block;font-size:17px;margin-bottom:2px}
 @page{margin:12mm}</style></head><body><h1>Rekenritme · zo werkt het</h1><p class="s">Voor de vervanger. Geen voorbereiding nodig, alleen wisbordjes.</p>
 ${BRIEF.map((x,i)=>`<div class="k"><b>${i+1}. ${esc(x[0])}</b>${esc(x[1])}</div>`).join("")}</body></html>`;
  const hoe=await bewaarBestand("Rekenritme voor de vervanger.html",doc);$("bMeld").textContent=hoe?"Opgeslagen. Open het bestand en print het op A4.":""}
-function uitView(){$("uitBody").innerHTML=`<p class="mtext">Alles wat je nodig hebt om deze rekenles te draaien, ook als je de klas niet kent.</p>
+function uitView(){$("uitBody").innerHTML=`<p class="mtext">Tien tot vijftien minuten automatiseren met de hele klas. Voorbereiden hoeft niet.</p>
  <div class="row"><button class="go" id="bDown">Briefje voor de vervanger (A4)</button><span class="mtext" id="bMeld"></span></div>
- ${kaartLijst(BRIEF,"Zo werkt het in zes stappen")}
+ ${kaartLijst(BRIEF,"Zo werkt het")}
  ${kaartLijst(TEAMUIT,"Werken met teams")}
  ${kaartLijst(HELP,"Als er iets niet lukt")}`}
 $("nGroei").onclick=groeiView;
@@ -2105,7 +2088,7 @@ function weekLessen(){const[b,n]=dagBL();const w=Math.ceil(n/5),eerste=(w-1)*5+1
  return{b,w,out}}
 function wkGroep(out){const g=[];
  for(const o of out){const vorig=g[g.length-1];
-  const zelfde=vorig&&(vorig.p.doel||vorig.p.al[1])===(o.p.doel||o.p.al[1])&&vorig.p.soort===o.p.soort&&vorig.p.spel===o.p.spel&&vorig.p.zelf===o.p.zelf;
+  const zelfde=vorig&&(vorig.p.doel||vorig.p.al[1])===(o.p.doel||o.p.al[1])&&vorig.p.soort===o.p.soort&&vorig.p.naam===o.p.naam;
   if(zelfde){vorig.tot=o.n;vorig.lab=`Les ${vorig.van}\u2013${o.n}`}
   else g.push({p:o.p,van:o.n,tot:o.n,lab:`Les ${o.n}`})}
  return g}
@@ -2116,9 +2099,7 @@ async function bewaarBestand(naam,inhoud,type){
   const a=document.createElement("a");a.href=u;a.download=naam;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);return "browser"}catch(e){}
  return null}
-function weekNodig(out){const s=new Set();
- out.forEach(o=>[o.p.spel,o.p.zelf].forEach(n=>{const r=n&&C[n];if(r&&r[2])String(r[2]).split(/,\s*/).forEach(x=>{x=x.trim().toLowerCase();if(x)s.add(x)})}));
- const a=[...s].sort();return a.length?a.join(", ").replace(/^./,c=>c.toUpperCase())+".":"Niets bijzonders."}
+function weekNodig(){return "Een wisbordje en een stift voor ieder kind."}
 function weekView(){const{b,w,out}=weekLessen();
  $("wkKick").textContent=`Blok ${b} · week ${w} · les ${out[0].n} t/m ${out[out.length-1].n} · uitgedraaid op ${datumTekst(vandaagStr())}`;
  $("wkTitel").textContent="Automatiseren: "+A[out[0].p.lw-1][0].replace(/^./,c=>c.toLowerCase());
@@ -2127,13 +2108,12 @@ function weekView(){const{b,w,out}=weekLessen();
  <div class="row"><button class="go" id="wkDown">Download om te printen</button><button id="wkCopy">Kopieer als tekst</button><span id="wkMeld" class="mtext"></span></div>
  <div class="wkLijst">${wkGroep(out).map(o=>{const p=o.p;
   return `<div class="wkLes"><div class="wkKop"><b>${esc(o.lab)}</b>${p.soort?`<em class="wkSoort">${esc(p.soort)}</em>`:""}<span>${esc(p.doel||p.al[1])}</span></div>
-  <ol class="wkR"><li><em>10 min</em> ${esc(p.al[1])} · ${esc(wvName(p.al[3]))}</li>
-  <li><em>± 15 min</em> ${p.spel?esc(p.spel):(p.n===13?"Doen-les uit het boek":"Werk uit de methode")}</li>
-  <li><em>± 20 min</em> ${p.zelf?esc(p.zelf):"Werk uit het werkboek"}</li></ol></div>`}).join("")}</div>`;
+  <ol class="wkR"><li><em>5 min</em> Flitsen</li>
+  <li><em>± 8 min</em> ${esc(p.naam)}</li></ol></div>`}).join("")}</div>`;
  $("wkDown").onclick=weekDownload;$("wkCopy").onclick=weekKopie}
 function weekTekst(){const{b,w,out}=weekLessen();
  return `Rekenen groep 8 · blok ${b} week ${w} · automatiseren: ${A[out[0].p.lw-1][0].toLowerCase()}\n\n`+out.map(o=>{const p=o.p;
-  return `Les ${o.n}${p.soort?" ("+p.soort+")":""} — ${p.doel||p.al[1]}\n  10 min: ${p.al[1]} (${wvName(p.al[3])})\n  ~15 min: ${p.spel||"werk uit de methode"}\n  ~20 min: ${p.zelf||"werkboek"}\n`}).join("\n")}
+  return `Les ${o.n}${p.soort?" ("+p.soort+")":""} — ${p.doel||p.al[1]}\n  5 min: flitsen\n  ± 8 min: ${p.naam}\n`}).join("\n")}
 function weekKopie(){try{navigator.clipboard.writeText(weekTekst()).then(()=>{$("wkMeld").textContent="Gekopieerd. Plak het in Word en print het.";sfx("ding")},()=>{$("wkMeld").textContent="Kopiëren lukte niet."})}catch(e){$("wkMeld").textContent="Kopiëren lukte niet."}}
 async function weekDownload(){const{b,w,out}=weekLessen();
  const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Rekenen groep 8 - blok ${b} week ${w}</title>
@@ -2145,9 +2125,8 @@ async function weekDownload(){const{b,w,out}=weekLessen();
 <p class="nodig"><b>Nodig deze week:</b> ${esc(weekNodig(out))}</p>
 ${wkGroep(out).map(o=>{const p=o.p;
  return `<div class="l"><h3>${esc(o.lab)}${p.soort?" &middot; "+esc(p.soort):""} &mdash; ${esc(p.doel||p.al[1])}</h3><ol>
- <li><em>10 min</em> ${esc(p.al[1])} &middot; ${esc(wvName(p.al[3]))}</li>
- <li><em>&plusmn; 15 min</em> ${p.spel?esc(p.spel):(p.n===13?"Doen-les uit het boek":"Werk uit de methode")}</li>
- <li><em>&plusmn; 20 min</em> ${p.zelf?esc(p.zelf):"Werk uit het werkboek"}</li></ol></div>`}).join("")}
+ <li><em>5 min</em> Flitsen</li>
+ <li><em>&plusmn; 8 min</em> ${esc(p.naam)}</li></ol></div>`}).join("")}
 </body></html>`;
  const hoe=await bewaarBestand(`Rekenen groep 8 - blok ${b} week ${w}.html`,doc);
  $("wkMeld").textContent=hoe?"Opgeslagen. Open het bestand en druk op Ctrl+P.":"Opslaan lukte niet. Gebruik Kopieer als tekst.";if(hoe)sfx("ding")}
@@ -2974,7 +2953,7 @@ body.playing:not(.autoOn) .stage .qKaart .qAnt{font-size:clamp(32px,4.6vw,72px)}
 .go:active{transform:translateY(3px);box-shadow:0 1px 0 #1736a3!important}
 /* startscherm: missie-briefing */
 #vHome .dayHead{background-color:var(--hud)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='120' viewBox='0 0 420 120'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M20 96h380' stroke='%237df9ff' stroke-opacity='.25' stroke-width='3'/%3E%3Cpath d='M40 88v16M140 88v16M240 88v16M340 88v16' stroke='%237df9ff' stroke-opacity='.25' stroke-width='3'/%3E%3Cpath d='M40 84c10-60 90-60 100 0M140 84c10-60 90-60 100 0M240 84c10-60 90-60 100 0' stroke='%23ffd166' stroke-opacity='.75' stroke-width='4'/%3E%3Ccircle cx='340' cy='84' r='7' fill='%23ffd166'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(rgba(125,249,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,249,255,.05) 1px,transparent 1px),linear-gradient(135deg,#121a33,#1c2a55)!important;background-repeat:no-repeat,repeat,repeat,no-repeat!important;background-position:right 250px bottom -16px,0 0,0 0,0 0!important;background-size:330px auto,18px 18px,18px 18px,auto!important;border:1px solid #2a3a6b!important;box-shadow:0 24px 44px -26px rgba(11,18,38,.85)!important}
-#vHome .dayHead::before{content:"Doel van vandaag"!important;color:var(--hcy)!important}
+#vHome .dayHead::before{content:"Vandaag automatiseren we"!important;color:var(--hcy)!important}
 #vHome .dayHead h1{color:#fff!important}
 #vHome .lesRij .kick2{background:rgba(255,255,255,.06);border-color:#2a3a6b;color:#e8eefc}
 #vHome .lesRij .arrow{background:rgba(255,255,255,.06);border-color:#2a3a6b;color:#e8eefc;box-shadow:none}
@@ -3151,6 +3130,19 @@ body.autoOn .gHead p#gRule{display:block!important;margin:6px 0!important;font-w
 
 @media(min-width:1000px){body.playing #p-strook .srow{height:auto!important}body.playing #p-strook .strook{gap:6px 12px!important}}
 @media(max-width:999px){#vHome .dayHead h1{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:22px!important;line-height:1.25!important}}
+
+/* ===== één les = flitsen + één spel ===== */
+#vHome .plan{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){#vHome .plan{grid-template-columns:minmax(0,1fr)}}
+#vHome .dayHead h1{white-space:normal!important;overflow:visible!important;line-height:1.22!important;padding-bottom:.08em;text-wrap:balance}
+@media(min-width:1000px){#vHome .dayHead{flex-wrap:nowrap!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-content:center}#vHome .dayHead::before{grid-column:1/-1}#vHome .dayHead .lesRij{margin:0!important}
+ #vUitleg .pc p{font-size:19px!important;line-height:1.5}#vUitleg .pc .n{font-size:15px!important}#vUitleg .mtext{font-size:18px}}
+
+#vHome .dayHead::after{display:none!important}
+@media(min-width:1000px){#vHome .pc h3{font-size:clamp(28px,2.3vw,46px)!important}#vHome .pc p{font-size:clamp(18px,1.4vw,28px)!important;line-height:1.45!important;max-width:34em}#vHome .pc .n{font-size:clamp(13px,.85vw,16px)!important}}
+
+#vHome .dayHead{background-image:none!important}
+@media(min-width:1000px){#vHome #plan{min-height:clamp(280px,calc(100vh - 600px),420px)}#vHome .toetsBan,#vHome .toetsBan button{font-size:17px!important}}
 </style>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
