@@ -1246,8 +1246,8 @@ af4:()=>()=>{const a=rnd(12,98),b=rnd(12,98),r=x=>Math.round(x/10)*10;return{q:`
 vr:p=>()=>{const d=rnd(2,6),t=rnd(1,d-1),[x,y]=simp(t,d),m=pick(p);return{q:`${x*m}/${y*m} = …`,a:`${x}/${y}`}},
 gw:()=>()=>{const d=rnd(2,6),t=rnd(1,d-1),[x,y]=simp(t,d),m=rnd(2,5);return{q:`${x}/${y} = …/${y*m}`,a:`${x*m}/${y*m}`}},
 gn:()=>()=>{let d1,d2;do{d1=pick([2,3,4,6,5]);d2=pick([2,3,4,6,8])}while(d1===d2);const t1=rnd(1,d1-1),t2=rnd(1,d2-1),l=lcm(d1,d2);return{q:`${t1}/${d1} en ${t2}/${d2} → …`,a:`${t1*l/d1}/${l} en ${t2*l/d2}/${l}`}},
-ti1:()=>fixed([["1,5 uur = … min","90 min"],["2 uur = … min","120 min"],["een kwartier = … min","15 min"],["2,5 uur = … min","150 min"],["drie kwartier = … min","45 min"],["1 uur en 20 min = … min","80 min"],["3,5 uur = … min","210 min"],["0,5 uur = … min","30 min"]]),
-ti2:()=>fixed([["2 min = … sec","120 sec"],["1,5 min = … sec","90 sec"],["1 min en 20 sec = … sec","80 sec"],["3 min = … sec","180 sec"],["een halve minuut = … sec","30 sec"],["4 min = … sec","240 sec"],["2,5 min = … sec","150 sec"],["1 min en 45 sec = … sec","105 sec"]]),
+ti1:()=>fixed([["1,5 uur = … min","90 min"],["2 uur = … min","120 min"],["2,5 uur = … min","150 min"],["3,5 uur = … min","210 min"],["0,5 uur = … min","30 min"],["3 uur = … min","180 min"],["4 uur = … min","240 min"],["1,25 uur = … min","75 min"],["1,75 uur = … min","105 min"],["0,25 uur = … min","15 min"],["0,75 uur = … min","45 min"],["2,25 uur = … min","135 min"],["0,1 uur = … min","6 min"],["1 uur en 20 min = … min","80 min"],["1 uur en 5 min = … min","65 min"],["1 uur en 40 min = … min","100 min"],["2 uur en 10 min = … min","130 min"],["1 uur en 35 min = … min","95 min"],["een kwartier = … min","15 min"],["drie kwartier = … min","45 min"],["anderhalf uur = … min","90 min"]]),
+ti2:()=>fixed([["2 min = … sec","120 sec"],["1,5 min = … sec","90 sec"],["3 min = … sec","180 sec"],["4 min = … sec","240 sec"],["2,5 min = … sec","150 sec"],["5 min = … sec","300 sec"],["0,5 min = … sec","30 sec"],["3,5 min = … sec","210 sec"],["1,25 min = … sec","75 sec"],["0,25 min = … sec","15 sec"],["0,75 min = … sec","45 sec"],["0,1 min = … sec","6 sec"],["1 min en 20 sec = … sec","80 sec"],["1 min en 45 sec = … sec","105 sec"],["2 min en 5 sec = … sec","125 sec"],["1 min en 10 sec = … sec","70 sec"],["3 min en 20 sec = … sec","200 sec"],["een halve minuut = … sec","30 sec"],["anderhalve minuut = … sec","90 sec"]]),
 ti3:()=>()=>{if(yes()){const n=rnd(61,200);return{q:`${n} min = …`,a:`${Math.floor(n/60)} uur en ${n%60} min`}}const n=rnd(61,200);return{q:`${n} sec = …`,a:`${Math.floor(n/60)} min en ${n%60} sec`}},
 ti4:()=>fixed([["0,25 uur = … min","15 min"],["1,25 uur = … min","75 min"],["0,1 uur = … min","6 min"],["0,75 uur = … min","45 min"],["0,2 uur = … min","12 min"],["2,25 uur = … min","135 min"],["0,5 uur = … min","30 min"],["1,1 uur = … min","66 min"]]),
 x1:()=>()=>{const n=rnd(2,999),f=pick([10,100,1000]);return{q:`${nlx(n)} × ${nlx(f)}`,a:nlx(n*f)}},
@@ -1286,10 +1286,10 @@ b2:()=>()=>{const c=rnd(2,9),b=c*rnd(2,9),a=rnd(b/c+1,40);return yes()?{q:`${a} 
 b3:()=>()=>{const a=rnd(2,9),b=rnd(2,9),c=rnd(2,9);return yes()?{q:`(${a} + ${b}) × ${c}`,a:String((a+b)*c)}:{q:`${c} × (${a+b} − ${b})`,a:String(c*a)}}
 };
 const LEN=[["km","m",1000,[2.5,4,.75,1.2,3,.5,.05,6.3]],["m","km",.001,[750,2500,300,1250,50,4000]],["m","cm",100,[1.5,3,.4,2.25,.08,1.2]],["cm","m",.01,[40,150,85,320,5]],["dm","cm",10,[3,.5,12,4.5]],["cm","mm",10,[6,2.5,.8,14]],["mm","cm",.1,[25,8,120,65]]];
-const GEW=[["kg","g",1000,[1.2,3,.5,.25,2.75,.08]],["g","kg",.001,[250,1500,750,80,3200]],["ton","kg",1000,[1,2.5,.5,4.5]],["kg","ton",.001,[4500,750,2000]],["g","mg",1000,[1,2,.5,.25]]];
-const OPP=[["m²","dm²",100,[1,2,.5,3.5,.25]],["dm²","m²",.01,[150,80,300,25]],["dm²","cm²",100,[1,2,.5,4]],["cm²","dm²",.01,[200,350,50]],["ha","m²",10000,[1,2,.5]],["km²","ha",100,[1,3,.5]]];
-const INH=[["l","dl",10,[1,2.5,.5,3]],["l","cl",100,[1,.33,1.5,.75]],["l","ml",1000,[1,.25,2,1.5]],["dl","cl",10,[5,2,1.5]],["ml","l",.001,[250,750,1500,500]],["cl","l",.01,[33,75,150]]];
-const KUB=[["dm³","l",1,[1,2,.5,3]],["cm³","ml",1,[1,250,500]],["m³","l",1000,[1,2,.5]],["dm³","cm³",1000,[1,2,.5]],["l","dm³",1,[1,4,.75]]];
+const GEW=[["kg","g",1000,[1.2,3,.5,.25,2.75,.08,1.5,4,.75,.1,2.4,.6,.05,5]],["g","kg",.001,[250,1500,750,80,3200,500,100,2000,1200,50,600,3500]],["ton","kg",1000,[1,2.5,.5,4.5,2,.25,3.2]],["kg","ton",.001,[4500,750,2000,500,1200,3000]],["g","mg",1000,[1,2,.5,.25,1.5,.1,3,.75]]];
+const OPP=[["m²","dm²",100,[1,2,.5,3.5,.25,3,1.5,.75,10]],["dm²","m²",.01,[150,80,300,25,50,200,450,75]],["dm²","cm²",100,[1,2,.5,4,3,1.5,2.5,.25,10]],["cm²","dm²",.01,[200,350,50,100,150,500,25]],["ha","m²",10000,[1,2,.5,3,1.5,.25]],["km²","ha",100,[1,3,.5,2,1.5,.25]]];
+const INH=[["l","dl",10,[1,2.5,.5,3,1.5,.2]],["l","cl",100,[1,.33,1.5,.75,2,.5,.7]],["l","ml",1000,[1,.25,2,1.5,.5,.75,.1]],["dl","cl",10,[5,2,1.5,3,.5]],["ml","l",.001,[250,750,1500,500,100,2000,330]],["cl","l",.01,[33,75,150,50,70,200]]];
+const KUB=[["dm³","l",1,[1,2,.5,3]],["cm³","ml",1,[1,250,500,75]],["m³","l",1000,[1,2,.5,1.5,.25]],["dm³","cm³",1000,[1,2,.5,1.5,.25]],["l","dm³",1,[1,4,.75,2.5]]];
 const LEN0=LEN.slice(0,2),LEN1=LEN.slice(2,4),LEN2=LEN.slice(4),GEW0=GEW.slice(0,1),GEW1=GEW.slice(1,2),GEW2=GEW.slice(2);
 const g=(k,p)=>{const f=GEN[k](p);f.fam=k;f.par=p;return f};
 const mix=(...fs)=>{const f=()=>pick(fs)();f.mix=fs;return f};
@@ -1319,7 +1319,7 @@ const A=[
 ["Optellen en aftrekken tot 100 en met ronde getallen",[[11,"Optellen tot 100",g("o1"),"duo"],[12,"Aftrekken tot 100",g("o2"),"soz"],[13,"Aanvullen tot 100 en tot 1000",g("o3"),"vh"],[14,"Optellen en aftrekken met ronde getallen",g("o4"),"dictee"]],"Ballen met getallen"],
 ["Herhalen",[[16,"Deel van een hoeveelheid",g("dv",{d:[2,3,4,5,8,10],meer:1}),"duo"],[17,"Procenten van een getal",g("pc",[50,10,25,1,20,5]),"bingo"],[18,"Optellen en aftrekken",mix(g("o1"),g("o2"),g("o3")),"dictee"],[19,"Alles door elkaar",mix(g("dv",{d:[3,4,5],meer:1}),g("pc",[10,25,50]),g("o3")),"vh"]],"Wat antwoordt de patiënt?"],
 ["Helen en gemengde getallen",[[1,"Hoeveel helen is de breuk?",g("h1"),"soz"],[2,"Van breuk naar gemengd getal",g("h2"),"vh"],[3,"Van gemengd getal naar breuk",g("h3"),"bingo"],[4,"Door elkaar",mix(g("h1"),g("h2"),g("h3")),"vkng:hg"]],"Breuken draaien"],
-["Deelbaarheid",[[6,"Deelbaar door 2, 5 of 10?",g("db",[2,5,10]),"soz"],[7,"Deelbaar door 4?",g("db",[4]),"zdf"],[8,"Deelbaar door 3 of 9?",g("db",[3,9]),"vh"],[9,"Door elkaar",g("db",[2,3,4,5,9,10]),"verzin:360"]],"Deelbaar? Sta op!"],
+["Deelbaarheid",[[6,"Deelbaar door 2, 5 of 10?",g("db",[2,5,10]),"soz"],[7,"Deelbaar door 4?",g("db",[4]),"zdf"],[8,"Deelbaar door 3 of 9?",g("db",[3,9]),"dictee"],[9,"Door elkaar",g("db",[2,3,4,5,9,10]),"verzin:360"]],"Deelbaar? Sta op!"],
 ["Oppervlaktematen omrekenen",[[11,"Vierkante meter en vierkante decimeter",g("cv",OPP.slice(0,2)),"soz"],[12,"Vierkante decimeter en vierkante centimeter",g("cv",OPP.slice(2,4)),"vh"],[13,"Hectare en vierkante kilometer",g("cv",OPP.slice(4)),"zdf"],[14,"Door elkaar",g("cv",OPP),"vkng:opp"]],"Inpolderen"],
 ["Herhalen",[[16,"Helen en gemengde getallen",mix(g("h1"),g("h2"),g("h3")),"duo"],[17,"Deelbaarheid",g("db",[2,3,4,5,9,10]),"soz"],[18,"Oppervlaktematen omrekenen",g("cv",OPP),"bingo"],[19,"Alles door elkaar",mix(g("h2"),g("db",[3,4,9]),g("cv",OPP)),"dictee"]],"Deelbaar? Sta op!"],
 ["Tafels en deeltafels op tempo",[[1,"Tafels van 6, 7, 8 en 9",g("t",[6,7,8,9]),"duo"],[2,"Deeltafels van 6, 7, 8 en 9",g("d",[6,7,8,9]),"bingo"],[3,"Tafelsommen aanvullen",g("ta"),"vh"],[4,"Keer en delen door elkaar",mix(g("t",[6,7,8,9]),g("d",[6,7,8,9])),"dictee"]],"Tafelbingo"],
@@ -1354,29 +1354,47 @@ function onderwerp(lw,n){const x=A[lw-1][1].find(y=>y[0]===n)||A[lw-1][1][0],wk=
  else if(/^(Alles )?door elkaar$/i.test(t))t=wk==="Herhalen"?`Alles van blok ${blok} door elkaar`:wk+(/door elkaar/.test(wk)?"":": door elkaar");
  return t.replace(/ \(optioneel\)/,"")}
 const WVU={duo:"in tweetallen: allebei schrijven, tegelijk laten zien",soz:"staan bij een goede som, zitten bij een foute",vh:"naar de hoek lopen met het goede antwoord",bingo:"rooster vullen en uitkomsten wegstrepen",zdf:"zoeken welke van de drie sommen fout is",dictee:"tien sommen achter elkaar, alleen antwoorden opschrijven",verzin:"zelf sommen bedenken bij \u00e9\u00e9n antwoord",vkng:"kaarten op volgorde zetten, van klein naar groot",toets:"twintig sommen in twee minuten"};
-const WVT={duo:"Tweetallen maken samen de sommen van het bord. Allebei schrijven, tegelijk laten zien.",soz:"Klopt de som op het bord? Ga staan. Klopt hij niet? Blijf zitten.",vh:"Elke hoek van het lokaal is een antwoord. Iedereen loopt naar de goede hoek.",bingo:"Vul een rooster van 3 bij 3 met antwoorden. Drie op een rij is bingo.",zdf:"Eén van de drie sommen is fout. Iedereen schrijft op welke, en wat het wel is.",dictee:"Tien sommen achter elkaar. Iedereen schrijft alleen de antwoorden op.",verzin:"Het bord geeft het antwoord. Iedereen bedenkt zoveel mogelijk sommen.",vkng:"Vijf kaarten op het bord. Iedereen zet ze op volgorde, van klein naar groot.",toets:"20 sommen in 2 minuten. Iedereen schrijft alleen de antwoorden op. Daarna kijken jullie samen na."};
+const WVT={duo:"Tweetallen maken samen de sommen van het bord. Allebei schrijven, tegelijk laten zien.",soz:"Reken na of de som klopt en schrijf het goede antwoord op. Klopt hij? Dan ga je staan.",vh:"Reken uit en schrijf eerst je letter op. Daarna loopt iedereen naar de goede hoek.",bingo:"Vul een rooster van 3 bij 3 met antwoorden. Drie op een rij is bingo.",zdf:"Eén van de drie sommen is fout. Iedereen schrijft op welke, en wat het wel is.",dictee:"Tien sommen achter elkaar. Iedereen schrijft alleen de antwoorden op.",verzin:"Het bord geeft het antwoord. Iedereen bedenkt zoveel mogelijk sommen.",vkng:"Vijf kaarten op het bord. Iedereen zet ze op volgorde, van klein naar groot.",toets:"20 sommen in 2 minuten. Iedereen schrijft alleen de antwoorden op. Daarna kijken jullie samen na."};
 const wvUit=c=>WVU[c.split(":")[0]]||"";
 
 // weergave
 const D=s=>esc(s).replace(/(\d+|…)\/(\d+|…)/g,(m,a,b)=>fr(a,b));
-const vol=(s,red=true)=>{const A_=red?`<span class="red">${D(s.a)}</span>`:D(s.a);if(s.q.includes("…"))return /…\/\d+/.test(s.q)&&String(s.a).includes("/")?D(s.q.replace(/…\/\d+/,"\u0001")).replace("\u0001",A_):D(s.q).replace("…",A_);if(s.q.trim().endsWith("?"))return `${D(s.q)} ${A_}`;return `${D(s.q)} = ${A_}`};
+const vol=(s,red=true)=>{{const m=/… ?([a-zA-Z²³]+)$/.exec(s.q);if(m&&new RegExp("[ \\d]"+m[1]+"$").test(String(s.a)))s={q:s.q.slice(0,m.index+1),a:s.a}}const A_=red?`<span class="red">${D(s.a)}</span>`:D(s.a);if(s.q.includes("…"))return /…\/\d+/.test(s.q)&&String(s.a).includes("/")?D(s.q.replace(/…\/\d+/,"\u0001")).replace("\u0001",A_):D(s.q).replace("…",A_);if(s.q.trim().endsWith("?"))return `${D(s.q)} ${A_}`;return `${D(s.q)} = ${A_}`};
 const zonder=s=>s.q.includes("…")||s.q.trim().endsWith("?")?D(s.q):`${D(s.q)} = …`;
 function fouten(s){const A=String(s.a),out=[];const num=A.match(/-?\d[\d.]*(?:,\d+)?/);
  const zet=v=>{if(v===null||!isFinite(v)||v<0)return null;const dec=(A.split(",")[1]||"").length;
-  const t=v.toLocaleString("nl-NL",{minimumFractionDigits:Math.min(dec,4),maximumFractionDigits:Math.max(dec,3)});
+  const t=v.toLocaleString("nl-NL",{minimumFractionDigits:/€/.test(A)&&dec?2:0,maximumFractionDigits:/€/.test(A)?2:Math.max(dec,3)});if(parseFloat(t.replace(/\./g,"").replace(",","."))===0)return null;
   return num?A.replace(num[0],t):t};
- const w=A.match(/^(\d+)\/(\d+)$/);
- if(w){const t=+w[1],n=+w[2];for(const x of [`${n}/${t}`,`${t+1}/${n}`,`${t}/${n+1}`,`${t+1}/${n+1}`])if(x!==A)out.push(x)}
+ const w=A.match(/^(\d+)\/(\d+)$/),gm=A.match(/^(\d+) (\d+)\/(\d+)$/);
+ if(gm){const h=+gm[1],t=+gm[2],n=+gm[3];for(const x of shuffle([`${h+1} ${t}/${n}`,h>1?`${h-1} ${t}/${n}`:"",t+1<n?`${h} ${t+1}/${n}`:"",t>1?`${h} ${t-1}/${n}`:"",`${t} ${h}/${n}`,`${h} ${t}/${n+1}`]))if(x&&x!==A&&!/ (\d+)\/\1$/.test(x)&&!(+x.split(" ")[1].split("/")[0]>=+x.split("/")[1]))out.push(x)}
+ else if(w){const t=+w[1],n=+w[2];for(const x of [`${n}/${t}`,`${t+1}/${n}`,`${t}/${n+1}`,`${t+1}/${n+1}`])if(x!==A)out.push(x)}
  else if(num){const v=parseFloat(num[0].replace(/\./g,"").replace(",","."));
   const ns=(String(s.q).match(/\d+(?:[.,]\d+)?/g)||[]).map(t=>parseFloat(t.replace(/\./g,"").replace(",",".")));
-  const kand=[];if(ns.length>=2){const[a,b]=ns;kand.push(a+b,Math.abs(a-b),a*b,b?a/b:null,a?b/a:null)}
+  const kand=[],op=/^[\d.,]+ ([×:+−]) [\d.,]+$/.exec(String(s.q).replace(/ = …$/,"").trim());
+  if(op&&ns.length===2){const[a,b]=ns,rond=x=>Math.round(x*1e6)/1e6,k=10**-((A.split(",")[1]||"").length),tien=x=>{let t=1;while(x%(t*10)===0&&x)t*=10;return Number.isInteger(x)?t:k};let r;
+   if(op[1]==="×")r=[(a+tien(a))*b,(a-tien(a))*b,a*(b+tien(b)),a*(b-tien(b))].concat(a>=10||b>=10||a%1||b%1?[v*10,v/10]:[]);
+   else if(op[1]===":")r=[v+tien(v),v-tien(v)].concat(a>=100||a%1||b%1?[v*10,v/10]:[v+2,v-2]);
+   else r=[v+10*k,v-10*k,v+k,v-k].concat(a%1||b%1?[v+1,v-1]:[]);
+   kand.push(...shuffle(r.filter(x=>x>0).map(rond)));}
+  {const Q=String(s.q).replace(/ = …$/,""),lr=t=>{const x=t.replace(/[()]/g,"").match(/[\d.,]+|[×:+−]/g);if(!x)return null;const g=y=>parseFloat(y.replace(/\./g,"").replace(",","."));let r=g(x[0]);for(let i=1;i<x.length-1;i+=2){const y=g(x[i+1]);r=x[i]==="×"?r*y:x[i]===":"?r/y:x[i]==="+"?r+y:r-y}return r};
+   if(/^[\d(][\d.,()×:+− ]+$/.test(Q)&&(Q.match(/[×:+−]/g)||[]).length===2){const zonderH=Q.replace(/[()]/g,"").match(/^([\d.]+) ([×:]) ([\d.]+) ([+−]) ([\d.]+)$/)||null,l=lr(Q);
+     if(l!==null&&l!==v&&l>0&&Number.isInteger(l))kand.push(l);const m=/^(\d+) ([×:]) \((\d+) ([+−]) (\d+)\)$/.exec(Q);if(m){const e=m[2]==="×"?+m[1]*+m[3]:+m[1]/+m[3],z=m[4]==="+"?e+ +m[5]:e-m[5];if(z!==v&&z>0&&Number.isInteger(z))kand.push(z)}const m2=/^\((\d+) ([+−]) (\d+)\) × (\d+)$/.exec(Q);if(m2){const z=m2[2]==="+"?+m2[1]+m2[3]*m2[4]:m2[1]-m2[3]*m2[4];if(z>0&&z!==v)kand.push(z)}kand.push(...shuffle([v+2,v-2,v+10,v-1,v+1].filter(x=>x>0)))}
+   else if(/\+ … =/.test(s.q)){const k=10**-((A.split(",")[1]||"").length);kand.push(...shuffle([v+10*k,v-10*k,v+k,v-k].filter(x=>x>0).map(x=>Math.round(x*1e6)/1e6)))}
+   else if(/× … =/.test(s.q))kand.push(...shuffle([v+1,v-1,v+2].filter(x=>x>0)));
+   else if(/^\d+\/\d+ = … \(kommagetal\)/.test(s.q)){const[t,n]=ns;kand.push(...shuffle([n/10,Math.round((v*10)*1e6)/1e6,parseFloat("0,".replace(",",".")+t+n),Math.round((v+.1)*1e6)/1e6].filter(x=>x!==v)))}}
+  if(!op){const kw=/^(\d+)²/.exec(String(s.q)),t10=x=>{let t=1;while(x%(t*10)===0&&x)t*=10;return Number.isInteger(x)?t:10**-((A.split(",")[1]||"").length)};
+   if(kw){const g=+kw[1];kand.push(...shuffle([g*2,(g+1)**2,(g-1)**2,v+10,v-10,v+g].filter(x=>x>0)))}
+   else if(/≈/.test(s.q))kand.push(...shuffle([v+t10(v),v-t10(v),v+2*t10(v),v*10].filter(x=>x>0)));
+   else if(/%|deel|van/.test(s.q))kand.push(...shuffle([v*2,v/2,v*10,v/10].filter(x=>Number.isInteger(x)||!Number.isInteger(v)||/€/.test(A))),v+t10(v),v>t10(v)?v-t10(v):null);
+   else if(/[a-z²³]$/.test(A))kand.push(...shuffle([v*10,v/10,v*100,v/100]))}
+  if(ns.length>=2){const[a,b]=ns;kand.push(a+b,Math.abs(a-b),a*b,b?a/b:null,a?b/a:null)}
   kand.push(v*10,v/10,v+1,v>1?v-1:null,v+10,v*2);
   for(const c of kand){const t=zet(c);if(t&&t!==A&&!out.includes(t))out.push(t)}}
  if(A==="ja")out.push("nee");if(A==="nee")out.push("ja");
  while(out.length<4){const t=wrong(A);if(!out.includes(t)&&t!==A)out.push(t);else break}
  return out}
-function wrong(a){if(a==="ja")return"nee";if(a==="nee")return"ja";const re=/\d+(?:\.\d{3})*(?:,\d+)?/g;const ms=[...a.matchAll(re)];if(!ms.length)return a+"!";const m=ms[ms.length-1];const s=m[0],dec=(s.split(",")[1]||"").length,v=parseFloat(s.replace(/\./g,"").replace(",","."));const st=10**-dec;const c=[v+st,v-st,v*10,v/10,v+10*st,v+2*st].filter(x=>x>0&&Math.abs(x-v)>1e-9);const n=pick(c);const t=n.toLocaleString("nl-NL",{minimumFractionDigits:Math.min(dec,6),maximumFractionDigits:6});return a.slice(0,m.index)+t+a.slice(m.index+s.length)}
-function uniq(gen,n,maxA){const out=[],seen=new Set();let k=0;while(out.length<n&&k<500){const s=gen();k++;if(seen.has(s.a)&&k<400)continue;if(maxA&&s.a.length>maxA&&k<400)continue;seen.add(s.a);out.push(s)}return out}
+function wrong(a){if(a==="ja")return"nee";if(a==="nee")return"ja";const re=/\d+(?:\.\d{3})*(?:,\d+)?/g;const ms=[...a.matchAll(re)];if(!ms.length)return a+"!";const m=ms[ms.length-1];const s=m[0],dec=(s.split(",")[1]||"").length,v=parseFloat(s.replace(/\./g,"").replace(",","."));const st=10**-dec;const c=[v+st,v-st,v*10,v/10,v+10*st,v+2*st].filter(x=>x>0&&Math.abs(x-v)>1e-9);const n=pick(c);const t=n.toLocaleString("nl-NL",{minimumFractionDigits:/€/.test(a)&&dec?2:0,maximumFractionDigits:/€/.test(a)?2:6});return a.slice(0,m.index)+t+a.slice(m.index+s.length)}
+function uniq(gen,n,maxA){const out=[],seen=new Set(),qs=new Set();let k=0;while(out.length<n&&k<900){const s=gen();k++;if(qs.has(s.q)&&k<860)continue;if(seen.has(s.a)&&k<400)continue;if(maxA&&s.a.length>maxA&&k<400)continue;seen.add(s.a);qs.add(s.q);out.push(s)}return out}
 
 // runner
 let RS=[],ri=0,rev=false,tick=null,aLeft=0,aDur=0,paused=false,curAuto=null;
@@ -1452,15 +1470,26 @@ function build(w,l,deel=0){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||
   if(i===N-1)S.push({k:K,herh:1,html:()=>""});
   if(i===N-1)S.push({k:K+" · uitslag",stop:1,eind:1,html:()=>""});
   });
- }const[c,x]=deel===1?[""]:act.split(":"),KA=`${K} · ${wvName(act)}`;
- if(c==="soz"){S.push({k:KA,html:()=>rules("Staan of zitten",["Er komt een som met antwoord in beeld.","Klopt de som? Ga staan.","Klopt de som niet? Blijf zitten."])});const ss=uniq(gen,6);const w2=new Set([0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,3));ss.forEach((s,i)=>{const f=w2.has(i)?(fouten(s)[0]||wrong(s.a)):null;S.push({k:`${KA} · ${i+1} van 6`,rev:1,html:r=>big(vol({q:s.q,a:f||s.a},false))+(r?`<p class="sub ${f?"red":"okT"}" style="font-size:clamp(24px,4vw,44px)">${f?"\u2718 Niet waar: "+D(s.a):"\u2714 Waar: staan!"}</p>`:"")})})}
- if(c==="vh"){S.push({k:KA,html:()=>rules("Vier hoeken",["Elke hoek van het lokaal is een antwoord: A, B, C of D.","Reken de som uit in je hoofd.","Op mijn teken loop je naar de goede hoek."])});uniq(gen,4).forEach((s,i)=>{const o=[s.a];for(const wv of fouten(s)){if(o.length>=4)break;if(!o.includes(wv))o.push(wv)}let k=0;while(o.length<4&&k<80){const wv=wrong(s.a);if(!o.includes(wv))o.push(wv);k++}while(o.length<4)o.push(o[0]+"0");o.sort(()=>Math.random()-.5);S.push({k:`${KA} · vraag ${i+1} van 4`,rev:1,html:r=>big(zonder(s))+`<div class="aGrid" style="--c:2">${o.map((v,j)=>`<div class="aCard ${r&&v===s.a?"ok":""} ${r&&v!==s.a?"dim":""}"><b class="aL">${"ABCD"[j]}</b> ${D(v)}${r&&v===s.a?' <span aria-hidden="true">\u2714</span>':""}</div>`).join("")}</div>`})})}
- if(c==="bingo"){const ss=uniq(gen,12,9);S.push({k:KA,html:()=>rules("Bingo",["Teken een rooster van 3 bij 3 op je wisbordje.","Kies 9 van deze 12 antwoorden en zet ze in je rooster.","Zie je de som? Kruis het antwoord aan. Drie op een rij is bingo!"])+grid([...ss].sort((p,q)=>p.a.localeCompare(q.a,"nl",{numeric:true})),s=>`<b>${D(s.a)}</b>`,6)});ss.forEach((s,i)=>S.push({k:`${KA} · som ${i+1} van 12`,dur:12,html:()=>big(zonder(s))}));S.push({k:`${KA} · antwoorden`,html:()=>grid(ss,(s,i)=>`${i+1}. ${vol(s)}`,2)})}
- if(c==="zdf"){[0,1,2].forEach(r=>{const ss=uniq(gen,3),f=(r+rnd(0,2))%3,fa=(fouten(ss[f])[0]||wrong(ss[f].a));S.push({k:`${KA} · ronde ${r+1} van 3`,rev:1,html:rv=>`<p class="sub">Eén som is fout. Schrijf het nummer en het goede antwoord op.</p>`+grid(ss,(s,i)=>`<b class="aL">${i+1}</b> ${vol({q:s.q,a:i===f?fa:s.a},false)}${rv?`<div class="${i===f?"red":"okT"}">${i===f?"\u2718 Fout. Goed is: "+D(s.a):"\u2714 Klopt"}</div>`:""}`,1)})})}
+ }const nu=(k,t,html,d=3)=>({k,dur:d,html:()=>`<p class="cue">${t}</p>`+html()});
+ // korte bordjesronde: denken en schrijven, bordjes omhoog, antwoord
+ const bordjes=n=>{const ss=uniq(gen,n);S.push({k:KA+" · bordjesronde",html:()=>rules("Nu met sommen",["Er komen nog "+n+" sommen.","Iedereen schrijft het antwoord op.","Balk leeg? Alle bordjes tegelijk omhoog."])});
+  ss.forEach((q,i)=>{const k=`${KA} · som ${i+1} van ${n}`;S.push({k,tempo:1,dur:FLITS,html:()=>big(zonder(q))},nu(k,"Bordjes omhoog!",()=>big(zonder(q))),{k,html:()=>`<div class="pop">${big(vol(q))}</div>`})})};
+ const[c,x]=deel===1?[""]:act.split(":"),KA=`${K} · ${wvName(act)}`;
+ if(c==="soz"){const N2=12;S.push({k:KA,html:()=>rules("Staan of zitten",["Er komt een som met een antwoord. Reken zelf na en schrijf het goede antwoord op.","Balk leeg? Klopt de som: ga staan. Klopt hij niet: blijf zitten.","Laat je bordje zien. Zo ziet iedereen dat je zelf gerekend hebt."])});
+  const ss=uniq(gen,N2),w2=new Set([...Array(N2).keys()].sort(()=>Math.random()-.5).slice(0,N2/2));ss.forEach((s,i)=>{const f=w2.has(i)?(fouten(s)[0]||wrong(s.a)):null,k=`${KA} · ${i+1} van ${N2}`,h=()=>big(vol({q:s.q,a:f||s.a},false));
+   S.push({k,tempo:1,dur:FLITS,html:h},nu(k,"Staan of zitten!",h),{k,html:()=>h()+`<p class="sub ${f?"red":"okT"}" style="font-size:clamp(24px,4vw,44px)">${f?"\u2718 Klopt niet. Het is "+D(s.a):"\u2714 Klopt: staan!"}</p>`})})}
+ if(c==="vh"){const N2=8;S.push({k:KA,html:()=>rules("Vier hoeken",["Elke hoek van het lokaal is een letter: A, B, C of D.","Reken de som uit en schrijf de letter op je wisbordje. Nog niet lopen!","Balk leeg? Loop met je bordje naar jouw hoek."])});
+  uniq(gen,N2).forEach((s,i)=>{const o=[s.a];for(const wv of fouten(s)){if(o.length>=4)break;if(!o.includes(wv))o.push(wv)}let k=0;while(o.length<4&&k<80){const wv=wrong(s.a);if(!o.includes(wv))o.push(wv);k++}while(o.length<4)o.push(o[o.length-1]+"0");o.sort(()=>Math.random()-.5);
+   const h=r=>big(zonder(s))+`<div class="aGrid" style="--c:2">${o.map((v,j)=>`<div class="aCard ${r&&v===s.a?"ok":""} ${r&&v!==s.a?"dim":""}"><b class="aL">${"ABCD"[j]}</b> ${D(v)}${r&&v===s.a?' <span aria-hidden="true">\u2714</span>':""}</div>`).join("")}</div>`,kk=`${KA} · som ${i+1} van ${N2}`;
+   S.push({k:kk,tempo:1,dur:FLITS,html:()=>h(false)},nu(kk,"Loop naar je hoek!",()=>h(false),7),{k:kk,html:()=>h(true)})})}
+ if(c==="bingo"){const ss=uniq(gen,12,9);S.push({k:KA,html:()=>rules("Bingo",["Teken een rooster van 3 bij 3 op je wisbordje.","Kies 9 van deze 12 antwoorden en zet ze in je rooster.","Zie je de som? Kruis het antwoord aan. Drie op een rij is bingo!"])+grid([...ss].sort((p,q)=>p.a.localeCompare(q.a,"nl",{numeric:true})),s=>`<b>${D(s.a)}</b>`,6)});ss.forEach((s,i)=>{const k=`${KA} · som ${i+1} van 12`;S.push({k,dur:TEMPO+2,html:()=>big(zonder(s))+`<p class="sub">Reken uit. Staat het antwoord in je rooster? Streep het door.</p>`},{k,dur:4,html:()=>`<div class="pop">${big(vol(s))}</div>`})});S.push({k:`${KA} · antwoorden`,html:()=>grid(ss,(s,i)=>`${i+1}. ${vol(s)}`,2)})}
+ if(c==="zdf"){const N2=6;S.push({k:KA,html:()=>rules("Zoek de fout",["Er staan drie sommen op het bord. Eén is fout.","Reken ze alle drie na. Schrijf het nummer van de foute som en het goede antwoord op.","Balk leeg? Alle bordjes tegelijk omhoog."])});
+  for(let r=0;r<N2;r++){const ss=uniq(gen,3),f=rnd(0,2),fa=(fouten(ss[f])[0]||wrong(ss[f].a)),k=`${KA} · ronde ${r+1} van ${N2}`,h=rv=>grid(ss,(s,i)=>`<b class="aL">${i+1}</b> ${vol({q:s.q,a:i===f?fa:s.a},false)}${rv?`<div class="${i===f?"red":"okT"}">${i===f?"\u2718 Fout. Goed is: "+D(s.a):"\u2714 Klopt"}</div>`:""}`,1);
+   S.push({k,dur:TEMPO*2+4,html:()=>h(false)},nu(k,"Bordjes omhoog!",()=>h(false)),{k,html:()=>h(true)})}}
  if(c==="duo"){const ss=uniq(gen,12);const g12=a=>grid(ss,s=>a?vol(s):zonder(s),3);S.push({k:KA,html:()=>rules("Flitsduo",["Werk in tweetallen. Wijs samen een som aan.","Schrijf allebei het antwoord op en laat het tegelijk zien.","Hetzelfde? Volgende som. Verschillend? Reken samen na."])});S.push({k:`${KA} · ronde 1`,dur:60,html:()=>g12(false)});S.push({k:KA,html:()=>big("Nog een keer!","red")+`<p class="sub">Nu van achter naar voren. Hoeveel sommen halen jullie?</p>`});S.push({k:`${KA} · ronde 2`,dur:60,html:()=>g12(false)});S.push({k:`${KA} · antwoorden`,html:()=>g12(true)})}
  if(c==="dictee"){const ss=uniq(gen,10);S.push({k:KA,html:()=>rules("Sommendictee",["Zet de nummers 1 t/m 10 onder elkaar.","Schrijf alleen het antwoord op.","Weet je er één niet? Zet een streepje en ga door."])});ss.forEach((s,i)=>S.push({k:`${KA} · som ${i+1} van 10`,dur:10,html:()=>big(zonder(s))}));S.push({k:`${KA} · antwoorden`,html:()=>grid(ss,(s,i)=>`${i+1}. ${vol(s)}`,2)})}
- if(c==="verzin"){S.push({k:KA,dur:60,stop:1,html:()=>`<p class="sub">Bedenk zoveel mogelijk sommen. Schrijf ze op je wisbordje.</p>`+big(x==="360"?"Door welke getallen is 360 deelbaar?":`Het antwoord is ${D(x)}`)});S.push({k:`${KA} · voorbeelden`,html:()=>grid(VERZIN[x],s=>`<b>${D(s)}</b>`,3)})}
- if(c==="vkng"){const it=VK[x].map((v,i)=>v).sort(()=>Math.random()-.5);if(it.every((v,i)=>!i||v[1]>it[i-1][1]))it.reverse();const L5="ABCDE";S.push({k:KA,rev:1,html:r=>`<p class="sub">Zet de letters op volgorde op je wisbordje, van klein naar groot.</p>`+(r?grid(it.map((v,i)=>[v,L5[i]]).sort((p,q)=>p[0][1]-q[0][1]),([v,l])=>`<b class="aL">${l}</b> <b>${D(v[0])}</b><div class="okT">= ${D(v[2])}</div>`,5):grid(it,(v,i)=>`<b class="aL">${L5[i]}</b> <b>${D(v[0])}</b>`,5))})}
+ if(c==="verzin"){S.push({k:KA,dur:60,stop:1,html:()=>`<p class="sub">Bedenk zoveel mogelijk sommen. Schrijf ze op je wisbordje.</p>`+big(x==="360"?"Door welke getallen is 360 deelbaar?":`Het antwoord is ${D(x)}`)});S.push({k:`${KA} · voorbeelden`,html:()=>grid(VERZIN[x],s=>`<b>${D(s)}</b>`,3)});bordjes(8)}
+ if(c==="vkng"){const it=VK[x].map((v,i)=>v).sort(()=>Math.random()-.5);if(it.every((v,i)=>!i||v[1]>it[i-1][1]))it.reverse();const L5="ABCDE";S.push({k:KA,html:()=>rules("Van klein naar groot",["Er komen vijf kaarten met een letter op het bord.","Zet de letters op volgorde op je wisbordje, van klein naar groot.","Klaar? Vergelijk met je buur."])});S.push({k:KA+" · kaarten",rev:1,html:r=>`<p class="sub">Zet de letters op volgorde op je wisbordje, van klein naar groot.</p>`+(r?grid(it.map((v,i)=>[v,L5[i]]).sort((p,q)=>p[0][1]-q[0][1]),([v,l])=>`<b class="aL">${l}</b> <b>${D(v[0])}</b><div class="okT">= ${D(v[2])}</div>`,5):grid(it,(v,i)=>`<b class="aL">${L5[i]}</b> <b>${D(v[0])}</b>`,5))});bordjes(8)}
  if(c==="toets"){const ss=uniq(gen,20);S.push({k:KA,html:()=>rules("Tempotoets: 20 sommen in 2 min",["Zet de nummers 1 t/m 20 onder elkaar.","Schrijf alleen de antwoorden op.","Weet je er één niet? Sla hem over."])});S.push({k:KA,dur:120,html:()=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> ${zonder(s)}`,4)});S.push({k:KA,html:()=>big("Stop! Pen neer.","red")+`<p class="sub">Pak een andere kleur. We kijken samen na.</p>`});S.push({k:`${KA} · antwoorden`,html:()=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> ${vol(s)}`,4)})}
  if(deel===1)return S;
  S.push({k:K,slot:1,html:()=>`<h2 class="aH">Klaar!</h2><div class="row center"><button class="go xl" id="arVolg">${flow===2?"Les klaar ✓":"Terug"}</button></div>`,after:()=>{$("arVolg").onclick=()=>volgendeStap();if(flow===2)volgendeStap()}});
@@ -1531,10 +1560,10 @@ function datumCheck(){const el=$("dCheck");if(!el)return;
  if(w<1){el.hidden=true;return}
  const[b,n]=dagBL();
  el.innerHTML=`<p>Je stond op <b>blok ${b} · les ${n}</b>, laatst gebruikt op ${esc(datumTekst(laatst))}. Vandaag is ${esc(datumTekst(nu))}.<br>Sta je nog op deze les?</p>
-  <div class="row"><button class="go" id="dcJa">Ja, deze les</button><button id="dcNext">Nee, ${w===1?"de volgende les":"\u2192 "+w+" lessen verder"}</button></div>`;
+  <div class="row"><button class="go" id="dcJa">Ja, deze les</button><button id="dcNext">Nee, ${w===1||w>5?"de volgende les":"\u2192 "+w+" lessen verder"}</button></div>`;
  el.hidden=false;
  $("dcJa").onclick=()=>{datumOk=true;store.set("rs-datum",nu);renderDay()};
- $("dcNext").onclick=()=>{datumOk=true;zetDag(stap(dag,w))}}
+ $("dcNext").onclick=()=>{datumOk=true;zetDag(stap(dag,w>5?1:w))}}
 // het doel past altijd op één regel: kleiner maken tot het past
 function passDoel(){}
 addEventListener("resize",()=>{try{passDoel()}catch(e){}});
@@ -2045,7 +2074,7 @@ const _renderDay=renderDay;renderDay=function(){_renderDay();const[b,n]=dagBL(),
 
 function stil(){parts.length=0;try{cx.clearRect(0,0,cv.width,cv.height)}catch(e){}}
 const _rs3=runStep;runStep=function(){_rs3();const st=RS[ri];if(!st)return;const h_=$("arStage").innerHTML;
- if(h_.includes('class="cue"')){stil();sfx("gong");say("Bordjes omhoog!")}
+ if(h_.includes('class="cue"')){stil();sfx("gong");say((h_.match(/class="cue">([^<]*)/)||[])[1]||"Bordjes omhoog!")}
  else if(st.dur&&st.dur!==5)stil()};
 const _rd3=renderDay;renderDay=function(){_rd3();const[b,n]=dagBL();const oud=document.querySelector(".toetsBan");if(oud)oud.remove();
  if(toetsLes(n)){const k=sleutel(b,n),m=MT[k];
@@ -3362,6 +3391,17 @@ body.playing .stage .hpGrid{gap:16px!important}
 
 @media(min-width:1000px){body.playing .stage>.row.center:last-of-type{margin-bottom:clamp(8px,1.6vh,18px)!important}}
 @media(max-width:999px){body.playing .gHead{gap:12px!important}body.playing .gHead>button,body.playing .gHead summary{padding:8px 13px!important;font-size:14.5px!important}}
+
+/* antwoordkaarten in de werkvormen */
+.aGrid{gap:18px!important}
+body.autoOn .aCard{background:#fff!important;border:1px solid var(--rand)!important;border-radius:22px!important;color:var(--ink)!important;box-shadow:var(--diep);padding:clamp(12px,2.2vh,26px) clamp(16px,1.6vw,34px)!important;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+body.autoOn .aGrid[style*="--c:1"] .aCard,body.autoOn .aGrid[style*="--c:2"] .aCard:has(.aL),body.autoOn .aGrid[style*="--c:5"] .aCard{font-size:clamp(22px,2.7vw,50px)!important;font-weight:700}
+body.autoOn .aGrid[style*="--c:1"]{max-width:1100px;margin-left:auto;margin-right:auto;width:100%}
+body.autoOn .aCard .aL{width:1.6em!important;height:1.6em!important;font-size:.62em!important;margin:0!important;flex:none;display:grid;place-items:center}
+body.autoOn .aCard.ok{background:#eef3e4!important;border:3px solid var(--grn)!important;color:#33481a!important}body.autoOn .aCard.dim{opacity:.45}
+body.autoOn .aCard>div{margin-left:auto;font-size:.72em}
+body.autoOn .aCard .okT,body.autoOn .okT{color:var(--grn)!important}body.autoOn .aCard div.red,body.autoOn p.sub.red{color:var(--red)!important;font-weight:700}
+.tbar.bijna i,.laatst .tbar i{background:var(--blue)!important}
 </style>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
