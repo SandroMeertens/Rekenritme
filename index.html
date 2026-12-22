@@ -740,7 +740,8 @@ function setMode(m){stopRun();{const t=$("nToday");if(t)t.setAttribute("aria-cur
 $("mHome").onclick=()=>setMode("home");$("nToday").onclick=()=>setMode("home");$("nKies").onclick=()=>{lastMode="alle";setMode("alle")};$("mTiles").onclick=()=>{lastMode="tiles";setMode("tiles")};
 const meerDicht=()=>{$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);document.body.classList.remove("meerOpen")};
 $("nSet").onclick=()=>{const o=$("setPanel").hidden;$("setPanel").hidden=!o;$("nSet").setAttribute("aria-expanded",o);document.body.classList.toggle("meerOpen",o)};
-document.addEventListener("click",e=>{if(!$("setPanel").hidden&&!e.target.closest(".nav"))meerDicht();const o=$("gOpt");if(o.open&&!e.target.closest("#gOpt"))o.open=false});
+document.addEventListener("click",e=>{if(!$("setPanel").hidden&&!e.target.closest(".nav")){meerDicht();e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener("click",e=>{const o=$("gOpt");if(o.open&&!e.target.closest("#gOpt"))o.open=false});
 $("mLes").onclick=()=>setMode("les");$("mAlle").onclick=()=>setMode("alle");$("mAuto").onclick=()=>setMode("auto");$("gBack").onclick=()=>setMode(lastMode);
 let lastMode="home";for(const id of["mHome","mLes","mAlle","mAuto"])$(id).addEventListener("click",()=>{lastMode={mHome:"home",mLes:"les",mAlle:"alle",mAuto:"auto"}[id]});
 document.querySelector(".top").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;if(c.dataset.fb){const k=c.dataset.fb,f=FB[k],u2=$("uitleg");u2.innerHTML=`<h3>${esc(f[0])}</h3><p>${esc(f[2])}</p><p><b>Nodig:</b> ${esc(f[1])}</p>`;u2.className="uitleg open";if(k==="auto"&&cur){const[aw2,al2]=autoVoorLes(cur[0],parseInt(cur[1]));autoSel(aw2,al2[0]);lastMode="les";flow=0;startAuto()}return}const n=c.dataset.n,r=C[n];if(!r)return;const u=$("uitleg");u.innerHTML=`<h3>${esc(n)}</h3><p>${esc(r[3])}</p><p><b>Nodig:</b> ${esc(r[2])} · <b>Inzet:</b> ${esc(r[1])}${r[5]?` · <b>Boek:</b> p. ${r[5]}`:""}</p>${r[4]?`<p><b>Staat klaar op het digibord hieronder.</b></p>`:""}`;u.className="uitleg open";if(r[4]){flow=0;setHead(n,r[3]);open(r[4])}});
@@ -3331,6 +3332,36 @@ body.playing{background:#faf5ec!important}
 .top .mtext{max-width:46em;line-height:1.55}
 #uitBody .go,#weekBody .go,#kaartBody .go,#weekBody .row button,#kaartBody .row button{min-height:52px;padding:0 24px!important;font-size:17px!important;border-radius:16px!important}
 #modeKop{margin:22px 0 16px!important}
+
+/* ===== ruimte tussen de knoppen, zodat je op het bord niet misgrijpt ===== */
+body.playing .stage .row{gap:16px!important}
+body.playing .stage .hpGrid{gap:16px!important}
+.klaarO .row,.podIn .row,.regKaart .row{gap:18px!important}
+@media(min-width:1000px){
+ body.playing .stage>.row.center:last-of-type,body.playing .stage .row.center{gap:28px!important}
+ body.playing .stage .row.center>#qGoed,body.playing .stage .row.center>#arGoed{margin-right:12px}
+ #p-auto .row.center>#arPause{left:190px!important}
+ body.playing .gHead{gap:20px!important}
+ body.playing .stage .hpGrid,body.playing .stage .mcGrid{gap:22px!important}
+ body.playing .stage .row.center>button:not(.go):not(.oGoed):not(.oFout){padding:0 26px!important}
+ body.playing .rInvoer{gap:20px!important}
+}
+@media(max-width:999px){body.playing .stage .row.center{row-gap:16px!important}body.playing .gHead{gap:14px!important}.rInvoer{gap:14px!important}
+ body.playing .stage .hpGrid{gap:14px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}body.playing .stage .hpGrid .flap{min-width:0!important;width:100%!important}}
+
+@media(min-width:1000px) and (max-height:820px){body.playing .stage:not([hidden]){padding-bottom:26px!important}}
+#rSvg{overflow:visible}
+@media(max-width:999px){
+ body.playing .nav{display:none!important}body.playing .top{display:none!important}body.playing #gRule{display:none!important}body.playing.autoOn #gRule{display:block!important}
+ body.playing .gHead{padding-top:14px!important}body.playing #gIcon{display:none!important}
+ body.playing .gHead h2{order:8;flex:1 1 100%;font-size:24px!important}
+ body.playing .stage .row.center{margin-top:26px!important}
+ .rInvoer{flex-wrap:wrap}.rInvoer input{flex:1 1 100%!important;width:100%!important}.rInvoer .go{flex:1}
+ .fig{padding:0 14px}
+}
+
+@media(min-width:1000px){body.playing .stage>.row.center:last-of-type{margin-bottom:clamp(8px,1.6vh,18px)!important}}
+@media(max-width:999px){body.playing .gHead{gap:12px!important}body.playing .gHead>button,body.playing .gHead summary{padding:8px 13px!important;font-size:14.5px!important}}
 </style>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
