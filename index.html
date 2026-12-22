@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rekenritme groep 8</title>
 <meta name="description" content="Elke dag een kwartier automatiseren met de hele klas: eerst flitsen, dan één spel met dezelfde sommen. Voor groep 8.">
-<meta name="theme-color" content="#121a33">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" sizes="192x192" href="icoon-192.png">
 <link rel="apple-touch-icon" href="icoon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -271,7 +271,7 @@ p.bonus{display:table}
       <div class="muur" id="muur"></div>
             <div class="dayFoot"><button class="terugKn" id="mDone">Terug naar vandaag</button></div>
     </div>
-    <p class="modeKop" id="modeKop" hidden>Zelf kiezen</p><div class="mode" id="modeBar" hidden><button id="mLes" hidden aria-pressed="false">Spellen per les</button><button id="mAuto" aria-pressed="false">Alleen flitsen</button><button id="mAlle" aria-pressed="false">Alle spellen</button><button id="mTiles" hidden aria-pressed="false">Digibordspellen</button></div>
+    <p class="modeKop" id="modeKop" hidden>Zelf kiezen</p><div class="mode" id="modeBar" hidden><button id="mLes" hidden aria-pressed="false">Spellen per les</button><button id="mAuto" aria-pressed="false">Flitsen per les</button><button id="mAlle" aria-pressed="false">Alle spellen</button><button id="mTiles" hidden aria-pressed="false">Digibordspellen</button></div>
     <div id="vTiles" hidden><div class="tiles" id="hTiles"></div></div>
     <div id="vLes" hidden>
       <div class="pick">
@@ -294,9 +294,9 @@ p.bonus{display:table}
     <div id="vAlle" hidden>
       <div class="pick">
         <label for="fOnd">Onderwerp</label><select id="fOnd"><option value="">Alles</option><option>Breuken</option><option>Kommagetallen</option><option>Breuken, kommagetallen, procenten</option><option>Hoofdrekenen en schatten</option></select>
-        <label for="fInz">Inzet</label><select id="fInz"><option value="">Alles</option><option>Les</option><option>Automatiseren</option><option>Zelfstandig</option></select>
-        <label for="fDig">Digibord</label><select id="fDig"><option value="">Alles</option><option value="1" selected>Alleen speelbaar op digibord</option></select>
-        <label for="fZoek">Zoeken</label><input type="search" id="fZoek" placeholder="naam of materiaal…" autocomplete="off">
+        <label for="fInz" hidden>Inzet</label><select id="fInz" hidden><option value="">Alles</option><option>Les</option><option>Automatiseren</option><option>Zelfstandig</option></select>
+        <label for="fDig" hidden>Digibord</label><select id="fDig" hidden><option value="">Alles</option><option value="1" selected>Alleen speelbaar op digibord</option></select>
+        <label for="fZoek">Zoeken</label><input type="search" id="fZoek" placeholder="naam van het spel…" autocomplete="off">
       </div>
       <div class="alle" id="cAlle"></div>
     </div>
@@ -380,7 +380,7 @@ body.scoreOn main{padding-bottom:120px}
 @media(max-width:700px){.aGrid{grid-template-columns:repeat(min(var(--c),2),minmax(0,1fr))}}
 </style>
 <main class="wrap">
-  <div class="gHead"><button class="ghost" id="gBack">← Vandaag</button><span class="gIcon" id="gIcon" aria-hidden="true"></span><h2 id="gTitle"></h2><button class="go" id="gNext" hidden></button><button class="ghost" id="gReg" hidden>Spelregels</button><details class="gOpt" id="gOpt"><summary>Opties</summary><div class="gOptM"><button id="gBeurt">Wie legt het uit?</button><button id="gSet">Instellingen van dit spel</button><button class="gSnd" id="gSnd" aria-label="Geluid aan of uit"></button></div></details><span id="beurtNaam"></span></div><p id="gRule"></p><div class="regels" id="gRegels" hidden></div>
+  <div class="gHead"><button class="ghost" id="gBack">← Vandaag</button><div class="stap" id="stap" role="group" aria-label="Stappen van de les" hidden><button id="stap1"><b>1</b>Flitsen</button><button id="stap2"><b>2</b><span id="stap2n"></span></button></div><span class="gIcon" id="gIcon" aria-hidden="true"></span><h2 id="gTitle"></h2><button class="go" id="gNext" hidden></button><button class="ghost" id="gReg" hidden>Spelregels</button><details class="gOpt" id="gOpt"><summary>Opties</summary><div class="gOptM"><button id="gBeurt">Wie legt het uit?</button><button id="gSet">Instellingen van dit spel</button><button class="gSnd" id="gSnd" aria-label="Geluid aan of uit"></button></div></details><span id="beurtNaam"></span></div><p id="gRule"></p><div class="regels" id="gRegels" hidden></div>
   <p class="keys keysOnder"><kbd>spatie</kbd> volgende · <kbd>←</kbd> terug · <kbd>F</kbd> volledig scherm · <kbd>Esc</kbd> stoppen</p></div>
   <div class="tabs" role="tablist" id="tabs">
     <button role="tab" data-t="tel" aria-selected="true">Doortellen</button>
@@ -717,7 +717,7 @@ const frm=(n,d)=>{[n,d]=simp(n,d);if(d===1)return String(n);if(n>d){const w=Math
 const blokken=[...new Set(L.map(x=>x[0]))];
 $("blok").innerHTML=blokken.map(b=>`<option value="${b}">Blok ${b}</option>`).join("");
 let cur=null;
-function chip(n,vandaag){const r=C[n];if(!r)return"";const gs=!vandaag&&GESP.has(n);return `<button class="chip${r[4]?" play":""} metIc${vandaag?" nu":""}${gs?" gesp":""}" data-n="${esc(n)}"${r[4]?' title="Start meteen op het digibord"':""}><span class="chipIc">${spelIcoon(n)}</span>${vandaag?`<em class="nuLab">deze les</em>`:gs?`<em class="gespLab">✓ deze week gespeeld</em>`:""}${esc(n)}<small>${esc(r[2])}${r[5]?` · p. ${r[5]}`:""}</small></button>`}
+function chip(n,vandaag){const r=C[n];if(!r)return"";const gs=!vandaag&&GESP.has(n);return `<button class="chip${r[4]?" play":""} metIc${vandaag?" nu":""}${gs?" gesp":""}" data-n="${esc(n)}"${r[4]?' title="Start meteen op het digibord"':""}><span class="chipIc">${spelIcoon(n)}</span>${vandaag?`<em class="nuLab">deze les</em>`:gs?`<em class="gespLab">✓ deze week gespeeld</em>`:""}${esc(n)}<small>${r[5]?`Spellenboek blz. ${r[5]}`:"Eigen spel"}</small></button>`}
 const FB={les:["Verzin de som","Wisbordje · elk doel","Zet het doel van de les op het bord. In tweetallen zoveel mogelijk sommen bedenken die erbij passen; de mooiste gaan klassikaal op het bord en worden samen opgelost."],zelf:["Zoek de fout","Wisbordje · elk doel","Schrijf drie sommen bij het doel op, waarvan er precies één fout is. Ruil met een maatje: wie vindt de fout en verbetert hem?"],auto:["Flitsronde van deze lesweek","Digibord · bordjes omhoog","Acht sommen bij het automatiseerdoel van deze lesweek, met bordjes omhoog. Tik om te starten."]};
 function fbChip(k){const f=FB[k];return `<button class="chip fb" data-fb="${k}"><em>Eigen variant</em>${esc(f[0])}<small>${esc(f[1])}</small></button>`}
 function chips(list,el,k){el.innerHTML=list.length?list.map(chip).join(""):(k?fbChip(k):`<p class="leeg">Geen passend spel.</p>`)}
@@ -735,7 +735,9 @@ for(const id of["fOnd","fInz","fDig"])$(id).onchange=alle;
 if($("fZoek")){$("fZoek").oninput=alle;$("fZoek").onsearch=alle};
 function setMode(m){stopRun();{const t=$("nToday");if(t)t.setAttribute("aria-current",m==="home"?"page":"false")}document.body.classList.remove("playing");document.body.classList.remove("autoOn");document.body.classList.remove("uitLes");{const g=$("gRegels");if(g)g.hidden=true}$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);for(const[b,v,k]of[["mHome","vHome","home"],["mLes","vLes","les"],["mAuto","vAuto","auto"],["mAlle","vAlle","alle"],["mTiles","vTiles","tiles"],["nMuur","vMuur","muur"],["nScores","vScores","scores"],["nUit","vUitleg","uitleg"],["nKaart","vKaarten","kaarten"],["nWeek","vWeek","week"]]){if(k!=="home")$(b).setAttribute("aria-pressed",m===k);$(v).hidden=m!==k}$("modeBar").hidden=m!=="les"&&m!=="auto"&&m!=="alle"&&m!=="tiles";$("modeKop").hidden=$("modeBar").hidden;$("nKies").setAttribute("aria-pressed",m!=="home");$("legend").hidden=m!=="les"&&m!=="alle";if(m==="home")renderDay();$("uitleg").className="uitleg";if(m==="alle"){cur=null;alle()}if(m==="les")show();window.scrollTo(0,0)}
 $("mHome").onclick=()=>setMode("home");$("nToday").onclick=()=>setMode("home");$("nKies").onclick=()=>{lastMode="alle";setMode("alle")};$("mTiles").onclick=()=>{lastMode="tiles";setMode("tiles")};
-$("nSet").onclick=()=>{const o=$("setPanel").hidden;$("setPanel").hidden=!o;$("nSet").setAttribute("aria-expanded",o)};
+const meerDicht=()=>{$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);document.body.classList.remove("meerOpen")};
+$("nSet").onclick=()=>{const o=$("setPanel").hidden;$("setPanel").hidden=!o;$("nSet").setAttribute("aria-expanded",o);document.body.classList.toggle("meerOpen",o)};
+document.addEventListener("click",e=>{if(!$("setPanel").hidden&&!e.target.closest(".nav"))meerDicht();const o=$("gOpt");if(o.open&&!e.target.closest("#gOpt"))o.open=false});
 $("mLes").onclick=()=>setMode("les");$("mAlle").onclick=()=>setMode("alle");$("mAuto").onclick=()=>setMode("auto");$("gBack").onclick=()=>setMode(lastMode);
 let lastMode="home";for(const id of["mHome","mLes","mAlle","mAuto"])$(id).addEventListener("click",()=>{lastMode={mHome:"home",mLes:"les",mAlle:"alle",mAuto:"auto"}[id]});
 document.querySelector(".top").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;if(c.dataset.fb){const k=c.dataset.fb,f=FB[k],u2=$("uitleg");u2.innerHTML=`<h3>${esc(f[0])}</h3><p>${esc(f[2])}</p><p><b>Nodig:</b> ${esc(f[1])}</p>`;u2.className="uitleg open";if(k==="auto"&&cur){const[aw2,al2]=autoVoorLes(cur[0],parseInt(cur[1]));autoSel(aw2,al2[0]);lastMode="les";flow=0;startAuto()}return}const n=c.dataset.n,r=C[n];if(!r)return;const u=$("uitleg");u.innerHTML=`<h3>${esc(n)}</h3><p>${esc(r[3])}</p><p><b>Nodig:</b> ${esc(r[2])} · <b>Inzet:</b> ${esc(r[1])}${r[5]?` · <b>Boek:</b> p. ${r[5]}`:""}</p>${r[4]?`<p><b>Staat klaar op het digibord hieronder.</b></p>`:""}`;u.className="uitleg open";if(r[4]){flow=0;setHead(n,r[3]);open(r[4])}});
@@ -784,7 +786,10 @@ const spelIcoon=n=>{const k=SPELVAN[n]||(C[n]&&/breuk/i.test(C[n][0])?"strook":"
 function binnen(){const st=document.querySelector(".stage:not([hidden])");if(!st)return;st.classList.remove("binnen");void st.offsetWidth;st.classList.add("binnen")}
 function rondeKlaar(sc,nieuw,rec){const o=document.createElement("div");o.className="klaarO";o.innerHTML=`<div class="klaarK"><span class="klaarIc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z"/></svg></span><b>Ronde klaar!</b><span>${sc==null?"10 sommen samen gedaan":`Klasscore <strong>${sc} van 10</strong>${nieuw?" · nieuw klasrecord!":` · record ${rec}`}`}</span></div>`;document.body.appendChild(o);const weg=()=>o.remove();o.onclick=weg;setTimeout(weg,3200)}
 function setHead(t,r){SPELNU=t;$("gTitle").textContent=t;{const ic=$("gIcon");if(ic){ic.innerHTML=C[t]?spelIcoon(t):"";ic.hidden=!C[t]}}setTimeout(binnen,0);$("gRule").textContent=(r||"").replace(/^./,c=>c.toUpperCase());headSet=true;toonRegels(t)}
-function nextBtn(){const g=$("gNext");g.hidden=typeof flow==="undefined"||flow!==2;g.textContent="Les klaar ✓"}
+function nextBtn(){const g=$("gNext"),les=typeof flow!=="undefined"&&(flow===1||flow===2);g.hidden=!les||flow!==2;g.textContent="Les klaar ✓";
+ $("gBack").textContent=lastMode==="alle"?"← Alle spellen":lastMode==="auto"?"← Kies een les":"← Vandaag";
+ $("stap").hidden=!les;document.body.classList.toggle("metStap",les);
+ if(les){$("stap2n").textContent=planVoor(...dagBL()).naam;$("stap1").setAttribute("aria-current",flow===1?"step":"false");$("stap2").setAttribute("aria-current",flow===2?"step":"false")}}
 function stopRun(){if(typeof tick!=="undefined"&&tick){clearInterval(tick);tick=null}}
 const TABS=["auto","tel","pat","raad","tafel","draai","quiz","strook","trek","bal","tijd","keuze","happer","kaartje","polder"];
 
@@ -1373,7 +1378,7 @@ function uniq(gen,n,maxA){const out=[],seen=new Set();let k=0;while(out.length<n
 let RS=[],ri=0,rev=false,tick=null,aLeft=0,aDur=0,paused=false,curAuto=null;
 const ar=$("arStage");
 function bar(on){$("arBar").style.visibility=on?"visible":"hidden"}
-function runStep(){clearInterval(tick);tick=null;rev=false;const st=RS[ri];if(!st)return;if(st.herh){const terug=st.klaar;herhaalFout(st);if(terug&&runStep.terug){ri--}else ri++;return runStep()}$("arFout").hidden=$("arGoed").hidden=!st.hit;$("arNext").hidden=!!st.hit;if(st.eind&&AUTOGAME){setTimeout(()=>arUitslag(()=>{if(ri<RS.length-1){ri++;runStep()}else volgendeStap()},ri<RS.length-1||flow!==1?"Verder":`Naar het spel: ${esc(planVoor(...dagBL()).naam)} ›`),300)}else if(st.eind){setTimeout(()=>{if(RS[ri]===st&&ri<RS.length-1){ri++;runStep()}},10)}$("arKick").textContent=st.k||"";ar.innerHTML=st.html(false);aDur=st.tempo?TEMPO:st.dur||0;aLeft=aDur;bar(!!aDur);$("arPause").hidden=!aDur;$("arNext").textContent=st.start?"Start":st.rev?"Antwoord":"Volgende";$("arPrev").hidden=!ri;if(st.slot)$("arNext").hidden=true;{const d=String(st.k||"").split(" · ").slice(2).join(" · ");$("gRule").textContent=DEEL===2?d:"Flitsen"+(d?" · "+d:"")}if(st.after)st.after();if(aDur){paused=false;$("arPause").textContent="Pauze";tick=setInterval(()=>{if(paused)return;aLeft-=.1;$("arFill").style.width=Math.max(0,aLeft/aDur*100)+"%";$("arSec").textContent=Math.ceil(Math.max(0,aLeft));if(aLeft<=0){clearInterval(tick);tick=null;if(st.stop){bar(false);$("arPause").hidden=true}else next()}},100);$("arFill").style.width="100%";$("arSec").textContent=aDur}}
+function runStep(){clearInterval(tick);tick=null;rev=false;const st=RS[ri];if(!st)return;if(st.herh){const terug=st.klaar;herhaalFout(st);if(terug&&runStep.terug){ri--}else ri++;return runStep()}$("arFout").hidden=$("arGoed").hidden=!st.hit;$("arNext").hidden=!!st.hit;if(st.eind&&AUTOGAME){setTimeout(()=>arUitslag(()=>{if(ri<RS.length-1){ri++;runStep()}else volgendeStap()},ri<RS.length-1||flow!==1?"Verder":`Naar het spel: ${esc(planVoor(...dagBL()).naam)} ›`),300)}else if(st.eind){setTimeout(()=>{if(RS[ri]===st&&ri<RS.length-1){ri++;runStep()}},10)}$("arKick").textContent=st.k||"";ar.innerHTML=st.html(false);aDur=st.tempo?TEMPO:st.dur||0;aLeft=aDur;bar(!!aDur);$("arPause").hidden=!aDur;$("arNext").textContent=st.start?"Start":st.rev?"Antwoord":"Volgende";$("arPrev").hidden=!ri;if(st.slot)$("arNext").hidden=true;{const d=String(st.k||"").split(" · ").slice(2).join(" · ");$("gRule").textContent=flow===1?d:flow===2?d.split(" · ").slice(1).join(" · "):DEEL===2?d:"Flitsen"+(d?" · "+d:"")}if(st.after)st.after();if(aDur){paused=false;$("arPause").textContent="Pauze";tick=setInterval(()=>{if(paused)return;aLeft-=.1;$("arFill").style.width=Math.max(0,aLeft/aDur*100)+"%";$("arSec").textContent=Math.ceil(Math.max(0,aLeft));if(aLeft<=0){clearInterval(tick);tick=null;if(st.stop){bar(false);$("arPause").hidden=true}else next()}},100);$("arFill").style.width="100%";$("arSec").textContent=aDur}}
 function next(){const st=RS[ri];if(st&&st.rev&&!rev){rev=true;clearInterval(tick);bar(false);ar.innerHTML=st.html(true);$("arNext").textContent="Volgende";return}if(ri<RS.length-1){ri++;runStep()}}
 $("arNext").onclick=next;$("arFout").onclick=()=>arOordeel(false);$("arGoed").onclick=()=>arOordeel(true);$("arPrev").onclick=()=>{if(ri>0){ri--;runStep.terug=1;runStep();runStep.terug=0}};
 $("arPause").onclick=()=>{paused=!paused;$("arPause").textContent=paused?"Verder":"Pauze";document.body.classList.toggle("paused",paused)};
@@ -1607,7 +1612,7 @@ $("nScore").onclick=()=>spelAan($("score").hidden);
 const _runStep2=runStep;runStep=function(){_runStep2();try{meetScore()}catch(e){}document.body.classList.toggle("paused",typeof paused!=="undefined"&&paused);const h=$("arStage").innerHTML;const m=h.includes('class="bonus"')||h.includes("duelCard")?2:1;if(m!==MULT){MULT=m;if(!$("score").hidden)scDraw()}};
 // toetsen 1-4
 // uitslag, level-up of ronde-klaar in beeld: toetsen en presenter bedienen dan alleen dat scherm
-addEventListener("keydown",e=>{const o=document.querySelector(".klaarO");if(!o||e.ctrlKey||e.metaKey||e.altKey)return;
+addEventListener("keydown",e=>{const o=document.querySelector(".klaarO");if(!o||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="Escape"){klaarWeg(o);e.preventDefault();e.stopImmediatePropagation();return}
  if([" ","Enter","ArrowRight","PageDown"].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;const b=o.querySelector("#uitVerder");b?b.click():o.click()}
  else if(e.key!=="Tab")e.stopImmediatePropagation()},true);
 document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA")return;if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -1921,13 +1926,14 @@ function primair(){const t=curTab();if(PAREN[t]){hoofdknop();const b=PAREN[t].sl
  if(t==="trek")return c("kNext");if(t==="bal")return c("bTijd");if(t==="tijd")return c("zGo");if(t==="raad")return $("rGok").focus()}
 document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA")return;if(e.ctrlKey||e.metaKey||e.altKey)return;
  const playing=document.body.classList.contains("playing"),k=e.key;
+ if(k==="Escape"){terugStap();e.preventDefault();return}
  if(k==="f"||k==="F"){$("nFull").click();e.preventDefault();return}
  if(!playing){if(k==="ArrowRight"&&!$("vHome").hidden){$("dNextL").click();e.preventDefault()}else if(k==="ArrowLeft"&&!$("vHome").hidden){$("dPrev").click();e.preventDefault()}return}
  if(k==="x"||k==="X"){const b=curTab()==="auto"?$("arFout"):curTab()==="quiz"?$("qFout"):null;if(b&&!b.hidden)b.click();e.preventDefault();return}
  if(k===" "||k==="ArrowRight"||k==="PageDown"||k==="Enter"){if(tg==="BUTTON"&&k==="Enter")return;primair();e.preventDefault()}
  else if(k==="ArrowLeft"||k==="PageUp"){if(curTab()==="auto")$("arPrev").click();e.preventDefault()}
  else if(k==="p"||k==="P"){if(curTab()==="auto")$("arPause").click()}
- else if(k==="Escape"){$("gBack").click()}});
+ });
 // ---------- spelshow: geluid
 let SND=store.get("rs-snd")!=="0",AC=null;
 function ac(){if(!SND)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
@@ -1949,7 +1955,7 @@ $("nSound").onclick=$("gSnd").onclick=()=>{SND=!SND;store.set("rs-snd",SND?"1":"
 // ---------- confetti
 const cv=$("fx")||document.body.appendChild(Object.assign(document.createElement("canvas"),{id:"fx"})),cx=cv.getContext("2d");let parts=[],fxOn=false;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}addEventListener("resize",()=>{fit();try{meetScore()}catch(e){}});fit();
-function confetti(n=80,x=.5,y=.35){if(RM)return;const C_=["#ffcf4a","#ff4766","#3ee0ff","#4be3a1","#ff5fa2","#ffffff"];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=(4+Math.random()*9)*devicePixelRatio;parts.push({x:x*cv.width,y:y*cv.height,vx:Math.cos(a)*s,vy:Math.sin(a)*s-7*devicePixelRatio,r:(4+Math.random()*6)*devicePixelRatio,c:C_[i%C_.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,l:90+Math.random()*50})}if(!fxOn){fxOn=true;requestAnimationFrame(loop)}}
+function confetti(n=80,x=.5,y=.35){if(RM)return;const C_=["#1f4ed8","#6f93f3","#b9caf3","#15803d","#7cc79a"];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=(4+Math.random()*9)*devicePixelRatio;parts.push({x:x*cv.width,y:y*cv.height,vx:Math.cos(a)*s,vy:Math.sin(a)*s-7*devicePixelRatio,r:(4+Math.random()*6)*devicePixelRatio,c:C_[i%C_.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,l:90+Math.random()*50})}if(!fxOn){fxOn=true;requestAnimationFrame(loop)}}
 function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0&&p.y<cv.height+40);for(const p of parts){p.vy+=.35*devicePixelRatio;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/30);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}if(parts.length)requestAnimationFrame(loop);else{fxOn=false;cx.clearRect(0,0,cv.width,cv.height)}}
 // ---------- presentator Pi
 let sayT=null;function say(m){}
@@ -2051,7 +2057,19 @@ function uitView(){$("uitBody").innerHTML=`<p class="mtext">Tien tot vijftien mi
  ${kaartLijst(BRIEF,"Zo werkt het")}
  ${kaartLijst(TEAMUIT,"Werken met teams")}
  ${kaartLijst(HELP,"Als er iets niet lukt")}`}
-$("nGroei").onclick=groeiView;
+$("nGroei").onclick=()=>{meerDicht();groeiView()};
+function klaarWeg(o){const uit=o.querySelector(".klaarK.uit");o.remove();if(uit&&document.body.classList.contains("playing"))$("gBack").click()}
+// één stap terug: eerst wat er bovenop ligt sluiten, dan pas het scherm verlaten
+function terugStap(){const kl=document.querySelector(".klaarO");if(kl){klaarWeg(kl);return true}
+ if(!pod.hidden){pod.hidden=true;return true}if($("gOpt").open){$("gOpt").open=false;return true}if(!$("setPanel").hidden){meerDicht();return true}
+ if(document.body.classList.contains("playing")){if(!$("gRegels").hidden){$("gRegels").hidden=true;return true}$("gBack").click();return true}
+ if($("vHome").hidden){setMode("home");return true}return false}
+$("stap1").onclick=()=>{if(flow!==1)$("pc1").click()};$("stap2").onclick=()=>{if(flow!==2)startDagSpel()};
+// de terugknop van telefoon en browser werkt als "terug" in de app
+{const merk=()=>{try{if(!(history.state&&history.state.rr))history.pushState({rr:1},"")}catch(e){}};
+ const _t=tab;tab=function(...a){$("gOpt").open=false;merk();return _t(...a)};
+ const _m=setMode;setMode=function(m,...r){const u=_m(m,...r);document.body.classList.remove("meerOpen","metStap");$("nSet").setAttribute("aria-current",m==="home"||m==="uitleg"?"false":"page");if(m!=="home")merk();return u};
+ addEventListener("popstate",()=>{if(terugStap()&&($("vHome").hidden||document.body.classList.contains("playing")))merk()})}
 $("nHelp").onclick=()=>{$("nUit").click();$("nHelp").setAttribute("aria-pressed",true);$("nSet").classList.add("rustig")};
 {const oud=setMode;setMode=function(m,...r){$("nHelp").setAttribute("aria-pressed",false);$("nSet").classList.remove("rustig");return oud(m,...r)}}
 let bT=null;$("bTijd").onclick=()=>{const b=$("bTijd");if(bT){clearInterval(bT);bT=null;b.textContent="Start 2 minuten";return}
@@ -3143,6 +3161,62 @@ body.autoOn .gHead p#gRule{display:block!important;margin:6px 0!important;font-w
 
 #vHome .dayHead{background-image:none!important}
 @media(min-width:1000px){#vHome #plan{min-height:clamp(280px,calc(100vh - 600px),420px)}#vHome .toetsBan,#vHome .toetsBan button{font-size:17px!important}}
+
+/* ===== één kleurstijl: donkerblauwe tekst, één blauw, lichtblauwe vlakken; groen en rood alleen voor goed en fout ===== */
+:root{--hud:#e6edfd;--hud2:#e6edfd;--hcy:#1f4ed8;--goud:#1f4ed8;--cyan:#1f4ed8;--vlak:#e6edfd;--rand:#cfdcf8}
+#vHome .dayHead{background:var(--vlak)!important;border:1px solid var(--rand)!important;box-shadow:none!important}
+#vHome .dayHead h1{color:var(--ink)!important;text-shadow:none!important}
+#vHome .dayHead::before{color:var(--blue)!important;font-size:14px!important;letter-spacing:.06em!important}
+#vHome .lesRij .kick2,#vHome .lesRij .arrow{background:#fff!important;color:var(--ink)!important;border:1px solid var(--rand)!important}
+#vHome .lesRij .arrow:hover{background:var(--blue)!important;color:#fff!important}
+#vHome .pc .n b,.uitPlan .n b,.pc.volgende .n b,#vHome .pc.volgende .n b{background:var(--vlak)!important;color:var(--blue)!important;clip-path:none!important;border-radius:50%!important}
+#vHome .pc.volgende .n b{background:var(--blue)!important;color:#fff!important}
+#vHome .pc.done .n b{background:var(--grn)!important;color:#fff!important}
+.pc.volgende::after,#vHome .pc.volgende::before{display:none!important}
+#vHome .pc .pcIco{display:none}#vHome .pc .pcMin{background:var(--vlak);color:#3b4766}
+#vHome .pc{border:1px solid var(--rand)!important;box-shadow:0 1px 2px rgba(22,33,62,.05)!important}#vHome .pc.volgende{border:2px solid var(--blue)!important}
+.qKaart .qKop,.spelKop,.regKaart h3{background:var(--vlak)!important;color:#15379b!important;border-bottom:1px solid var(--rand);text-shadow:none!important}
+.regKaart h3{letter-spacing:.02em!important;text-transform:none!important;font-size:clamp(20px,1.5vw,28px)!important}
+.qKaart.groen .qKop{background:#dff3e6!important;color:#14532d!important;border-color:#b7e0c6}.qKaart.rood .qKop{background:#fbe4e4!important;color:#7f1d1d!important;border-color:#f1c2c2}
+.klaarK.uit,.klaarK.lvUp,.klaarK:not(.uit):not(.lvUp){background:#fff!important;color:var(--ink)!important;border:1px solid var(--rand)!important}
+.klaarK .uitKop,.klaarK:not(.uit):not(.lvUp) b{color:var(--ink)!important;text-shadow:none!important;letter-spacing:-.01em!important}
+.klaarK.uit>span,.klaarK:not(.uit):not(.lvUp) span,.uitTempo,.kDoelB span{color:#3b4766!important}
+.klaarK.uit strong,.klaarK.uit .uitTempo b,.uitRec{color:var(--blue)!important;text-shadow:none!important}.kDoelB span b{color:var(--ink)!important}
+.kDoelB i{background:var(--vlak)!important}.kDoelB em{background:var(--blue)!important}
+body.autoOn .kolom.b,body.autoOn .kolom.p{background:#fff;border-color:var(--rand)}body.autoOn .kolom .kLab{color:var(--blue)!important}
+body.autoOn .paar.pop .kolom{background:#eaf7ef!important;border-color:#8fcfa6!important}body.autoOn .paar.pop .kSom{color:var(--ink)!important}body.autoOn .pop .red,body.autoOn .red{color:var(--grn)!important}
+.tbar i{background:var(--blue)!important}.go,.nav .merk{background-image:none}.go{background-color:var(--blue)!important}
+#vHome .pc:not(.volgende):not(.done) .acts .go{background:#fff!important}
+.wkLes{background:#fff!important;border-color:var(--rand)!important}
+/* ===== navigatie ===== */
+.nav .nb,.nav #nHelp{border:0!important;box-shadow:none!important;background:transparent;color:#3b4766;min-height:44px;font-size:17px!important}
+.nav .nr>.nb[aria-current="page"],.nav .nr>.nb[aria-expanded="true"],.nav #nHelp[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important}
+body.meerOpen .nav .nr>.nb:not(#nSet){background:transparent!important;color:#3b4766!important}
+.setPanel{position:absolute!important;top:100%;left:0;right:0;max-height:calc(100vh - 80px);overflow:auto;box-shadow:0 30px 50px -20px rgba(22,33,62,.35)!important}
+body.meerOpen .top{filter:brightness(.93)}
+.mGroep h3{text-transform:none!important;letter-spacing:0!important;font-size:16px!important;color:var(--ink)!important}
+.dayFoot{display:none!important}
+body:not(.scoreOn) #nStand{display:none!important}
+#modeBar{display:inline-flex;gap:4px;padding:4px;background:var(--vlak);border-radius:999px}#modeBar[hidden]{display:none}
+#modeBar button{border:0!important;border-radius:999px!important;background:transparent!important;color:#3b4766!important;box-shadow:none!important;padding:8px 20px;min-height:44px}#modeBar button[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important}#modeBar button[hidden]{display:none}#mAlle{order:-1}
+#modeKop{text-transform:none!important;letter-spacing:0!important;font-size:clamp(24px,2vw,34px)!important;font-weight:800;color:var(--ink)!important}
+#fInz,#fDig,label[for="fInz"],label[for="fDig"],#legend{display:none!important}
+.chip.play::after,.chip.play::before{display:none!important}
+.stap{display:inline-flex;gap:4px;padding:4px;background:var(--vlak);border-radius:999px;min-width:0}.stap[hidden]{display:none}
+.stap button{display:inline-flex;align-items:center;gap:9px;border:0!important;background:transparent!important;color:#3b4766!important;box-shadow:none!important;border-radius:999px!important;min-height:44px;padding:4px 18px 4px 8px;font-size:17px;font-weight:600;white-space:nowrap}
+.stap button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--blue);font-size:15px;flex:none}
+.stap button[aria-current="step"]{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 4px rgba(22,33,62,.16)!important}.stap button[aria-current="step"] b{background:var(--blue);color:#fff}
+body.metStap #gTitle,body.metStap #gIcon{display:none!important}
+@media(min-width:1600px){.stap button{font-size:20px;min-height:50px}}
+@media(max-width:999px){.stap{order:9;width:100%}.stap button{flex:1;min-width:0;overflow:hidden;font-size:15px;padding-right:10px}#stap2n{overflow:hidden;text-overflow:ellipsis}}
+
+#tabs{display:none!important}
+.go{background-image:none!important}
+.mLijst .nb{border:1px solid var(--rand)!important;background:#fff!important;min-height:50px!important}.mLijst .nb:hover{background:var(--vlak)!important}
+.mLijst .nb[aria-pressed="true"]{background:var(--vlak)!important;border-color:#9fb6f2!important}
+.mNiv .seg button[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important}
+@media(min-width:1000px){#cAlle{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))!important;gap:12px!important}#cAlle .chip{font-size:19px!important;min-height:84px}#cAlle .chip small{font-size:14px!important}
+ .wkLes{font-size:18px!important}.wkLes .wkKop,.wkLes li,.wkLes em{font-size:18px!important}.mtext{font-size:18px!important}}
 </style>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
