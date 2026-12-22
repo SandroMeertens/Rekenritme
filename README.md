@@ -8,7 +8,7 @@ Een digibord-app voor de rekenles in groep 8, gekoppeld aan **De wereld in getal
 
 ## Zo werkt een les
 
-1. **Flitssommen.** Iedereen schrijft het antwoord op een wisbordje en steekt het tegelijk omhoog.
+1. **Flitssommen.** Iedereen schrijft het antwoord op een wisbordje en steekt het tegelijk omhoog. De leerkracht klikt op *Meeste goed* of *Veel fout*; lastige sommen komen terug, ook in de volgende les.
 2. **Een spel bij het doel van de les.** De app kiest het spel. De spelregels staan op het startscherm.
 3. **Zelfstandig spel**, in tweetallen of alleen.
 
@@ -19,8 +19,8 @@ De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. J
 - **Installeren:** open de link in Chrome of Edge en kies **Meer → Installeren als app**.
 - **Zonder internet:** na één keer openen werkt de app ook offline.
 - **Nieuwe versie:** die laadt vanzelf bij het openen.
-- **Sneltoetsen:** `spatie` volgende, `←` terug, `F` volledig scherm, `Esc` stoppen.
+- **Sneltoetsen:** `spatie` volgende of meeste goed, `X` veel fout, `←` terug, `F` volledig scherm, `Esc` stoppen.
 
 ## Gegevens
 
-Er worden geen namen of scores per kind bewaard. Het level en de records zijn van de hele klas en blijven in de browser van het digibord. Via **Meer → Gegevens bewaren** maak je een reservekopie.
+Er worden geen namen of scores per kind bewaard. Het klassendoel, de records en de lastige sommen zijn van de hele klas en blijven in de browser van het digibord. Via **Meer → Gegevens bewaren** maak je een reservekopie.
