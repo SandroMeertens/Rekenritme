@@ -1,6 +1,6 @@
 # Rekenritme
 
-![Rekenritme: de klas tegen de rekenbaas](voorbeeld.png)
+![Rekenritme: automatiseren met de hele klas](voorbeeld.png)
 
 Een digibord-app voor de rekenles in groep 8, gekoppeld aan **De wereld in getallen 5.1**.
 
@@ -8,7 +8,7 @@ Een digibord-app voor de rekenles in groep 8, gekoppeld aan **De wereld in getal
 
 ## Zo werkt een les
 
-1. **Flitssommen.** De klas speelt samen tegen de rekenbaas. Iedereen schrijft het antwoord op een wisbordje en steekt het tegelijk omhoog.
+1. **Flitssommen.** Iedereen schrijft het antwoord op een wisbordje en steekt het tegelijk omhoog.
 2. **Een spel bij het doel van de les.** De app kiest het spel. De spelregels staan op het startscherm.
 3. **Zelfstandig spel**, in tweetallen of alleen.
 
