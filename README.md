@@ -12,7 +12,7 @@ Een digibord-app voor de rekenles in groep 8, gekoppeld aan **De wereld in getal
 2. **Een spel bij het doel van de les.** De app kiest het spel. De spelregels staan op het startscherm.
 3. **Zelfstandig spel**, in tweetallen of alleen.
 
-De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes nodig. Voor een invaller staat er een briefje klaar onder **Meer → Uitleg & handleiding**.
+De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes nodig. Onder **Hulp** staat in zes stappen hoe het werkt, met een briefje om te printen.
 
 ## Op het digibord
 
