@@ -206,34 +206,32 @@ p.bonus{display:table}
   <div class="nr"><button class="nb" id="nToday">Vandaag</button><button class="nb" id="nHelp">Hulp</button><button class="nb" id="nSet" aria-expanded="false">Meer</button></div>
 </div>
 <div class="setPanel" id="setPanel" hidden><div class="wrap setIn">
-  <section class="mGroep "><h3>Extra oefenen</h3><div class="mLijst">
+  <section class="mGroep"><h3>Oefenen</h3><div class="mLijst">
     <button class="nb" id="nKies" aria-pressed="false">Zelf een spel kiezen</button>
     <button class="nb" id="nScores" aria-pressed="false">Tempotoets</button>
     <button class="nb" id="nMuur" aria-pressed="false">Bareka-muurtje</button>
   </div></section>
-  <section class="mGroep "><h3>Overzicht</h3><div class="mLijst">
+  <section class="mGroep"><h3>Overzicht</h3><div class="mLijst">
     <button class="nb" id="nGroei">Groei van de klas</button>
     <button class="nb" id="nWeek" aria-pressed="false">Weekoverzicht</button>
     <button class="nb" id="nKaart" aria-pressed="false">Spelkaarten printen</button>
     <button class="nb" id="nStand" aria-pressed="false">Standen &amp; seizoen</button>
   </div></section>
-  <section class="mGroep mInst"><h3>Instellingen</h3><div class="mLijst">
+  <section class="mGroep"><h3>Instellingen</h3><div class="mLijst">
     <div class="mNiv"><span class="mLab">Niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button data-n="1">Rustig</button><button data-n="2">Groep 8</button><button data-n="3">Pittig</button></div></div>
     <button class="nb" id="nPlus" aria-pressed="true">Plus-som aan</button>
     <button class="nb" id="nSound" aria-pressed="true">Geluid aan</button>
-    <button class="nb" id="nScore" aria-pressed="false">Teamspel</button>
-    <label class="veld vSmal"><span>Kinderen in de klas</span><input type="number" id="setAantal" min="1" max="40"></label>
-  </div></section>
-  <section class="mGroep "><h3>Dit digibord</h3><div class="mLijst">
     <button class="nb" id="nFull">Groot scherm</button>
     <button class="nb go" id="nApp" hidden></button>
+  </div></section>
+  <details class="mRest"><summary>Meer instellingen</summary><div class="mLijst"><button class="nb" id="nScore" aria-pressed="false">Teamspel</button>
+    <label class="veld vSmal"><span>Kinderen in de klas</span><input type="number" id="setAantal" min="1" max="40"></label>
     <button class="nb" id="nBewaar">Gegevens bewaren</button>
     <button class="nb" id="nTerug">Gegevens terugzetten</button>
     <input type="file" id="nBestand" accept="application/json,.json" hidden>
     <button class="nb" id="nUit" hidden aria-pressed="false">Uitleg &amp; handleiding</button>
     <claude-share class="nb" hidden><button class="nb" id="nDeel">Delen</button></claude-share>
-    <span class="mStat" id="nSync">Alleen dit apparaat</span>
-  </div></section>
+    <span class="mStat" id="nSync">Alleen dit apparaat</span></div></details>
 </div></div></nav>
 <header class="top">
   <div class="wrap">
@@ -293,10 +291,10 @@ p.bonus{display:table}
     </div>
     <div id="vAlle" hidden>
       <div class="pick">
-        <label for="fOnd">Onderwerp</label><select id="fOnd"><option value="">Alles</option><option>Breuken</option><option>Kommagetallen</option><option>Breuken, kommagetallen, procenten</option><option>Hoofdrekenen en schatten</option></select>
+        <div class="ondKn" id="ondKn" role="group" aria-label="Onderwerp"></div><label for="fOnd" hidden>Onderwerp</label><select id="fOnd" hidden><option value="">Alles</option><option>Breuken</option><option>Kommagetallen</option><option>Breuken, kommagetallen, procenten</option><option>Hoofdrekenen en schatten</option></select>
         <label for="fInz" hidden>Inzet</label><select id="fInz" hidden><option value="">Alles</option><option>Les</option><option>Automatiseren</option><option>Zelfstandig</option></select>
         <label for="fDig" hidden>Digibord</label><select id="fDig" hidden><option value="">Alles</option><option value="1" selected>Alleen speelbaar op digibord</option></select>
-        <label for="fZoek">Zoeken</label><input type="search" id="fZoek" placeholder="naam van het spel…" autocomplete="off">
+        <label for="fZoek" hidden>Zoeken</label><input type="search" id="fZoek" aria-label="Zoek een spel" placeholder="Zoek een spel" autocomplete="off">
       </div>
       <div class="alle" id="cAlle"></div>
     </div>
@@ -726,9 +724,14 @@ function show(){cur=L[+$("les").value];$("doel").textContent=cur[2];chips(cur[3]
  const[aw_,al_]=autoVoorLes(cur[0],parseInt(cur[1]));$("autoBar").innerHTML=`<span><b>Eerste 10 minuten</b> · lesweek ${aw_} les ${al_[0]}: ${esc(al_[1])} · ${esc(wvName(al_[3]))}</span><button class="go" id="abGo">Start automatiseren</button>`;$("abGo").onclick=()=>{autoSel(aw_,al_[0]);lastMode="les";flow=0;startAuto()};
 }
 let GESP=new Set();
-function alle(){GESP=gespeeld();const o=$("fOnd").value,i=$("fInz").value,d=$("fDig").value,q=($("fZoek")?$("fZoek").value:"").trim().toLowerCase();
+const ONDN={"Hoofdrekenen en schatten":"Tafels en hoofdrekenen","Breuken":"Breuken","Kommagetallen":"Kommagetallen","Breuken, kommagetallen, procenten":"Procenten"};
+function alle(){const zk=$("fZoek").value.trim();if(!$("fOnd").value&&!zk)$("fOnd").value="Hoofdrekenen en schatten";
+ $("ondKn").innerHTML=Object.entries(ONDN).map(([k,t])=>`<button data-o="${esc(k)}" aria-pressed="${!zk&&$("fOnd").value===k}">${t}</button>`).join("");
+ for(const b of $("ondKn").children)b.onclick=()=>{$("fZoek").value="";$("fOnd").value=b.dataset.o;alle()};
+ return alleLijst()}
+function alleLijst(){GESP=gespeeld();const o=$("fOnd").value,i="",d="1",q=($("fZoek")?$("fZoek").value:"").trim().toLowerCase();
  const week=new Set();try{const pp=planVoor(...dagBL());if(pp.spel)week.add(pp.spel)}catch(e){}
- const ns=Object.keys(C).filter(n=>(!o||C[n][0]===o)&&(!i||C[n][1]===i)&&(!d||C[n][4])&&(!q||(n+" "+(C[n][2]||"")+" "+(C[n][3]||"")).toLowerCase().includes(q)));
+ const ns=Object.keys(C).filter(n=>(q||!o||C[n][0]===o)&&(!i||C[n][1]===i)&&(!d||C[n][4])&&(!q||(n+" "+(C[n][2]||"")+" "+(C[n][3]||"")).toLowerCase().includes(q)));
  $("cAlle").innerHTML=ns.length?ns.map(n=>chip(n,week.has(n))).join(""):`<p class="leeg">Geen spellen met deze keuze.</p>`}
 $("blok").onchange=()=>{fillLes();show()};$("les").onchange=show;
 for(const id of["fOnd","fInz","fDig"])$(id).onchange=alle;
@@ -1546,7 +1549,7 @@ function pcVersier(){const lis=[...document.querySelectorAll("#plan .pc")];let v
   if(!volg&&!li.classList.contains("done")&&!li.classList.contains("off")){li.classList.add("volgende");volg=true}})}
 function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").title=`Blok ${b}, week ${Math.ceil(n/5)}, les ${n}`;$("dWhen").textContent=`B${b} · W${Math.ceil(n/5)} · L${n}`;{$("dDoel").textContent=(p.doel||p.al[1]).replace(/^./,c=>c.toUpperCase());passDoel()}
  const dn=gedaan();
- const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><span class="n"><b>${d?"✓":i}</b>${esc(kop)}</span><h3>${i>1&&C[tit]?`<span class="pcIc">${spelIcoon(tit)}</span>`:""}${D(tit)}</h3><p>${esc(txt)}</p><div class="pcFoot"><div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:`<span class="geenKn">${off?"Niet van toepassing":"Op papier \u00b7 geen bord nodig"}</span>`}${extra||""}${d?'<span class="ok">gedaan</span>':""}</div></div></li>`};
+ const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><div class="pcT"><b class="pcNr">${d?"✓":i}</b><h3>${D(tit)}</h3><span class="pcMin">${esc(kop.split("·")[1].trim())}</span></div><span class="n" hidden><b>${i}</b></span><p>${esc(txt)}</p><div class="pcFoot"><div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:`<span class="geenKn">${off?"Niet van toepassing":"Op papier \u00b7 geen bord nodig"}</span>`}${extra||""}${d?'<span class="ok">gedaan</span>':""}</div></div></li>`};
  const N=flitsN(p.al[2],p.al[3]);
  let h=card(1,"Stap 1 · 5 min","Flitsen",`${N} sommen op het wisbordje. Iedereen schrijft, alle bordjes gaan tegelijk omhoog.`,"Start","pc1",0);
  h+=card(2,"Stap 2 · ± 8 min",p.naam,p.spel?kort(C[p.spel][3]):WVT[p.al[3].split(":")[0]],"Start","pc2",0);
@@ -2059,7 +2062,7 @@ const HELP=[
  ["Niet de goede les","Blader op het startscherm met de pijltjes, of kies onder <b>Meer → Weekoverzicht</b>."],
  ["Een som overslaan of teruggaan","Klik bij het flitsen op <b>Vorige</b> of <b>Pauze</b>. Met <b>← Vandaag</b> stop je."],
  ["Klas te druk","Zet tijdens een spel het geluid uit onder <b>Opties</b>."]];
-const kaartLijst=(arr,kop)=>`<h2 class="uitKop">${esc(kop)}</h2><ol class="plan uitPlan">${arr.map((u,i)=>`<li class="pc"><span class="n"><b>${i+1}</b>${esc(u[0])}${u.length>2?" \u00b7 "+esc(u[1]):""}</span><p>${u.length>2?u[2]:u[1]}</p></li>`).join("")}</ol>`;
+const kaartLijst=(arr,kop)=>`${kop?`<h2 class="uitKop">${esc(kop)}</h2>`:""}<ol class="plan uitPlan">${arr.map((u,i)=>`<li class="pc"><span class="n"><b>${i+1}</b>${esc(u[0])}${u.length>2?" \u00b7 "+esc(u[1]):""}</span><p>${u.length>2?u[2]:u[1]}</p></li>`).join("")}</ol>`;
 const BRIEF=[["Klaarzetten","Iedereen heeft een wisbordje en een stift. Kijk of de les klopt: B1 · W1 · L1 is blok 1, week 1, les 1."],
  ["Flitsen","Klik op Start. Iedereen schrijft het antwoord op. Balk leeg? Alle bordjes tegelijk omhoog. Kijk rond en klik op Meeste goed of Veel fout."],
  ["Spel","Lees de regels hardop voor. Iedereen speelt tegelijk mee. De gekleurde knop is altijd de volgende stap."],
@@ -2072,9 +2075,9 @@ ${BRIEF.map((x,i)=>`<div class="k"><b>${i+1}. ${esc(x[0])}</b>${esc(x[1])}</div>
  const hoe=await bewaarBestand("Rekenritme voor de vervanger.html",doc);$("bMeld").textContent=hoe?"Opgeslagen. Open het bestand en print het op A4.":""}
 function uitView(){$("uitBody").innerHTML=`<p class="mtext">Tien tot vijftien minuten automatiseren met de hele klas. Voorbereiden hoeft niet.</p>
  <div class="row"><button class="go" id="bDown">Briefje voor de vervanger (A4)</button><span class="mtext" id="bMeld"></span></div>
- ${kaartLijst(BRIEF,"Zo werkt het")}
- ${kaartLijst(TEAMUIT,"Werken met teams")}
- ${kaartLijst(HELP,"Als er iets niet lukt")}`}
+ ${kaartLijst(BRIEF,"")}
+ <details class="uitMeer"><summary>Als er iets niet lukt</summary>${kaartLijst(HELP,"")}</details>
+ <details class="uitMeer"><summary>Werken met teams</summary>${kaartLijst(TEAMUIT,"")}</details>`}
 $("nGroei").onclick=()=>{meerDicht();groeiView()};
 function klaarWeg(o){const uit=o.querySelector(".klaarK.uit");o.remove();if(uit&&document.body.classList.contains("playing"))$("gBack").click()}
 // één stap terug: eerst wat er bovenop ligt sluiten, dan pas het scherm verlaten
@@ -2139,13 +2142,10 @@ function weekNodig(){return "Een wisbordje en een stift voor ieder kind."}
 function weekView(){const{b,w,out}=weekLessen();
  $("wkKick").textContent=`Blok ${b} · week ${w} · les ${out[0].n} t/m ${out[out.length-1].n} · uitgedraaid op ${datumTekst(vandaagStr())}`;
  $("wkTitel").textContent="Automatiseren: "+A[out[0].p.lw-1][0].replace(/^./,c=>c.toLowerCase());
- $("weekBody").innerHTML=`<p class="mtext">Vijf lessen op een rij: wat er geflitst wordt en welk spel erbij hoort. Print het en leg het in je dagklapper.</p>
- <p class="mtext nodig"><b>Nodig deze week:</b> ${esc(weekNodig(out))}</p>
+ $("weekBody").innerHTML=`<p class="mtext">Wat jullie deze week automatiseren, en welk spel daarbij hoort.</p>
  <div class="row"><button class="go" id="wkDown">Download om te printen</button><button id="wkCopy">Kopieer als tekst</button><span id="wkMeld" class="mtext"></span></div>
  <div class="wkLijst">${wkGroep(out).map(o=>{const p=o.p;
-  return `<div class="wkLes"><div class="wkKop"><b>${esc(o.lab)}</b>${p.soort?`<em class="wkSoort">${esc(p.soort)}</em>`:""}<span>${esc(p.doel||p.al[1])}</span></div>
-  <ol class="wkR"><li><em>5 min</em> Flitsen</li>
-  <li><em>± 8 min</em> ${esc(p.naam)}</li></ol></div>`}).join("")}</div>`;
+  return `<div class="wkRij"><b>${esc(o.lab)}</b><span>${esc(p.doel)}</span><em>${esc(p.naam)}</em></div>`}).join("")}</div>`;
  $("wkDown").onclick=weekDownload;$("wkCopy").onclick=weekKopie}
 function weekTekst(){const{b,w,out}=weekLessen();
  return `Rekenen groep 8 · blok ${b} week ${w} · automatiseren: ${A[out[0].p.lw-1][0].toLowerCase()}\n\n`+out.map(o=>{const p=o.p;
@@ -3292,6 +3292,45 @@ body.playing{background:#faf5ec!important}
 
 .flap{background:#a04a26!important;box-shadow:0 10px 18px -12px rgba(160,74,38,.8)!important}.flap:nth-child(even){background:#8a3d1d!important}.flap.af{background:#eadfcb!important;color:#7b6756!important;box-shadow:none!important}
 .clock [stroke^="#c"],.clock [stroke^="#d"],.clock [stroke="var(--red)"]{stroke:#a04a26!important}
+
+/* ===== meer lucht, minder tegelijk ===== */
+@media(min-width:1000px){
+ .setIn{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px 48px!important;padding-top:34px!important;padding-bottom:34px!important}
+ .mLijst{gap:10px}.mLijst .nb{min-height:58px!important;font-size:18px!important;border-radius:16px!important}.mGroep h3{font-size:20px!important;margin-bottom:14px!important}
+ .mNiv .seg button{min-height:56px;font-size:17px}
+ .mRest{grid-column:1/-1}.mRest .mLijst{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 48px;margin-top:14px}
+ #vHome #plan{gap:32px!important}#vHome .dayHead{padding:26px 4px 12px!important}
+ .top{padding-top:34px!important}
+ #cAlle{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;margin-top:28px!important}
+ #cAlle .chip{min-height:104px!important;font-size:21px!important;padding:18px 22px!important;border-radius:22px!important}#cAlle .chip small{font-size:15px!important;margin-top:4px}
+ #cAlle .chipIc{transform:scale(1.25);margin-right:14px}
+ .uitPlan{gap:22px!important;margin-top:28px!important}#vUitleg .pc{padding:28px 30px!important;border-radius:22px!important}#vUitleg .pc p{font-size:20px!important;margin:10px 0 0!important}#vUitleg .pc .n{font-size:20px!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;font-weight:700}#vUitleg .pc .n b{width:38px;height:38px;font-size:18px}
+ .kaarten{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}.kaart{padding:24px 26px!important}.kaart h3{font-size:21px!important}.kaart p{font-size:17px!important}
+ .top h1{font-size:clamp(34px,2.8vw,54px)!important}
+ .podIn{padding:44px 56px 40px!important}.podIn h2{font-size:clamp(34px,2.6vw,52px)!important;margin-bottom:22px!important}.podDoel{padding:28px 32px!important;gap:12px!important}.podDoel span{font-size:28px!important}.podDoel em{font-size:19px!important}.podHg{margin-top:12px;gap:14px!important}.podHg .hg{min-height:64px;padding:0 26px!important;font-size:19px!important}.podIn>.row{margin-top:26px!important;gap:14px!important}
+ body.playing .stage>.row.center:last-of-type{gap:18px!important}
+ #gHead,.gHead{gap:18px!important}
+}
+.mRest summary,.uitMeer>summary{cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;font-size:18px;font-weight:600;color:var(--blue);list-style:none}.mRest summary::-webkit-details-marker,.uitMeer>summary::-webkit-details-marker{display:none}
+.mRest summary::after,.uitMeer>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-3px);transition:transform .15s}.mRest[open] summary::after,.uitMeer[open]>summary::after{transform:rotate(-135deg) translate(-3px,-2px)}
+.uitMeer{border-top:1px solid var(--rand);margin-top:26px;padding-top:12px}.uitMeer+.uitMeer{margin-top:12px}.uitMeer .uitPlan{margin-top:12px!important}
+#vHome .pc .pcT{display:flex;align-items:center;gap:14px;margin-top:26px!important}#vHome .pc .pcT h3{margin:0!important;flex:1;min-width:0}
+.pcNr{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--vlak);color:var(--blue);font-size:20px;font-weight:800}.pc.volgende .pcNr{background:var(--blue);color:#fff}.pc.done .pcNr{background:var(--grn);color:#fff}
+#vHome .pc .n{display:none!important}#vHome .pc .pcMin{font-size:15px;font-weight:600;padding:6px 14px;border-radius:99px;white-space:nowrap;letter-spacing:0;text-transform:none}
+#vHome .pc p{margin-top:14px!important}#vHome .pc .pcFoot{margin-top:26px!important;padding-top:0!important}
+.ondKn{display:flex;flex-wrap:wrap;gap:8px}.ondKn button{border:1px solid var(--rand);background:#fff;color:var(--ink);border-radius:999px;min-height:50px;padding:0 22px;font-size:18px;font-weight:600;box-shadow:none}.ondKn button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+#vAlle .pick{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}#vAlle .pick label[hidden],#vAlle .pick select[hidden]{display:none!important}#fZoek{min-height:50px;border-radius:999px;padding:0 20px;font-size:17px;margin-left:auto}@media(max-width:999px){#fZoek{margin-left:0;width:100%}}
+.wkLijst{display:block!important;background:#fff;border:1px solid var(--rand);border-radius:24px;overflow:hidden;margin-top:28px}.wkRij{display:grid;grid-template-columns:110px minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center;padding:24px 30px;font-size:20px}.wkRij+.wkRij{border-top:1px solid var(--rand)}.wkRij b{color:var(--blue)}.wkRij em{font-style:normal;color:#5b4a3c}@media(max-width:760px){.wkRij{grid-template-columns:64px 1fr;gap:4px 12px;padding:16px 18px;font-size:17px}.wkRij em{grid-column:2}}
+
+#vHome .pc{display:flex!important;flex-direction:column!important;height:auto}#vHome .pc .pcFoot{margin-top:auto!important;padding-top:26px!important}
+#vHome #plan{align-items:stretch!important}
+.top .dayHead h1{white-space:normal!important;overflow:visible!important;line-height:1.2!important}
+#vWeek .dayHead,#vUitleg .dayHead,#vKaarten .dayHead,#vScores .dayHead,#vMuur .dayHead{padding:22px 0 8px!important;margin:0!important}
+#vWeek .kick2,#vUitleg .kick2,#vKaarten .kick2,#vScores .kick2,#vMuur .kick2{margin-bottom:8px!important}
+#uitBody>.row,#weekBody>.row,#kaartBody>.row{margin:20px 0 28px!important;gap:12px!important}
+.top .mtext{max-width:46em;line-height:1.55}
+#uitBody .go,#weekBody .go,#kaartBody .go,#weekBody .row button,#kaartBody .row button{min-height:52px;padding:0 24px!important;font-size:17px!important;border-radius:16px!important}
+#modeKop{margin:22px 0 16px!important}
 </style>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
