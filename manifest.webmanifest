@@ -1,0 +1,16 @@
+{
+  "name": "Rekenritme groep 8",
+  "short_name": "Rekenritme",
+  "description": "Digibord-app voor de rekenles in groep 8.",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#121a33",
+  "icons": [
+    { "src": "icoon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icoon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icoon-rand.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

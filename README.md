@@ -1,23 +1,26 @@
-# Rekenritme 8
+# Rekenritme
 
-Een digibord-app voor de rekenles in groep 8: tien minuten automatiseren, een spel bij het doel van de les, en zelfstandig werk — gekoppeld aan **De wereld in getallen 5.1**.
+![Rekenritme: de klas tegen de rekenbaas](voorbeeld.png)
 
-**Open de app:** https://sandromeertens.github.io/Rekenritme/
+Een digibord-app voor de rekenles in groep 8, gekoppeld aan **De wereld in getallen 5.1**.
 
-## Wat het doet
+**Open de app: https://sandromeertens.github.io/Rekenritme/**
 
-- **Vandaag** zet de les van vandaag klaar: de flitsronde, het hoofdspel en de solo-missie, met het juiste WIG-doel erbij. Alle 180 lesdagen van blok 1 tot en met 9.
-- **Automatiseren** draait 36 lesweken × 5 lessen flitssommen met een aftelbalk, een "bordjes omhoog"-moment en een werkvorm.
-- **Teams** houden de stand bij tijdens de les en over het jaar.
-- **Weekoverzicht** print de vijf lessen van de week voor in de dagklapper.
-- **Tempotoets** houdt op klasniveau bij hoeveel kinderen de norm halen. Geen namen, geen lijstjes.
+## Zo werkt een les
 
-## Zo gebruik je het
+1. **Flitssommen.** De klas speelt samen tegen de rekenbaas. Iedereen schrijft het antwoord op een wisbordje en steekt het tegelijk omhoog.
+2. **Een spel bij het doel van de les.** De app kiest het spel. De spelregels staan op het startscherm.
+3. **Zelfstandig spel**, in tweetallen of alleen.
 
-Open de link op het digibord, lees de regel bovenaan en werk de drie rondes van boven naar beneden af. Onder **Meer → Uitleg & handleiding** staat de hele les uitgeschreven, ook voor een invaller.
+De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes nodig. Voor een invaller staat er een briefje klaar onder **Meer → Uitleg & handleiding**.
 
-Sneltoetsen tijdens het flitsen: `spatie` volgende · `←` terug · `F` volledig scherm · `Esc` stoppen.
+## Op het digibord
 
-## Technisch
+- **Installeren:** open de link in Chrome of Edge en kies **Meer → Installeren als app**.
+- **Zonder internet:** na één keer openen werkt de app ook offline.
+- **Nieuwe versie:** die laadt vanzelf bij het openen.
+- **Sneltoetsen:** `spatie` volgende, `←` terug, `F` volledig scherm, `Esc` stoppen.
 
-Eén HTML-bestand, geen build, geen afhankelijkheden behalve de letters van Google Fonts. Alles wordt lokaal in de browser bewaard (localStorage). Deze versie synchroniseert niet tussen apparaten; dat doet de versie in Claude wel.
+## Gegevens
+
+Er worden geen namen of scores per kind bewaard. Het level en de records zijn van de hele klas en blijven in de browser van het digibord. Via **Meer → Gegevens bewaren** maak je een reservekopie.

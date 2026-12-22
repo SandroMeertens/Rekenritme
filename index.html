@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rekenritme groep 8</title>
+<meta name="description" content="Tien minuten automatiseren tegen de rekenbaas, een spel bij het doel en zelfstandig werk. Voor groep 8, bij De wereld in getallen 5.1.">
+<meta name="theme-color" content="#121a33">
+<link rel="icon" type="image/png" sizes="192x192" href="icoon-192.png">
+<link rel="apple-touch-icon" href="icoon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Rekenritme groep 8"><meta property="og:description" content="Tien minuten automatiseren tegen de rekenbaas, een spel bij het doel en zelfstandig werk. Voor groep 8, bij De wereld in getallen 5.1.">
+<meta property="og:url" content="https://sandromeertens.github.io/Rekenritme/"><meta property="og:image" content="https://sandromeertens.github.io/Rekenritme/voorbeeld.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Rekenritme 8: digibord-app en klassengame voor rekenen in groep 8, gekoppeld aan De wereld in getallen 5.1. De app kiest per les wat je doet: tien minuten automatiseren met flitssommen en een bordjes-omhoog-moment, een rekenspel bij het doel, en een zelfstandig spel. Verder teams met punten en een podium, spellen uit het Rekenspellenboek zonder spelkist, een Bareka-rekenmuurtje en een meting op klasniveau na elke tempotoets.">
 
 
@@ -1578,6 +1588,10 @@ $("nScore").onclick=()=>spelAan($("score").hidden);
 // ×2 bij bonus
 const _runStep2=runStep;runStep=function(){_runStep2();try{meetScore()}catch(e){}document.body.classList.toggle("paused",typeof paused!=="undefined"&&paused);const h=$("arStage").innerHTML;const m=h.includes('class="bonus"')||h.includes("duelCard")?2:1;if(m!==MULT){MULT=m;if(!$("score").hidden)scDraw()}};
 // toetsen 1-4
+// uitslag, level-up of ronde-klaar in beeld: toetsen en presenter bedienen dan alleen dat scherm
+addEventListener("keydown",e=>{const o=document.querySelector(".klaarO");if(!o||e.ctrlKey||e.metaKey||e.altKey)return;
+ if([" ","Enter","ArrowRight","PageDown"].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;const b=o.querySelector("#uitVerder");b?b.click():o.click()}
+ else if(e.key!=="Tab")e.stopImmediatePropagation()},true);
 document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA")return;if(e.ctrlKey||e.metaKey||e.altKey)return;
  const n=+e.key;if(n>=1&&n<=TM.length&&!$("score").hidden){punt(n-1,1);e.preventDefault()}});
 // duel in de opwarmer
@@ -2003,7 +2017,7 @@ const HELP=[
  ["Ik heb maar vijf minuten","Doe alleen ronde 1. De opwarmer staat los van de rest van de les."],
  ["Ik weet niet of ik op de goede les sta","De app vraagt het als er dagen tussen zitten. Twijfel je, kijk dan bij <b>Weekoverzicht</b> of blader met <b>Vorige les</b> en <b>Volgende les</b>."]];
 const kaartLijst=(arr,kop)=>`<h2 class="uitKop">${esc(kop)}</h2><ol class="plan uitPlan">${arr.map((u,i)=>`<li class="pc"><span class="n"><b>${i+1}</b>${esc(u[0])}${u.length>2?" \u00b7 "+esc(u[1]):""}</span><p>${u.length>2?u[2]:u[1]}</p></li>`).join("")}</ol>`;
-const BRIEF=[["Klaarzetten","Elk kind een wisbordje en een stift. Open Rekenritme op het digibord en druk één keer op Ctrl + Shift + R."],
+const BRIEF=[["Klaarzetten","Elk kind een wisbordje en een stift. Open Rekenritme op het digibord."],
  ["Vandaag","Het startscherm toont het doel en drie rondes. Klik bij ronde 1 op Start. Na elke ronde brengt de knop rechtsboven je naar de volgende."],
  ["Iedereen tegelijk","Klik op Antwoord: het bord telt af (3, 2, 1) en dan gaan alle bordjes tegelijk omhoog. Elke derde keer vergelijken de kinderen eerst met hun buur."],
  ["Spelregels","Elk spel opent met de spelregels. Lees ze hardop voor en klik op Begrepen. Opnieuw lezen kan via de knop Spelregels."],
@@ -2990,5 +3004,12 @@ body.playing:not(.autoOn) .stage .qKaart .qAnt{font-size:clamp(32px,4.6vw,72px)}
 @media(max-width:1199px){.arena{grid-template-columns:auto 1fr auto}}
 .hpBalk i{width:12px!important}
 </style>
+<script>
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();const bij=document.getElementById("nUit");if(!bij||document.getElementById("nInst"))return;
+ const b=document.createElement("button");b.id="nInst";b.className=bij.className;b.textContent="Installeren als app";bij.before(b);
+ b.onclick=()=>{e.prompt();b.remove()}});
+addEventListener("appinstalled",()=>{const b=document.getElementById("nInst");if(b)b.remove()});
+</script>
 </body>
 </html>
