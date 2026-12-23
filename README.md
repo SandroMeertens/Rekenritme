@@ -9,7 +9,7 @@ Een digibord-app om elke dag een kwartier te automatiseren met groep 8. De lesse
 ## Zo werkt een les
 
 1. **Flitsen.** Eerst drie sommen van vroeger, dan twaalf nieuwe. Iedereen schrijft het antwoord op een wisbordje, steekt het tegelijk omhoog en kijkt zelf na. Na één klik op *Start* loopt de ronde vanzelf door.
-2. **Eén spel** dat dezelfde vaardigheid oefent. De app kiest het spel en zet de regels op het bord. De laatste les van de week is dat een tempotoets.
+2. **Eén spel** dat dezelfde vaardigheid oefent. De app kiest het spel en zet de regels op het bord. Na *Start* loopt het spel vanzelf, met de rekenmanier bij het antwoord. De laatste les van de week is dat een tempotoets.
 
 De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes nodig. Onder **Hulp** staat in vier stappen hoe het werkt, met een briefje om te printen.
 
