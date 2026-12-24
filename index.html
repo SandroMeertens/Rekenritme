@@ -214,7 +214,6 @@ p.bonus{display:table}
   <section class="mGroep"><h3>Overzicht</h3><div class="mLijst">
     <button class="nb" id="nGroei" hidden>Groei van de klas</button>
     <button class="nb" id="nWeek" aria-pressed="false">Weekoverzicht</button>
-    <button class="nb" id="nKaart" aria-pressed="false">Spelkaarten printen</button>
     <button class="nb" id="nStand" aria-pressed="false">Standen &amp; seizoen</button>
   </div></section>
   <section class="mGroep"><h3>Instellingen</h3><div class="mLijst">
@@ -250,11 +249,6 @@ p.bonus{display:table}
       <div class="dayHead"><div><p class="kick2">Voor de leerkracht</p><h1>Zo werkt Rekenritme</h1></div></div>
       <div id="uitBody"></div>
       <div class="dayFoot"><button class="terugKn" id="uitDone">Terug naar vandaag</button></div>
-    </div>
-    <div id="vKaarten" hidden>
-      <div class="dayHead"><div><p class="kick2">Printen</p><h1>Spelkaarten</h1></div></div>
-      <div id="kaartBody"></div>
-      <div class="dayFoot"><button class="terugKn" id="kaartDone">Terug naar vandaag</button></div>
     </div>
     <div id="vWeek" hidden>
       <div class="dayHead"><div><p class="kick2" id="wkKick">Weekoverzicht</p><h1 id="wkTitel">Deze week in één overzicht</h1></div></div>
@@ -735,7 +729,7 @@ function alleLijst(){GESP=gespeeld();const o=$("fOnd").value,i="",d="1",q=($("fZ
 $("blok").onchange=()=>{fillLes();show()};$("les").onchange=show;
 for(const id of["fOnd","fInz","fDig"])$(id).onchange=alle;
 if($("fZoek")){$("fZoek").oninput=alle;$("fZoek").onsearch=alle};
-function setMode(m){stopRun();{const t=$("nToday");if(t)t.setAttribute("aria-current",m==="home"?"page":"false")}document.body.classList.remove("playing");document.body.classList.remove("autoOn");document.body.classList.remove("uitLes");{const g=$("gRegels");if(g)g.hidden=true}$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);for(const[b,v,k]of[["mHome","vHome","home"],["mLes","vLes","les"],["mAuto","vAuto","auto"],["mAlle","vAlle","alle"],["mTiles","vTiles","tiles"],["nMuur","vMuur","muur"],["nScores","vScores","scores"],["nUit","vUitleg","uitleg"],["nKaart","vKaarten","kaarten"],["nWeek","vWeek","week"]]){if(k!=="home")$(b).setAttribute("aria-pressed",m===k);$(v).hidden=m!==k}$("modeBar").hidden=m!=="les"&&m!=="auto"&&m!=="alle"&&m!=="tiles";$("modeKop").hidden=$("modeBar").hidden;$("nKies").setAttribute("aria-pressed",m!=="home");$("legend").hidden=m!=="les"&&m!=="alle";if(m==="home")renderDay();$("uitleg").className="uitleg";if(m==="alle"){cur=null;alle()}if(m==="les")show();window.scrollTo(0,0)}
+function setMode(m){stopRun();{const t=$("nToday");if(t)t.setAttribute("aria-current",m==="home"?"page":"false")}document.body.classList.remove("playing");document.body.classList.remove("autoOn");document.body.classList.remove("uitLes");{const g=$("gRegels");if(g)g.hidden=true}$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);for(const[b,v,k]of[["mHome","vHome","home"],["mLes","vLes","les"],["mAuto","vAuto","auto"],["mAlle","vAlle","alle"],["mTiles","vTiles","tiles"],["nMuur","vMuur","muur"],["nScores","vScores","scores"],["nUit","vUitleg","uitleg"],["nWeek","vWeek","week"]]){if(k!=="home")$(b).setAttribute("aria-pressed",m===k);$(v).hidden=m!==k}$("modeBar").hidden=m!=="les"&&m!=="auto"&&m!=="alle"&&m!=="tiles";$("modeKop").hidden=$("modeBar").hidden;$("nKies").setAttribute("aria-pressed",m!=="home");$("legend").hidden=m!=="les"&&m!=="alle";if(m==="home")renderDay();$("uitleg").className="uitleg";if(m==="alle"){cur=null;alle()}if(m==="les")show();window.scrollTo(0,0)}
 $("mHome").onclick=()=>setMode("home");$("nToday").onclick=()=>setMode("home");$("nKies").onclick=()=>{lastMode="alle";setMode("alle")};$("mTiles").onclick=()=>{lastMode="tiles";setMode("tiles")};
 const meerDicht=()=>{$("setPanel").hidden=true;$("nSet").setAttribute("aria-expanded",false);document.body.classList.remove("meerOpen")};
 $("nSet").onclick=()=>{const o=$("setPanel").hidden;$("setPanel").hidden=!o;$("nSet").setAttribute("aria-expanded",o);document.body.classList.toggle("meerOpen",o)};
@@ -1418,7 +1412,7 @@ const denkTijd=(gen,...ss)=>DAGEXTRA+denkBasis(gen,...ss),denkBasis=(gen,...ss)=
 const tijdTekst=gen=>{const t=[...new Set(genFams(gen).map(f=>opNiv(famTijd(f))+DAGEXTRA))].sort((a,b)=>a-b);return t.length>1?`${t[0]} tot ${t[t.length-1]}`:t[0]};
 // tempotoets: altijd 2 minuten, minder sommen als de stof meer denktijd vraagt
 const toetsN=gen=>{const t=basisTijd(gen);return t<=6?20:t<=8?15:t<=10?12:10};
-const flitsN=(gen,act)=>act==="toets"?6:8;
+const flitsN=(gen,act)=>act==="toets"||act==="sprint"?6:8;
 // Flitssommen met veel fout komen terug: aan het eind van de ronde, de volgende les,
 // en als het dan goed gaat nog na 3 en na 8 lessen. Pas daarna is de som klaar. Alles is van de hele klas.
 let FLASTIG=[],FOUD=[],TEMPO=8,TSTART=8;const WACHT=[1,3,8];
@@ -1535,20 +1529,35 @@ function vroeger(w,l){const dom={},nuD=onderdeel(A[w-1][1].find(x=>x[0]===l)[2])
  return uit.map(x=>uniq(x[2],1)[0])}
 const TRUC={"1-1":["Keer 5 is de helft van keer 10.","8 × 5","40",["8 × 10 = 80","80 : 2 = 40"]],"1-2":["Keer 4 is twee keer verdubbelen.","7 × 4","28",["7 × 2 = 14","14 × 2 = 28"]],"1-3":["Keer 9 is keer 10, en dan één keer eraf.","7 × 9","63",["7 × 10 = 70","70 − 7 = 63"]],"2-6":["Delen is een tafelsom andersom.","35 : 5","7",["Hoeveel keer 5 is 35?","7 × 5 = 35"]],"2-7":["Delen door 4 is twee keer halveren.","28 : 4","7",["28 : 2 = 14","14 : 2 = 7"]],"2-8":["Begin met een tafelsom die je zeker weet.","56 : 8","7",["5 × 8 = 40, nog 16 over","2 × 8 = 16","5 + 2 = 7"]],"3-11":["Reken eerst zonder nul. Zet de nul er daarna achter.","6 × 40","240",["6 × 4 = 24","één nul erachter: 240"]],"3-12":["Tel de nullen van allebei de getallen.","40 × 50","2.000",["4 × 5 = 20","twee nullen erachter: 2.000"]],"3-13":["Een honderdtal heeft twee nullen. Zet ze er aan het eind achter.","6 × 300","1.800",["6 × 3 = 18","twee nullen erachter: 1.800"]],"5-1":["Kijk alleen naar het cijfer rechts van waar je afrondt.","347 ≈ … (tiental)","350",["Kijk naar de 7.","5 of meer is omhoog: 350"]],"5-2":["Bij duizendtallen kijk je alleen naar het honderdtal.","4.650 ≈ … (duizendtal)","5.000",["Kijk naar de 6.","5 of meer is omhoog: 5.000"]],"5-3":["Kijk alleen naar het eerste cijfer achter de komma.","7,48 ≈ … (heel getal)","7",["Kijk naar de 4.","Minder dan 5 is omlaag: 7"]],"6-6":["Zijn boven en onder allebei even? Deel ze door 2.","6/8 = …","3/4",["6 : 2 = 3","8 : 2 = 4"]],"6-7":["Zoek een getal waar je boven én onder door kunt delen.","9/12 = …","3/4",["Allebei in de tafel van 3.","9 : 3 = 3","12 : 3 = 4"]],"6-8":["Doe boven hetzelfde als onder.","3/4 = …/12","9/12",["Onder: 4 × 3 = 12","Boven ook: 3 × 3 = 9"]],"7-11":["Eén uur is 60 minuten.","2 uur en 15 min = … min","135 min",["2 × 60 = 120","120 + 15 = 135"]],"7-12":["Eén minuut is 60 seconden.","2 min en 10 sec = … sec","130 sec",["2 × 60 = 120","120 + 10 = 130"]],"7-13":["Haal er zo vaak mogelijk 60 af. Wat overblijft, zijn de minuten.","145 min = …","2 uur en 25 min",["2 × 60 = 120","145 − 120 = 25"]],"9-1":["Tel de nullen van 10, 100 of 1.000. Die zet je erachter.","36 × 100","3.600",["100 heeft twee nullen.","36 wordt 3.600"]],"9-2":["Haal evenveel nullen weg als er in 10, 100 of 1.000 zitten.","4.500 : 100","45",["100 heeft twee nullen.","4.500 wordt 45"]],"9-3":["Voor elke nul schuiven de cijfers één plaats naar links.","3,45 × 10","34,5",["10 heeft één nul.","Schuif één plaats: 34,5"]],"10-6":["Een kwart is de helft van de helft.","1/4 = … %","25%",["De helft is 50%.","50 : 2 = 25"]],"10-7":["Een tiende is 10%. Een vijfde is het dubbele: 20%.","3/5 = … %","60%",["1/5 is 20%.","3 × 20 = 60"]],"10-8":["Procent betekent: van de honderd.","25% = … (breuk)","1/4",["25% is 25/100.","25 : 25 = 1 en 100 : 25 = 4"]],"11-11":["1 kilometer is 1.000 meter.","2,5 km = … m","2.500 m",["2,5 × 1.000 = 2.500"]],"11-12":["1 meter is 100 centimeter.","1,2 m = … cm","120 cm",["1,2 × 100 = 120"]],"11-13":["Elke stap naar een kleinere maat is keer 10.","3,5 cm = … mm","35 mm",["1 cm is 10 mm.","3,5 × 10 = 35"]],"13-1":["Maak eerst de tafelsom. Zet daarna alle nullen erachter.","60 × 700","42.000",["6 × 7 = 42","drie nullen erachter: 42.000"]],"13-2":["Dek de nullen af en deel wat overblijft.","2.400 : 6","400",["24 : 6 = 4","twee nullen terug: 400"]],"13-3":["Haal bij allebei evenveel nullen weg.","1.200 : 40","30",["120 : 4 = 30"]],"14-6":["Reken in tienden.","6 × 0,4","2,4",["0,4 is 4 tienden.","6 × 4 = 24 tienden","24 tienden is 2,4"]],"14-7":["Keer 0,5 is de helft. Keer 0,25 is een kwart.","18 × 0,5","9",["18 : 2 = 9"]],"14-8":["Reken in tienden.","2,4 : 6","0,4",["2,4 is 24 tienden.","24 : 6 = 4 tienden","4 tienden is 0,4"]],"15-11":["1 kilogram is 1.000 gram.","1,5 kg = … g","1.500 g",["1,5 × 1.000 = 1.500"]],"15-12":["1.000 gram is 1 kilogram. Terug is dus delen door 1.000.","750 g = … kg","0,75 kg",["750 : 1.000 = 0,75"]],"15-13":["1 ton is 1.000 kilogram. 1 gram is 1.000 milligram.","2,5 ton = … kg","2.500 kg",["2,5 × 1.000 = 2.500"]],"17-1":["Een kwart is de helft van de helft.","1/4 van 36 = …","9",["36 : 2 = 18","18 : 2 = 9"]],"17-2":["Deel door het getal onder de streep.","1/5 van 45 = …","9",["45 : 5 = 9"]],"17-3":["Reken eerst één deel uit.","3/4 van 36 = …","27",["1/4 deel: 36 : 4 = 9","3 delen: 3 × 9 = 27"]],"18-6":["50% is de helft. 10% is delen door 10.","10% van 80 = …","8",["80 : 10 = 8"]],"18-7":["25% is een kwart. 1% is delen door 100.","25% van 60 = …","15",["60 : 4 = 15"]],"18-8":["Reken eerst 10% uit. Ga vanaf daar verder.","30% van 70 = …","21",["10% is 70 : 10 = 7","3 × 7 = 21"]],"19-11":["Tel er eerst de tientallen bij en dan de rest.","46 + 38","84",["46 + 30 = 76","76 + 8 = 84"]],"19-12":["Haal er eerst de tientallen af en dan de rest.","73 − 28","45",["73 − 20 = 53","53 − 8 = 45"]],"19-13":["Ga eerst naar het volgende tiental.","64 + … = 100","36",["64 + 6 = 70","70 + 30 = 100","6 + 30 = 36"]],"21-1":["Een breuk is een deelsom: boven gedeeld door onder.","12/4 = …","3",["12 : 4 = 3"]],"21-2":["Hoe vaak past het onderste getal erin? Dat zijn de helen.","17/5 = …","3 2/5",["3 × 5 = 15","17 − 15 = 2 over"]],"21-3":["Helen keer onder, en dan boven erbij.","2 3/4 = …/4","11/4",["2 × 4 = 8","8 + 3 = 11"]],"22-6":["Kijk alleen naar het laatste cijfer.","Welk getal is deelbaar door 5: 123, 235 of 342?","235",["235 eindigt op 5","Bij 5 is het laatste cijfer een 0 of een 5"]],"22-7":["Kijk alleen naar de laatste twee cijfers.","Welk getal is deelbaar door 4: 314, 316 of 318?","316",["De laatste twee cijfers: 16","16 : 4 = 4"]],"22-8":["Tel alle cijfers bij elkaar op.","Welk getal is deelbaar door 3: 370, 471 of 572?","471",["4 + 7 + 1 = 12","12 : 3 = 4"]],"23-11":["1 vierkante meter is 100 vierkante decimeter.","2,5 m² = … dm²","250 dm²",["2,5 × 100 = 250"]],"23-12":["Bij oppervlakte is elke stap keer 100.","3 dm² = … cm²","300 cm²",["1 dm² is 100 cm².","3 × 100 = 300"]],"23-13":["1 hectare is 10.000 m². 1 km² is 100 hectare.","2 ha = … m²","20.000 m²",["2 × 10.000 = 20.000"]],"25-1":["Splits de 7 in 5 en 2.","8 × 7","56",["8 × 5 = 40","8 × 2 = 16","40 + 16 = 56"]],"25-2":["Denk aan de tafelsom die erbij hoort.","72 : 8","9",["Hoeveel keer 8 is 72?","9 × 8 = 72"]],"25-3":["Het ontbrekende getal vind je door te delen.","6 × … = 42","7",["42 : 6 = 7"]],"26-6":["Kwadraat betekent: het getal keer zichzelf.","6² = …","36",["6 × 6 = 36"]],"26-7":["Reken keer zichzelf, niet keer 2.","8² = …","64",["8 × 8 = 64"]],"26-8":["Een wortel is een kwadraat terug.","√81 = …","9",["Welk getal keer zichzelf is 81?","9 × 9 = 81"]],"27-11":["1 liter is 10 deciliter, 100 centiliter of 1.000 milliliter.","3 l = … cl","300 cl",["3 × 100 = 300"]],"27-12":["Bedenk eerst hoeveel er in één liter past.","0,75 l = … ml","750 ml",["1 liter is 1.000 ml.","0,75 × 1.000 = 750"]],"27-13":["1 kubieke decimeter is precies 1 liter.","2,5 dm³ = … l","2,5 l",["1 dm³ is 1 liter.","Het getal blijft dus gelijk."]],"29-1":["Reken in tienden.","0,7 + 0,5","1,2",["7 + 5 = 12 tienden","12 tienden is 1,2"]],"29-2":["Reken in tienden.","1,4 − 0,6","0,8",["14 − 6 = 8 tienden","8 tienden is 0,8"]],"29-3":["Zorg dat allebei evenveel cijfers achter de komma hebben.","0,5 + 0,25","0,75",["0,5 is evenveel als 0,50.","50 + 25 = 75 honderdsten"]],"30-6":["Een priemgetal zit alleen in de tafel van 1 en van zichzelf.","Welk getal is een priemgetal: 9, 13 of 15?","13",["9 = 3 × 3","15 = 3 × 5","In 13 past niets"]],"30-7":["Probeer te delen door 2, 3, 5 en 7.","Welk getal is een priemgetal: 21, 29 of 49?","29",["21 : 3 = 7","49 : 7 = 7","Bij 29 lukt niets"]],"30-8":["Tel de cijfers op. Zit dat in de tafel van 3? Dan is het geen priemgetal.","Welk getal is een priemgetal: 27, 31 of 39?","31",["2 + 7 = 9","3 + 9 = 12","3 + 1 = 4"]],"31-11":["Splits in tientallen en de rest.","het dubbele van 47 = …","94",["40 × 2 = 80","7 × 2 = 14","80 + 14 = 94"]],"31-12":["Halveer eerst de tientallen, dan de rest.","de helft van 86 = …","43",["80 : 2 = 40","6 : 2 = 3","40 + 3 = 43"]],"31-13":["Splits bij de komma.","het dubbele van 3,6 = …","7,2",["3 × 2 = 6","0,6 × 2 = 1,2","6 + 1,2 = 7,2"]],"33-1":["Reken zonder komma. Zet de komma daarna terug.","7 × 0,8","5,6",["7 × 8 = 56 tienden","56 tienden is 5,6"]],"33-2":["Keer 0,1 is delen door 10.","35 × 0,1","3,5",["35 : 10 = 3,5"]],"33-3":["Reken in tienden.","4,8 : 6","0,8",["48 : 6 = 8 tienden","8 tienden is 0,8"]],"34-6":["Keer gaat voor plus en min.","5 + 3 × 4","17",["Eerst: 3 × 4 = 12","Dan: 5 + 12 = 17"]],"34-7":["Delen gaat voor plus en min.","20 − 12 : 4","17",["Eerst: 12 : 4 = 3","Dan: 20 − 3 = 17"]],"34-8":["Reken altijd eerst uit wat tussen haakjes staat.","4 × (9 − 3)","24",["Eerst: 9 − 3 = 6","Dan: 4 × 6 = 24"]],"35-11":["Maak er honderdsten van.","2/5 = … %","40%",["5 × 20 = 100","2 × 20 = 40"]],"35-12":["Een achtste is de helft van een kwart.","1/8 = … %","12,5%",["Een kwart is 25%.","25 : 2 = 12,5"]],"35-13":["Kijk hoe vaak het onderste getal in 100 past.","3/20 = … %","15%",["20 × 5 = 100","3 × 5 = 15"]]};
 // ---- snelle start: 20 basissommen, alle antwoorden pas aan het eind.
-// De moeilijke tafelsommen komen het vaakst terug: 6 t/m 9 onderling om de twee à drie lessen, 3 en 4 keer 6 t/m 9 om de vier, de rest om de negen.
-const TAFELS=(()=>{const h=[],m=[],e=[];for(let a=2;a<10;a++)for(let b=a;b<10;b++)(a>5?h:(a===3||a===4)&&b>5?m:e).push([a,b]);const mix_=(r,k)=>r.map((_,i)=>r[(i*k+1)%r.length]);return[[mix_(h,3),4,3],[mix_(m,3),2,2],[mix_(e,5),2,1]]})();
+// Elke week staan drie lastige tafelsommen centraal: elke les in de start (om en om keer en delen) en nog een keer aan het eind.
+// Daarnaast rouleren de andere tafels, de moeilijke het vaakst. Wat gisteren een keersom was, komt vandaag terug als deelsom.
+const TAFELS=(()=>{const h=[],m=[],e=[];for(let a=2;a<10;a++)for(let b=a;b<10;b++)(a>5?h:(a===3||a===4)&&b>5?m:e).push([a,b]);const mix_=(r,k)=>r.map((_,i)=>r[(i*k+1)%r.length]);return[mix_(h,3),mix_(m,3),mix_(e,5)]})();
+const DRIE=w=>{const[h,m]=TAFELS;return[h[(w-1)*2%10],h[((w-1)*2+1)%10],m[(w-1)%8]]};
+const neem=(r,start,n,niet)=>{const u=[];for(let i=0;i<r.length&&u.length<n;i++){const x=r[(start+i)%r.length];if(!niet.includes(x))u.push(x)}return u};
+const rouleer=(w,pos,niet)=>[[0,3],[1,1],[2,2]].flatMap(([i,n])=>neem(TAFELS[i],pos*n,n,niet));
+const feit=q=>{const p=feitPaar(q);return p?[...p].sort().join("x"):q};
+const keerSom=x=>{const[a,b]=shuffle(x);return{q:`${a} × ${b}`,a:String(a*b),fam:"t"}},deelSom=x=>{const[a,b]=shuffle(x);return{q:`${a*b} : ${a}`,a:String(b),fam:"d"}};
 const STARTN=20,startTijd=()=>[110,90,75][NIV-1];
-function snelleStart(w,l){const pos=(w-1)*5+(l-1)%5,keer=[],deel=[];
- for(const[r,nk,nd]of TAFELS){const L=r.length,nu=Array.from({length:nk},(_,i)=>(pos*nk+i)%L);nu.forEach(i=>keer.push(r[i]));for(let i=0,n=0;n<nd;i++){const k=(pos*nd+i)%L;if(!nu.includes(k)){deel.push(r[k]);n++}}}
- const tafels=shuffle([...keer.map(x=>{const[a,b]=shuffle(x);return{q:`${a} × ${b}`,a:String(a*b),fam:"t"}}),...deel.map(x=>{const[a,b]=shuffle(x);return{q:`${a*b} : ${a}`,a:String(b),fam:"d"}})]);
- // drie sommen van vroeger, alleen als ze kort en snel te maken zijn; de rest is optellen, aftrekken, verdubbelen of keer een tiental
- const oud=[];for(let t=0;t<12&&oud.length<3;t++)for(const s of vroeger(w,l))if(oud.length<3&&s.q.length<=20&&!/^(gn|pf|v4|af4|b\d)$/.test(s.fam)&&!oud.some(o=>o.q===s.q||o.fam===s.fam))oud.push(s);
- const extra=[],F=["n1","o1","v2","o2","v1"];for(let i=0;tafels.length+extra.length+oud.length<STARTN;i++){const s=g(F[(pos+i)%5])();s.q=s.q.replace(/^(het|de) /,"");if(![...extra,...oud].some(x=>x.q===s.q))extra.push(s)}
+function snelleStart(w,l){const pos=(w-1)*5+(l-1)%5+36,drie=DRIE(w),dag=(l-1)%5,keer=rouleer(w,pos,drie),deel=rouleer(w,pos-1,[...drie,...keer]);
+ const tafels=shuffle([...drie.map(dag%2?deelSom:keerSom),...keer.map(keerSom),...deel.map(deelSom)]);
+ // twee sommen van de vorige les en twee van langer geleden, alleen als ze kort en snel te maken zijn; de rest is optellen, aftrekken, verdubbelen of keer een tiental
+ const past=s=>s&&s.q.length<=20&&!/^(gn|pf|v4|af4|b\d)$/.test(s.fam),ls=A[w-1][1],nu=ls.findIndex(x=>x[0]===l),vorig=nu>0?ls[nu-1]:w>1?A[w-2][1][2]:null,oud=[];
+ const erbij=(s,max)=>{if(past(s)&&oud.length<max&&![...tafels,...oud].some(o=>feit(o.q)===feit(s.q)))oud.push(s)};
+ if(vorig)for(let t=0;t<20&&oud.length<2;t++)erbij(uniq(vorig[2],1)[0],2);
+ const n1=oud.length;for(let t=0;t<12&&oud.length<n1+2;t++)for(const s of vroeger(w,l))if(!oud.slice(n1).some(o=>o.fam===s.fam))erbij(s,n1+2);
+ const extra=[],F=["n1","o1","v2","o2","v1"];for(let i=0;tafels.length+extra.length+oud.length<STARTN;i++){const s=g(F[(pos+i)%5])();s.q=s.q.replace(/^(het|de) /,"");if(![...tafels,...extra,...oud].some(x=>x.q===s.q))extra.push(s)}
  return[...tafels,...extra,...oud]}
 function startSteps(S,K,w,l,N,flits){const ss=snelleStart(w,l),k=K+" · snelle start",r=v=>`<div class="snelG">${grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>16?"aLang":(s.q+s.a).length>11?"aMid":""}">${v?vol(s):zonder(s)}</span>`,4)}</div>`;
  const extra=[48,24,36,60,12,72,100,40,18,56][((w-1)*5+(l-1)%5)%10];
  S.push({k,dur:startTijd(),snel:1,html:()=>r(0)+`<p class="snelKl"><b>Klaar?</b> Bedenk zoveel mogelijk sommen met antwoord ${extra}.</p>`},{k,dur:3,html:()=>big("Stop! Pen neer.","red")},{k:k+" · kijk zelf na",dur:25,snel:1,tel:STARTN,html:()=>r(1)},
-  {k,dur:14,html:()=>big("Hoeveel goed?")+`<p class="sprintNa">Schrijf je score achter in je schrift. Heb je er meer dan de vorige keer?</p><p class="sprintNa">Veeg daarna je bordje schoon.</p>`})}
+  {k,dur:18,html:()=>big("Hoeveel goed?")+`<ol class="aRules stapL"><li>Schrijf je <b>score</b> in je schrift. Is het meer dan de vorige keer?</li><li>Schrijf <b>één som</b> op die je nog niet snel wist, met het antwoord.</li><li>Veeg je bordje schoon.</li></ol>`})}
+const drieTekst=w=>{const t=DRIE(w).map(([a,b])=>`${a} × ${b}`);return `${t[0]}, ${t[1]} en ${t[2]}`};
+// einde van de les: de drie sommen van de week andersom, twee flitssommen van vandaag en de eigen som uit het schrift
+let DAGSOM={k:"",s:[]};
+function weetNog(S,K,w,l,gen){const dag=(l-1)%5,k=K+" · weet je het nog?",v=DAGSOM.k===w+"-"+l?DAGSOM.s:[],r=DRIE(w).map(dag%2?keerSom:deelSom);
+ for(const x of [...v,...uniq(gen,12)])if(r.length<5&&!r.some(y=>feit(y.q)===feit(x.q)))r.push(kortQ(x));
+ const eigen=dag===4?"al je eigen sommen":"je eigen som",g_=t=>grid([...r,null],(s,i)=>`<span class="aN">${i+1}.</span> <span class="${s&&(s.q+s.a).length>30?"aXL":s&&(s.q+s.a).length>22?"aLang":!s?"eigenS":""}">${s?t?vol(s):zonder(s):t?"kijk in je schrift":eigen}</span>`,3);
+ S.push({k,dur:26,html:()=>`<h2 class="aH">Weet je het nog?</h2><p class="spelKort">Schrift dicht. Schrijf de antwoorden op.</p>`+g_(0)},{k,dur:10,kijk:1,html:()=>`<h2 class="aH">Kijk zelf na</h2>`+g_(1)})}
 // eerste flitssom met de truc van vandaag erboven
 function trucSom(S,k,w,l,gen){const[zin,q,a,st]=TRUC[w+"-"+l],s={q,a},h=`<p class="trucKl"><b>Truc:</b> ${D(zin)}</p>`;
  S.push({k,som:1,dur:denkTijd(gen,s)+4,html:()=>h+big(zonder(s))},{k,dur:3,html:()=>`<p class="cue">Bordjes omhoog!</p>`+h+big(zonder(s))},{k,dur:KIJK+2,kijk:1,tel:1,html:()=>h+`<div class="pop">${big(vol(s))}</div><p class="manier">${st.map(D).join(" &nbsp;·&nbsp; ")}</p>`+NAKIJK})}
@@ -1569,26 +1578,26 @@ function groeiView(){const o=leesJ("rs-tempo",{}),t=leesTerug(),r=Object.entries
  <div class="row center"><button class="go xl" id="uitVerder">Sluiten</button></div></div>`;
  document.body.appendChild(d);const weg=()=>d.remove();d.querySelector("#uitVerder").onclick=weg;d.onclick=e=>{if(e.target===d)weg()}}
 function build(w,l,deel=0){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||[];if(!gen)return[];const toets=act==="toets";const S=[];DAGEXTRA=dagExtra(w,l);const K=`Lesweek ${w} · les ${nr}`;
- const N=flitsN(gen,act);S.push({k:K,start:1,html:()=>`<h2 class="aH">${esc(flits)}</h2><ol class="aRules stapL"><li><b>Snelle start.</b> Zet 1 t/m ${STARTN} op je wisbordje. Schrijf alleen de antwoorden op.</li><li><b>Kijk zelf na.</b> Schrijf je score achter in je schrift. Zo zie je of je vooruitgaat.</li><li><b>Flitsen.</b> Dan één som tegelijk. Balk leeg? Alle bordjes omhoog.${PLUS&&!toets?` Kies ★ basis of ★★ plus.`:""}</li></ol><p class="sub kl">${STARTN} basissommen in ${{75:"iets meer dan een minuut",90:"anderhalve minuut",110:"bijna 2 minuten"}[startTijd()]}, dan ${N} sommen van vandaag</p>`});if(deel===2)S.length=0;else{
+ const N=flitsN(gen,act);S.push({k:K,start:1,html:()=>`<h2 class="aH">${esc(flits)}</h2><ol class="aRules stapL"><li><b>Snelle start.</b> Zet 1 t/m ${STARTN} op je wisbordje. Schrijf alleen de antwoorden op.</li><li><b>Kijk zelf na.</b> Schrijf je score en één lastige som in je schrift.</li><li><b>Flitsen.</b> Dan één som tegelijk. Balk leeg? Alle bordjes omhoog.${PLUS&&!toets?` Kies ★ basis of ★★ plus.`:""}</li></ol><p class="drieW"><b>Deze week extra:</b> ${drieTekst(w)}</p>`});if(deel===2)S.length=0;else{
  startSteps(S,K,w,l,N,flits);muurSteps(S,K);
  const tr=TRUC[w+"-"+l],uit=tr?tr[1]:"",M=tr?N-1:N;let paren=[];for(let t=0;t<20&&paren.length<M;t++)for(const x of reeks(gen,N))if(paren.length<M&&!paren.includes(x)&&x.every(y=>!y||y.q!==uit&&(t>15||!paren.some(z=>z.some(v=>v&&v.q===y.q)))))paren.push(x);if(tr)trucSom(S,`${K} · som 1 van ${N}`,w,l,gen);
  paren.forEach(([b_,p_],j)=>{const i=tr?j+1:j,k=`${K} · som ${i+1} van ${N}`,kop=!i;
   const slot=j===paren.length-1;S.push({k:slot?k+" · laatste som":k,som:1,dur:denkTijd(gen,b_,p_),html:()=>somHtml(b_,p_,false,kop)});
   S.push({k,dur:3,html:()=>`<p class="cue">Bordjes omhoog!</p>`+somHtml(b_,p_,false,false)});
-  S.push({k,dur:KIJK,kijk:1,tel:1,html:()=>somHtml(b_,p_,true)+(kop?NAKIJK:"")});
+  S.push({k,dur:KIJK,kijk:1,tel:1,qs:p_||b_,html:()=>somHtml(b_,p_,true)+(kop?NAKIJK:"")});
   if(slot)S.push({k:K+" · uitslag",stop:1,eind:1,html:()=>""});
   });
  }const nu=(k,t,html,d=3)=>({k,dur:d,html:()=>`<p class="cue">${t}</p>`+html()});
  const eerder=A[w-1][1].findIndex(x=>x[3]===act)<A[w-1][1].findIndex(x=>x[0]===l),regels_=(t,kort,lijst)=>eerder?`<h2 class="aH">${t}</h2><p class="spelKort">${kort}</p>`:rules(t,lijst);
  const c=deel===1?"":act,KA=`${K} · ${wvName(act)}`;
- if(c==="soz"){const N2=Math.max(8,Math.min(12,Math.floor(180/(denkTijd(gen)+4+KIJK))));S.push({k:KA,html:()=>regels_("Staan of zitten","Klopt de som? Ga staan. Klopt hij niet? Blijf zitten. Schrijf altijd het goede antwoord op.",["Er komt een som met een antwoord. Reken zelf na en schrijf het goede antwoord op.","Balk leeg? Klopt de som: ga staan. Klopt hij niet: blijf zitten.","Laat je bordje zien. Zo ziet iedereen dat je zelf gerekend hebt."])});
+ if(c==="soz"){const N2=Math.max(8,Math.min(12,Math.floor(165/(denkTijd(gen)+4+KIJK))));S.push({k:KA,html:()=>regels_("Staan of zitten","Klopt de som? Ga staan. Klopt hij niet? Blijf zitten. Schrijf altijd het goede antwoord op.",["Er komt een som met een antwoord. Reken zelf na en schrijf het goede antwoord op.","Balk leeg? Klopt de som: ga staan. Klopt hij niet: blijf zitten.","Laat je bordje zien. Zo ziet iedereen dat je zelf gerekend hebt."])});
   const ss=uniq(gen,N2),w2=new Set([...Array(N2).keys()].sort(()=>Math.random()-.5).slice(0,Math.floor(N2/2)));ss.forEach((s,i)=>{const f=w2.has(i)?(fouten(s)[0]||wrong(s.a)):null,k=`${KA} · ${i+1} van ${N2}`,h=()=>big(vol({q:s.q,a:f||s.a},false));
    S.push({k,som:1,dur:denkTijd(gen,s)+1,html:h},nu(k,"Staan of zitten!",h),{k,dur:KIJK,kijk:1,html:()=>h()+`<p class="sub ${f?"red":"okT"}" style="font-size:clamp(24px,4vw,44px)">${f?"\u2718 Klopt niet. Het is "+D(s.a):"\u2714 Klopt: staan!"}</p>`})})}
  if(c==="bingo"){const ss=uniq(gen,12,9);S.push({k:KA,html:()=>regels_("Bingo","Teken een rooster van 3 bij 3 en vul 9 van deze 12 antwoorden in.",["Teken een rooster van 3 bij 3 op je wisbordje.","Kies 9 van deze 12 antwoorden en zet ze in je rooster.","Zie je de som? Kruis het antwoord aan. Drie op een rij is bingo!"])+grid([...ss].sort((p,q)=>p.a.localeCompare(q.a,"nl",{numeric:true})),s=>`<b>${D(s.a)}</b>`,6)});ss.forEach((s,i)=>{const k=`${KA} · som ${i+1} van 12`;S.push({k,som:1,dur:Math.min(12,denkTijd(gen,s)+2),html:()=>big(zonder(s))+`<p class="sub">Reken uit. Staat het antwoord in je rooster? Streep het door.</p>`},{k,dur:3,kijk:1,html:()=>`<div class="pop">${big(vol(s))}</div>`})});S.push({k:`${KA} · antwoorden`,dur:12,html:()=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${vol(s)}</span>`,3)})}
- if(c==="zdf"){const N2=Math.max(4,Math.min(7,Math.floor(185/(denkTijd(gen)*2+10+KIJK))));S.push({k:KA,html:()=>regels_("Zoek de fout","Eén van de drie sommen is fout. Schrijf het nummer en het goede antwoord op.",["Er staan drie sommen op het bord. Eén is fout.","Reken ze alle drie na. Schrijf het nummer van de foute som en het goede antwoord op.","Balk leeg? Alle bordjes tegelijk omhoog."])});
+ if(c==="zdf"){const N2=Math.max(4,Math.min(7,Math.floor(170/(denkTijd(gen)*2+10+KIJK))));S.push({k:KA,html:()=>regels_("Zoek de fout","Eén van de drie sommen is fout. Schrijf het nummer en het goede antwoord op.",["Er staan drie sommen op het bord. Eén is fout.","Reken ze alle drie na. Schrijf het nummer van de foute som en het goede antwoord op.","Balk leeg? Alle bordjes tegelijk omhoog."])});
   for(let r=0;r<N2;r++){const ss=uniq(gen,3).map(kortQ),f=rnd(0,2),fa=(fouten(ss[f])[0]||wrong(ss[f].a)),k=`${KA} · ronde ${r+1} van ${N2}`,h=rv=>grid(ss,(s,i)=>`<b class="aL">${i+1}</b> ${vol({q:s.q,a:i===f?fa:s.a},false)}${rv?`<div class="${i===f?"red":"okT"}">${i===f?"\u2718 Fout. Goed is: "+D(s.a):"\u2714 Klopt"}</div>`:""}`,1);
    S.push({k,som:1,dur:denkTijd(gen,...ss)*2+4,html:()=>h(false)},nu(k,"Bordjes omhoog!",()=>h(false)),{k,dur:KIJK+3,kijk:1,html:()=>h(true)})}}
- if(c==="duo"){const ss=uniq(gen,12).map(kortQ),DT=70;const g12=a=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${a?vol(s):zonder(s)}</span>`,3);S.push({k:KA,html:()=>regels_("Flitsduo","Kies samen een som. Schrijf allebei het antwoord op en laat het tegelijk zien.",["Werk in tweetallen. Wijs samen een som aan.","Schrijf allebei het antwoord op en laat het tegelijk zien.","Hetzelfde? Volgende som. Verschillend? Reken samen na."])});S.push({k:`${KA} · ronde 1`,dur:DT,html:()=>g12(false)});S.push({k:KA,dur:7,html:()=>big("Nog een keer!")+`<p class="sprintNa">Nu van achter naar voren. Hoeveel sommen halen jullie?</p>`});S.push({k:`${KA} · ronde 2`,dur:DT,html:()=>g12(false)});S.push({k:`${KA} · kijk zelf na`,dur:25,html:()=>g12(true)})}
+ if(c==="duo"){const ss=uniq(gen,12).map(kortQ),DT=60;const g12=a=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${a?vol(s):zonder(s)}</span>`,3);S.push({k:KA,html:()=>regels_("Flitsduo","Kies samen een som. Schrijf allebei het antwoord op en laat het tegelijk zien.",["Werk in tweetallen. Wijs samen een som aan.","Schrijf allebei het antwoord op en laat het tegelijk zien.","Hetzelfde? Volgende som. Verschillend? Reken samen na."])});S.push({k:`${KA} · ronde 1`,dur:DT,html:()=>g12(false)});S.push({k:KA,dur:7,html:()=>big("Nog een keer!")+`<p class="sprintNa">Nu van achter naar voren. Hoeveel sommen halen jullie?</p>`});S.push({k:`${KA} · ronde 2`,dur:DT,html:()=>g12(false)});S.push({k:`${KA} · kijk zelf na`,dur:25,html:()=>g12(true)})}
  if(c==="dictee"){const N2=Math.max(10,Math.min(15,Math.floor(150/(denkTijd(gen)+2)))),ss=uniq(gen,N2);S.push({k:KA,html:()=>regels_("Sommendictee",`Zet 1 t/m ${N2} onder elkaar. Schrijf alleen de antwoorden op.`,[`Zet de nummers 1 t/m ${N2} onder elkaar.`,"Schrijf alleen het antwoord op.","Weet je er één niet? Zet een streepje en ga door."])});ss.forEach((s,i)=>S.push({k:`${KA} · som ${i+1} van ${N2}`,som:1,dur:denkTijd(gen,s)+2,html:()=>big(zonder(s))}));S.push({k:`${KA} · kijk zelf na`,dur:25,html:()=>grid(ss.map(kortQ),(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${vol(s)}</span>`,3)})}
  if(c==="sprint"){const TN=toetsN(gen),ss=uniq(gen,TN).map(kortQ),tw=shuffle([...ss]),SD=basisTijd(gen)<=6?60:90,wat=SD===60?"1 minuut":"anderhalve minuut",ND=Math.max(24,TN*2);
   const g_=(r,v)=>grid(r,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${v?vol(s):zonder(s)}</span>`,TN>15?4:3);
@@ -1599,6 +1608,7 @@ function build(w,l,deel=0){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||
   S.push({k:KA,dur:12,html:()=>big("Hoeveel had je er meer goed?")+`<p class="sprintNa">Eén meer is al winst.</p>`})}
  if(c==="toets"){const TN=toetsN(gen),ss=uniq(gen,TN).map(kortQ);S.push({k:KA,html:()=>rules(`Tempotoets: ${TN} sommen in 2 min`,[`Zet de nummers 1 t/m ${TN} onder elkaar.`,"Schrijf alleen de antwoorden op.","Weet je er één niet? Sla hem over."])});S.push({k:KA,dur:120,html:()=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${zonder(s)}</span>`,TN>15?4:3)});S.push({k:KA,dur:8,html:()=>big("Stop! Pen neer.","red")+`<p class="sprintNa">Pak een andere kleur. Kijk zelf na.</p>`});S.push({k:`${KA} · kijk zelf na`,dur:Math.max(24,TN*2),html:()=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${vol(s)}</span>`,TN>15?4:3)})}
  if(deel===1)return S;
+ weetNog(S,K,w,l,gen);
  S.push({k:K,slot:1,html:()=>`<h2 class="aH">Klaar!</h2><div class="row center"><button class="go xl" id="arVolg">${flow===2?"Les klaar ✓":"Terug"}</button></div>`,after:()=>{$("arVolg").onclick=()=>volgendeStap();if(flow===2)volgendeStap()}});
  return S}
 function volgende(w,l){const ls=A[w-1][1].map(x=>x[0]),i=ls.indexOf(l);if(i<ls.length-1)return[w,ls[i+1]];return[Math.min(36,w+1),A[Math.min(36,w+1)-1][1][0][0]]}
@@ -1609,7 +1619,7 @@ $("aw").onchange=()=>autoSel(+$("aw").value,A[+$("aw").value-1][1][0][0]);
 $("al").onclick=e=>{const b=e.target.closest("button");if(b)autoSel(+$("aw").value,+b.dataset.l)};
 let AUTOGAME=false;
 let DEEL=0;
-function startAuto(deel=0){DEEL=deel;TEMPO=TSTART=tempoVan(tKey());FOUD=[];RS=build(curAuto[0],curAuto[1],deel);ri=0;{FLASTIG=[];const n=RS.filter(x=>x.tel).length;AUTOGAME=n>0;if(AUTOGAME)arNieuw("flits-"+curAuto[0]+"-"+curAuto[1],n)}const s=A[curAuto[0]-1][1].find(x=>x[0]===curAuto[1]);setHead(s[1],`Lesweek ${curAuto[0]} · les ${s[0]} · ${wvName(s[3])} · ${tijdTekst(s[2])} sec per som`);tab("auto");runStep()}
+function startAuto(deel=0){DEEL=deel;TEMPO=TSTART=tempoVan(tKey());FOUD=[];RS=build(curAuto[0],curAuto[1],deel);ri=0;if(deel===1)DAGSOM={k:curAuto.join("-"),s:RS.filter(x=>x.qs).slice(0,3).map(x=>x.qs)};{FLASTIG=[];const n=RS.filter(x=>x.tel).length;AUTOGAME=n>0;if(AUTOGAME)arNieuw("flits-"+curAuto[0]+"-"+curAuto[1],n)}const s=A[curAuto[0]-1][1].find(x=>x[0]===curAuto[1]);setHead(s[1],`Lesweek ${curAuto[0]} · les ${s[0]} · ${wvName(s[3])} · ${tijdTekst(s[2])} sec per som`);tab("auto");runStep()}
 function homeUpd(){if(typeof renderDay==="function")renderDay()}
 $("aStart").onclick=()=>{lastMode="auto";flow=0;startAuto()};
 // koppeling vanuit Per les: blok b, les n -> lesweek (b-1)*4 + week
@@ -2184,7 +2194,7 @@ function stil(){parts.length=0;try{cx.clearRect(0,0,cv.width,cv.height)}catch(e)
 const _rs3=runStep;runStep=function(){_rs3();const st=RS[ri];if(!st)return;const h_=$("arStage").innerHTML;
  if(h_.includes('class="cue"')){stil();sfx("gong");say((h_.match(/class="cue">([^<]*)/)||[])[1]||"Bordjes omhoog!")}
  else if(st.dur&&st.dur!==5)stil()};
-// ---------- uitleg en spelkaarten
+// ---------- uitleg
 const HELP=[
  ["Te snel of te langzaam","Klik tijdens de les op <b>Opties</b> en kies Rustig, Gewoon of Pittig. Dat werkt meteen en blijft zo staan."],
  ["Even stoppen","Klik op <b>Pauze</b>. Met <b>Vorige</b> ga je een som terug, met <b>← Vandaag</b> stop je de les."],
@@ -2193,8 +2203,8 @@ const HELP=[
  ["Geen geluid","Zet het geluid uit onder <b>Opties</b>."]];
 const kaartLijst=(arr,kop)=>`${kop?`<h2 class="uitKop">${esc(kop)}</h2>`:""}<ol class="plan uitPlan">${arr.map((u,i)=>`<li class="pc"><span class="n"><b>${i+1}</b>${esc(u[0])}${u.length>2?" \u00b7 "+esc(u[1]):""}</span><p>${u.length>2?u[2]:u[1]}</p></li>`).join("")}</ol>`;
 const BRIEF=[["Klaarzetten","Iedereen heeft een wisbordje, een stift en een schrift. Kijk of de les klopt: B1 · W1 · L1 is blok 1, week 1, les 1."],
- ["Flitsen","Klik op Start. Eerst maakt iedereen 20 basissommen op tempo. De kinderen kijken zelf na en schrijven hun score achter in hun schrift. Jij houdt niets bij. Dan komen de sommen van vandaag, één voor één. Balk leeg? Alle bordjes tegelijk omhoog. Het bord gaat vanzelf door naar het spel."],
- ["Spel","Lees de regels hardop voor en klik op Volgende. Het spel loopt vanzelf. Iedereen speelt tegelijk mee. De eerste drie lessen van de week is het hetzelfde spel."],
+ ["Flitsen","Klik op Start. Eerst maakt iedereen 20 basissommen op tempo. De kinderen kijken zelf na. Ze schrijven hun score en één lastige som in hun schrift. Jij houdt niets bij. Dan komen de sommen van vandaag, één voor één. Balk leeg? Alle bordjes tegelijk omhoog. Het bord gaat vanzelf door naar het spel."],
+ ["Spel","Lees de regels hardop voor en klik op Volgende. Het spel loopt vanzelf. De eerste drie lessen van de week is het hetzelfde spel. Aan het eind komen zes sommen terug bij Weet je het nog?"],
  ["Klaar","Klik op Les klaar. Daarna staat de volgende les klaar."]];
 async function briefDownload(){const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Rekenritme voor de vervanger</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;margin:16mm;color:#111111}h1{font-size:24px;margin:0 0 4px}.s{color:#555555;margin:0 0 14px}
@@ -2261,29 +2271,6 @@ let bT=null;$("bTijd").onclick=()=>{const b=$("bTijd");if(bT){clearInterval(bT);
  bT=setInterval(()=>{if($("p-bal").hidden||--t<=0){clearInterval(bT);bT=null;if(!$("p-bal").hidden)sfx("gong");b.textContent=t<=0?"Tijd! Nog een keer":"Start 2 minuten";return}toon()},1000)};
 $("nUit").onclick=()=>{setMode("uitleg");uitView();$("bDown").onclick=briefDownload};
 $("uitDone").onclick=()=>setMode("home");
-// spelkaarten
-const kaartSpellen=()=>Object.keys(C).filter(n=>C[n][1]!=="Les");
-function kaartView(){$("kaartBody").innerHTML=`<p class="mtext">Kaarten voor de spellen die kinderen zelf spelen of die je kort uitlegt. Print ze en leg ze bij de rekenhoek.</p>
- <div class="row"><button class="go" id="kDown">Download om te printen</button><button id="kCopy">Kopieer als tekst</button><span id="kMeld" class="mtext"></span></div>
- <div class="pick kZoekRij"><label for="kZoek">Zoeken</label><input type="search" id="kZoek" placeholder="naam of materiaal…" autocomplete="off"></div>
- <div class="kaarten" id="kaarten">${kaartSpellen().map(n=>kaartHtml(n)).join("")}</div>`;
- $("kDown").onclick=kaartDownload;$("kCopy").onclick=kaartKopie;
- if($("kZoek"))$("kZoek").oninput=()=>{const q=$("kZoek").value.trim().toLowerCase();
-  const ns=kaartSpellen().filter(n=>!q||(n+" "+(C[n][2]||"")+" "+(C[n][3]||"")).toLowerCase().includes(q));
-  $("kaarten").innerHTML=ns.length?ns.map(n=>kaartHtml(n)).join(""):`<p class="leeg">Geen kaarten met deze zoekterm.</p>`}}
-function kaartHtml(n){const r=C[n];return `<div class="kaart"><h3>${esc(n)}</h3><p>${esc(kort(r[3]))}</p><p class="kNodig"><b>Nodig:</b> ${esc(r[2])}${r[5]?` · <b>Boek:</b> p. ${r[5]}`:""}</p><p class="kInz">${esc(r[0])} · ${esc(r[1])}</p></div>`}
-function kaartTekst(){return kaartSpellen().map(n=>{const r=C[n];return `${n}\n${kort(r[3])}\nNodig: ${r[2]}${r[5]?` · Boek: p. ${r[5]}`:""}\n`}).join("\n")}
-function kaartKopie(){try{navigator.clipboard.writeText(kaartTekst()).then(()=>{$("kMeld").textContent="Gekopieerd. Plak het in Word en print het.";sfx("ding")},()=>{$("kMeld").textContent="Kopiëren lukte niet."})}catch(e){$("kMeld").textContent="Kopiëren lukte niet."}}
-async function kaartDownload(){const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Spelkaarten rekenen groep 8</title>
-<style>body{font:14px/1.45 system-ui,sans-serif;margin:14mm;color:#111111}h1{font-size:20px}
-.k{break-inside:avoid;border:2px solid #111111;border-radius:8px;padding:10px 12px;margin:0 0 8px}
-.k h3{margin:0 0 4px;font-size:16px}.k p{margin:3px 0}.n{color:#444444;font-size:13px}
-@media print{@page{margin:12mm}.wrap{columns:2;column-gap:10mm}}</style></head><body>
-<h1>Spelkaarten rekenen groep 8</h1><div class="wrap">${kaartSpellen().map(n=>{const r=C[n];
- return `<div class="k"><h3>${esc(n)}</h3><p>${esc(kort(r[3]))}</p><p class="n"><b>Nodig:</b> ${esc(r[2])}${r[5]?` &middot; <b>Boek:</b> p. ${r[5]}`:""}</p></div>`}).join("")}</div></body></html>`;
- const hoe=await bewaarBestand("Spelkaarten rekenen groep 8.html",doc);
- $("kMeld").textContent=hoe?"Opgeslagen. Open het bestand en druk op Ctrl+P.":"Opslaan lukte niet. Gebruik Kopieer als tekst.";if(hoe)sfx("ding")}
-$("nKaart").onclick=()=>{setMode("kaarten");kaartView()};
 // ---------- weekoverzicht om te printen
 function weekLessen(){const[b,n]=dagBL();const w=Math.ceil(n/5),eerste=(w-1)*5+1;const out=[];
  for(let i=0;i<5;i++){const nn=eerste+i;if(nn>20)break;const p=planVoor(b,nn);out.push({n:nn,p})}
@@ -2305,7 +2292,7 @@ function weekNodig(){return "Een wisbordje, een stift en een schrift voor ieder 
 function weekView(){const{b,w,out}=weekLessen();
  $("wkKick").textContent=`Blok ${b} · week ${w} · les ${out[0].n} t/m ${out[out.length-1].n} · uitgedraaid op ${datumTekst(vandaagStr())}`;
  $("wkTitel").textContent="Automatiseren: "+A[out[0].p.lw-1][0].replace(/^./,c=>c.toLowerCase());
- $("weekBody").innerHTML=`<p class="mtext">Dit automatiseren jullie deze week. Tik op een les om hem te openen.</p>
+ $("weekBody").innerHTML=`<p class="mtext">Deze week extra: <b>${drieTekst(out[0].p.lw)}</b>. Tik op een les om hem te openen.</p>
  <div class="row"><button class="go" id="wkDown">Download om te printen</button><button id="wkCopy">Kopieer als tekst</button><span id="wkMeld" class="mtext"></span></div>
  <div class="wkLijst">${wkGroep(out).map(o=>{const p=o.p;
   return `<button class="wkRij" data-l="${o.van}"><b>${esc(o.lab)}</b><span>${esc(p.doel)}</span><em>${esc(p.naam)}</em></button>`}).join("")}</div>`;
@@ -2333,7 +2320,6 @@ $("nWeek").onclick=()=>{setMode("week");weekView()};
 if($("setAantal")){const si=$("setAantal");si.value=AANTAL;
  si.onchange=()=>{AANTAL=Math.max(1,Math.min(40,+si.value||25));si.value=AANTAL;store.set("rs-aantal",AANTAL)}}
 $("wkDone").onclick=()=>setMode("home");
-$("kaartDone").onclick=()=>setMode("home");
 
 // ---------- 4. gedeelde opslag tussen apparaten
 const SLEUTELS=["rs-dag","rs-niv","rs-teams","rs-muur","rs-meting","rs-aantal","rs-norm","rs-snd","rs-plus","rs-wg","rs-done","rs-auto","rs-les","rs-rec","rs-doel","rs-terug","rs-tempo","rs-gesp"];
@@ -2536,7 +2522,6 @@ body.autoOn #gBeurt{border:2px solid var(--yel);color:var(--yel);font-weight:700
 .lbNorm span{position:absolute;right:0;top:-10px;background:var(--bg);padding:0 6px;font-size:12px;color:var(--yel);font-weight:700}
 .lbWrap.leeg2 .mtext{position:absolute;left:18px;bottom:16px;margin:0}
 .muurKn{margin:12px 0 6px;gap:10px}
-.kZoekRij{margin:14px 0 4px}
 .uitKop{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:26px 0 2px;font-weight:600}
 .mleg{margin:14px 0 2px}
 .nuLab{display:block;font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--yel);font-weight:700}
@@ -3488,11 +3473,11 @@ body.playing{background:#faf5ec!important}
 #vHome .pc{display:flex!important;flex-direction:column!important;height:auto}#vHome .pc .pcFoot{margin-top:auto!important;padding-top:26px!important}
 #vHome #plan{align-items:stretch!important}
 .top .dayHead h1{white-space:normal!important;overflow:visible!important;line-height:1.2!important}
-#vWeek .dayHead,#vUitleg .dayHead,#vKaarten .dayHead,#vScores .dayHead,#vMuur .dayHead{padding:22px 0 8px!important;margin:0!important}
-#vWeek .kick2,#vUitleg .kick2,#vKaarten .kick2,#vScores .kick2,#vMuur .kick2{margin-bottom:8px!important}
-#uitBody>.row,#weekBody>.row,#kaartBody>.row{margin:20px 0 28px!important;gap:12px!important}
+#vWeek .dayHead,#vUitleg .dayHead,#vScores .dayHead,#vMuur .dayHead{padding:22px 0 8px!important;margin:0!important}
+#vWeek .kick2,#vUitleg .kick2,#vScores .kick2,#vMuur .kick2{margin-bottom:8px!important}
+#uitBody>.row,#weekBody>.row{margin:20px 0 28px!important;gap:12px!important}
 .top .mtext{max-width:46em;line-height:1.55}
-#uitBody .go,#weekBody .go,#kaartBody .go,#weekBody .row button,#kaartBody .row button{min-height:52px;padding:0 24px!important;font-size:17px!important;border-radius:16px!important}
+#uitBody .go,#weekBody .go,#weekBody .row button{min-height:52px;padding:0 24px!important;font-size:17px!important;border-radius:16px!important}
 #modeKop{margin:22px 0 16px!important}
 
 /* ===== ruimte tussen de knoppen, zodat je op het bord niet misgrijpt ===== */
@@ -3614,6 +3599,9 @@ body.autoOn .spelKort{text-align:center;font-size:clamp(26px,2.7vw,52px);line-he
 .gOptM .gTempo button{text-align:center;padding:12px 10px;background:#f7f0e5}.gOptM .gTempo button[aria-pressed=true]{background:#a04a26;color:#ffffff}
 body:not(.autoOn) .gTempo{display:none}
 button.wkRij{width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;border-radius:0;cursor:pointer;color:inherit;font-family:inherit}button.wkRij:hover,button.wkRij:focus-visible{background:#faf4ea}
+
+body.autoOn .drieW{text-align:center;font-size:clamp(22px,2.1vw,40px);margin:22px auto 0;color:#5b4a3c}.drieW b{color:var(--blue)}
+.eigenS{color:#a04a26;font-weight:700}
 </style>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

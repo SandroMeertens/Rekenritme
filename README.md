@@ -10,9 +10,10 @@ Een digibord-app om elke rekenles te beginnen met acht minuten automatiseren in 
 
 Een les duurt ongeveer 8 minuten en past aan het begin van de rekenles.
 
-1. **Snelle start.** Twintig basissommen op tempo, vooral tafels en deeltafels, met een paar sommen van vroeger. De tafelsommen van 6 tot en met 9 komen het vaakst terug. Alle antwoorden komen aan het eind in één keer. Kinderen schrijven hun score achter in hun eigen schrift. Wie eerder klaar is, krijgt een extra opdracht.
+1. **Snelle start.** Twintig basissommen op tempo, vooral tafels en deeltafels, met een paar sommen van vroeger. Elke week staan drie lastige tafelsommen centraal: die komen elke les terug. Ook komen er sommen van gisteren en van langer geleden langs. Alle antwoorden komen aan het eind in één keer. Kinderen schrijven hun score en één lastige som in hun eigen schrift. Wie eerder klaar is, krijgt een extra opdracht.
 2. **Flitsen.** Acht sommen van vandaag, één voor één op het wisbordje. Bij nieuwe stof staat de truc boven de eerste som.
 3. **Spel.** Drie minuten oefenen met dezelfde vaardigheid. Iedereen rekent en schrijft tegelijk.
+4. **Weet je het nog?** Zes sommen uit het hoofd: de drie van de week, twee van vandaag en de eigen lastige som.
 
 Na één klik op *Start* lopen de snelle start en het flitsen vanzelf door naar de spelregels. Iedereen kijkt zelf na.
 
