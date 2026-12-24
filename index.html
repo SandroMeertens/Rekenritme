@@ -1543,7 +1543,7 @@ function snelleStart(w,l){const pos=(w-1)*5+(l-1)%5,keer=[],deel=[];
  const tafels=shuffle([...keer.map(x=>{const[a,b]=shuffle(x);return{q:`${a} × ${b}`,a:String(a*b),fam:"t"}}),...deel.map(x=>{const[a,b]=shuffle(x);return{q:`${a*b} : ${a}`,a:String(b),fam:"d"}})]);
  // drie sommen van vroeger, alleen als ze kort en snel te maken zijn; de rest is optellen, aftrekken, verdubbelen of keer een tiental
  const oud=[];for(let t=0;t<12&&oud.length<3;t++)for(const s of vroeger(w,l))if(oud.length<3&&s.q.length<=20&&!/^(gn|pf|v4|af4|b\d)$/.test(s.fam)&&!oud.some(o=>o.q===s.q||o.fam===s.fam))oud.push(s);
- const extra=[],F=["n1","o1","v2","o2","v1"];for(let i=0;tafels.length+extra.length+oud.length<STARTN;i++){const s=g(F[(pos+i)%5])();s.q=s.q.replace(/^(het|de) /,"");if(!extra.some(x=>x.q===s.q))extra.push(s)}
+ const extra=[],F=["n1","o1","v2","o2","v1"];for(let i=0;tafels.length+extra.length+oud.length<STARTN;i++){const s=g(F[(pos+i)%5])();s.q=s.q.replace(/^(het|de) /,"");if(![...extra,...oud].some(x=>x.q===s.q))extra.push(s)}
  return[...tafels,...extra,...oud]}
 function startSteps(S,K,w,l,N,flits){const ss=snelleStart(w,l),k=K+" · snelle start",r=v=>`<div class="snelG">${grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>16?"aLang":(s.q+s.a).length>11?"aMid":""}">${v?vol(s):zonder(s)}</span>`,4)}</div>`;
  const extra=[48,24,36,60,12,72,100,40,18,56][((w-1)*5+(l-1)%5)%10];
