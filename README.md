@@ -10,19 +10,19 @@ Een digibord-app om elke rekenles te beginnen met acht minuten automatiseren in 
 
 Een les duurt ongeveer 8 minuten en past aan het begin van de rekenles.
 
-1. **Snelle start.** Twintig basissommen op tempo, vooral tafels en deeltafels, met een paar sommen van vroeger. Alle antwoorden komen aan het eind in één keer. In vijf lessen komen alle tafelsommen van 2 × 2 tot en met 9 × 9 langs.
+1. **Snelle start.** Twintig basissommen op tempo, vooral tafels en deeltafels, met een paar sommen van vroeger. De tafelsommen van 6 tot en met 9 komen het vaakst terug. Alle antwoorden komen aan het eind in één keer. Kinderen schrijven hun score achter in hun eigen schrift. Wie eerder klaar is, krijgt een extra opdracht.
 2. **Flitsen.** Acht sommen van vandaag, één voor één op het wisbordje. Bij nieuwe stof staat de truc boven de eerste som.
 3. **Spel.** Drie minuten oefenen met dezelfde vaardigheid. Iedereen rekent en schrijft tegelijk.
 
-Na één klik op *Start* lopen de snelle start en het flitsen vanzelf door. Iedereen kijkt zelf na.
+Na één klik op *Start* lopen de snelle start en het flitsen vanzelf door naar de spelregels. Iedereen kijkt zelf na.
 
-De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes nodig. Onder **Hulp** staat in vier stappen hoe het werkt, met een briefje om te printen.
+De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes en een schrift nodig. Onder **Hulp** staat in vier stappen hoe het werkt, met een briefje om te printen.
 
 ## Het weekritme
 
 | Les van de week | Spel |
 | --- | --- |
-| 1, 2 en 3 | Steeds hetzelfde spel: Bingo, Flitsduo, Zoek de fout, Sommendictee of Staan of zitten. |
+| 1, 2 en 3 | Steeds hetzelfde spel, dus je legt de regels maar één keer uit: Bingo, Flitsduo, Zoek de fout, Sommendictee of Staan of zitten. |
 | 4 | Sprint tegen jezelf: twee keer dezelfde sommen op tijd. |
 | 5 | Tempotoets. |
 
