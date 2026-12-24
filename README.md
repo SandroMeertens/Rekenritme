@@ -2,26 +2,31 @@
 
 ![Rekenritme: automatiseren met de hele klas](voorbeeld.png)
 
-Een digibord-app om elke dag een kwartier te automatiseren met groep 8. De lessen volgen de blokken en weken van **De wereld in getallen 5.1**.
+Een digibord-app om elke rekenles te beginnen met acht minuten automatiseren in groep 8. De lessen volgen de blokken en weken van **De wereld in getallen 5.1**.
 
 **Open de app: https://sandromeertens.github.io/Rekenritme/**
 
 ## Zo werkt een les
 
-1. **Flitsen.** Eerst drie sommen van vroeger, dan bij nieuwe stof de truc van vandaag met een voorbeeld, en daarna twaalf nieuwe sommen. Iedereen schrijft het antwoord op een wisbordje, steekt het tegelijk omhoog en kijkt zelf na. Na één klik op *Start* loopt de ronde vanzelf door.
-2. **Eén spel** dat dezelfde vaardigheid oefent. De app kiest het spel en zet de regels op het bord. Na *Start* loopt het spel vanzelf, met de rekenmanier bij het antwoord.
+Een les duurt ongeveer 8 minuten en past aan het begin van de rekenles.
+
+1. **Snelle start.** Twintig basissommen op tempo, vooral tafels en deeltafels, met een paar sommen van vroeger. Alle antwoorden komen aan het eind in één keer. In vijf lessen komen alle tafelsommen van 2 × 2 tot en met 9 × 9 langs.
+2. **Flitsen.** Acht sommen van vandaag, één voor één op het wisbordje. Bij nieuwe stof staat de truc boven de eerste som.
+3. **Spel.** Drie minuten oefenen met dezelfde vaardigheid. Iedereen rekent en schrijft tegelijk.
+
+Na één klik op *Start* lopen de snelle start en het flitsen vanzelf door. Iedereen kijkt zelf na.
+
+De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes nodig. Onder **Hulp** staat in vier stappen hoe het werkt, met een briefje om te printen.
 
 ## Het weekritme
 
-| Les van de week | Wat |
+| Les van de week | Spel |
 | --- | --- |
-| 1, 2 en 3 | Elke les een nieuw stukje met een eigen truc. Eerst veel denktijd, elke les een seconde minder. |
-| 4 | Alles door elkaar, met de **sprint tegen jezelf**: twee keer dezelfde sommen op tijd. |
+| 1, 2 en 3 | Steeds hetzelfde spel: Bingo, Flitsduo, Zoek de fout, Sommendictee of Staan of zitten. |
+| 4 | Sprint tegen jezelf: twee keer dezelfde sommen op tijd. |
 | 5 | Tempotoets. |
 
-In herhaalweken is er geen truc en is het tempo meteen gewoon. In de allerlaatste week staan er twee tempotoetsen en drie spellen.
-
-De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes nodig. Onder **Hulp** staat in vier stappen hoe het werkt, met een briefje om te printen.
+Bij nieuwe stof is er in les 1 en 2 wat extra denktijd. De laatste week wijkt af: daar staan twee tempotoetsen in. De bordspellen vind je onder **Meer → Zelf een spel kiezen**.
 
 ## Op het digibord
 
