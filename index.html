@@ -1233,7 +1233,7 @@ gn:()=>()=>{let d1,d2;do{d1=pick([2,3,4,6,5]);d2=pick([2,3,4,6,8])}while(d1===d2
 ti1:()=>fixed([["1,5 uur = … min","90 min"],["2 uur = … min","120 min"],["2,5 uur = … min","150 min"],["3,5 uur = … min","210 min"],["0,5 uur = … min","30 min"],["3 uur = … min","180 min"],["4 uur = … min","240 min"],["1,25 uur = … min","75 min"],["1,75 uur = … min","105 min"],["0,25 uur = … min","15 min"],["0,75 uur = … min","45 min"],["2,25 uur = … min","135 min"],["0,1 uur = … min","6 min"],["1 uur en 20 min = … min","80 min"],["1 uur en 5 min = … min","65 min"],["1 uur en 40 min = … min","100 min"],["2 uur en 10 min = … min","130 min"],["1 uur en 35 min = … min","95 min"],["een kwartier = … min","15 min"],["drie kwartier = … min","45 min"],["anderhalf uur = … min","90 min"]]),
 ti2:()=>fixed([["2 min = … sec","120 sec"],["1,5 min = … sec","90 sec"],["3 min = … sec","180 sec"],["4 min = … sec","240 sec"],["2,5 min = … sec","150 sec"],["5 min = … sec","300 sec"],["0,5 min = … sec","30 sec"],["3,5 min = … sec","210 sec"],["1,25 min = … sec","75 sec"],["0,25 min = … sec","15 sec"],["0,75 min = … sec","45 sec"],["0,1 min = … sec","6 sec"],["1 min en 20 sec = … sec","80 sec"],["1 min en 45 sec = … sec","105 sec"],["2 min en 5 sec = … sec","125 sec"],["1 min en 10 sec = … sec","70 sec"],["3 min en 20 sec = … sec","200 sec"],["een halve minuut = … sec","30 sec"],["anderhalve minuut = … sec","90 sec"]]),
 ti3:()=>()=>{if(yes()){const n=rnd(61,200);return{q:`${n} min = …`,a:`${Math.floor(n/60)} uur en ${n%60} min`}}const n=rnd(61,200);return{q:`${n} sec = …`,a:`${Math.floor(n/60)} min en ${n%60} sec`}},
-ti4:()=>fixed([["0,25 uur = … min","15 min"],["1,25 uur = … min","75 min"],["0,1 uur = … min","6 min"],["0,75 uur = … min","45 min"],["0,2 uur = … min","12 min"],["2,25 uur = … min","135 min"],["0,5 uur = … min","30 min"],["1,1 uur = … min","66 min"]]),
+ti4:()=>fixed([["0,25 uur = … min","15 min"],["1,25 uur = … min","75 min"],["0,1 uur = … min","6 min"],["0,75 uur = … min","45 min"],["0,2 uur = … min","12 min"],["2,25 uur = … min","135 min"],["0,5 uur = … min","30 min"],["1,1 uur = … min","66 min"],["1,2 uur = … min","72 min"],["1,5 uur = … min","90 min"],["1,75 uur = … min","105 min"],["2,5 uur = … min","150 min"],["0,3 uur = … min","18 min"],["0,4 uur = … min","24 min"],["2,1 uur = … min","126 min"],["1,3 uur = … min","78 min"]]),
 x1:()=>()=>{const n=rnd(2,999),f=pick([10,100,1000]);return{q:`${nlx(n)} × ${nlx(f)}`,a:nlx(n*f)}},
 x2:()=>()=>{const n=rnd(2,99)*pick([10,100,1,1]),f=pick([10,100,1000]);return{q:`${nlx(n)} : ${nlx(f)}`,a:nlx(n/f)}},
 x3:()=>()=>{const v=rnd(1,999)/pick([10,100]),f=pick([10,100,1000]);return{q:`${nlx(v)} × ${nlx(f)}`,a:nlx(v*f)}},
@@ -1250,7 +1250,7 @@ h1:()=>()=>{const d=rnd(2,8),w=rnd(1,6);return{q:`${w*d}/${d} = …`,a:String(w)
 h2:()=>()=>{const d=rnd(2,8),w=rnd(1,4),r=rnd(1,d-1);return{q:`${w*d+r}/${d} = …`,a:`${w} ${r}/${d}`}},
 h3:()=>()=>{const d=rnd(2,8),w=rnd(1,4),r=rnd(1,d-1);return{q:`${w} ${r}/${d} = …/${d}`,a:`${w*d+r}/${d}`}},
 db:p=>()=>{const k=pick(p),x=keuze3(()=>k*rnd(Math.ceil(101/k),Math.floor(999/k)),()=>{let n;do n=rnd(101,999);while(n%k===0||k===4&&n%2);return n});return{q:`Welk getal is deelbaar door ${k}: ${x.t}?`,a:x.a}},
-kw:p=>()=>{const n=rnd(p[0],p[1]);return p[2]&&yes()?{q:`√${n*n} = …`,a:String(n)}:{q:`${n}² = …`,a:String(n*n)}},
+kw:p=>()=>{const n=rnd(p[0],p[1]);return p[2]===2&&yes()?{q:`…² = ${n*n}`,a:String(n)}:p[2]===1&&yes()?{q:`√${n*n} = …`,a:String(n)}:{q:`${n}² = …`,a:String(n*n)}},
 k1:()=>()=>{const a=rnd(1,59),b=rnd(1,39);return{q:`${nlx(a/10)} + ${nlx(b/10)}`,a:nlx((a+b)/10)}},
 k2:()=>()=>{const a=rnd(20,99),b=rnd(1,a-5);return{q:`${nlx(a/10)} − ${nlx(b/10)}`,a:nlx((a-b)/10)}},
 k3:()=>()=>{const a=rnd(1,40)/10,b=rnd(1,99)/100;return yes()?{q:`${nlx(a)} + ${nlx(b)}`,a:nlx(a+b)}:{q:`${nlx(a+b)} − ${nlx(b)}`,a:nlx(a)}},
@@ -1269,7 +1269,7 @@ b1:()=>()=>{const a=rnd(2,20),b=rnd(2,9),c=rnd(2,9);return yes()?{q:`${a} + ${b}
 b2:()=>()=>{const c=rnd(2,9),b=c*rnd(2,9),a=rnd(b/c+1,40);return yes()?{q:`${a} − ${b} : ${c}`,a:String(a-b/c)}:{q:`${a} + ${b} : ${c}`,a:String(a+b/c)}},
 b3:()=>()=>{const a=rnd(2,9),b=rnd(2,9),c=rnd(2,9);return yes()?{q:`(${a} + ${b}) × ${c}`,a:String((a+b)*c)}:{q:`${c} × (${a+b} − ${b})`,a:String(c*a)}}
 };
-const LEN=[["km","m",1000,[2.5,4,.75,1.2,3,.5,.05,6.3]],["m","km",.001,[750,2500,300,1250,50,4000]],["m","cm",100,[1.5,3,.4,2.25,.08,1.2]],["cm","m",.01,[40,150,85,320,5]],["dm","cm",10,[3,.5,12,4.5]],["cm","mm",10,[6,2.5,.8,14]],["mm","cm",.1,[25,8,120,65]]];
+const LEN=[["km","m",1000,[2.5,4,.75,1.2,3,.5,.05,6.3]],["m","km",.001,[750,2500,300,1250,50,4000]],["m","cm",100,[1.5,3,.4,2.25,.08,1.2,.75,2.4]],["cm","m",.01,[40,150,85,320,5]],["dm","cm",10,[3,.5,12,4.5]],["cm","mm",10,[6,2.5,.8,14]],["mm","cm",.1,[25,8,120,65]]];
 const GEW=[["kg","g",1000,[1.2,3,.5,.25,2.75,.08,1.5,4,.75,.1,2.4,.6,.05,5]],["g","kg",.001,[250,1500,750,80,3200,500,100,2000,1200,50,600,3500]],["ton","kg",1000,[1,2.5,.5,4.5,2,.25,3.2]],["kg","ton",.001,[4500,750,2000,500,1200,3000]],["g","mg",1000,[1,2,.5,.25,1.5,.1,3,.75]]];
 const OPP=[["m²","dm²",100,[1,2,.5,3.5,.25,3,1.5,.75,10]],["dm²","m²",.01,[150,80,300,25,50,200,450,75]],["dm²","cm²",100,[1,2,.5,4,3,1.5,2.5,.25,10]],["cm²","dm²",.01,[200,350,50,100,150,500,25]],["ha","m²",10000,[1,2,.5,3,1.5,.25]],["km²","ha",100,[1,3,.5,2,1.5,.25]]];
 const INH=[["l","dl",10,[1,2.5,.5,3,1.5,.2]],["l","cl",100,[1,.33,1.5,.75,2,.5,.7]],["l","ml",1000,[1,.25,2,1.5,.5,.75,.1]],["dl","cl",10,[5,2,1.5,3,.5]],["ml","l",.001,[250,750,1500,500,100,2000,330]],["cl","l",.01,[33,75,150,50,70,200]]];
@@ -1305,7 +1305,7 @@ const A=[
 ["Oppervlaktematen omrekenen",[[11,"Vierkante meter en vierkante decimeter",g("cv",OPP.slice(0,2))],[12,"Vierkante decimeter en vierkante centimeter",g("cv",OPP.slice(2,4))],[13,"Hectare en vierkante kilometer",g("cv",OPP.slice(4))],[14,"Door elkaar",g("cv",OPP)]],"Inpolderen"],
 ["Herhalen",[[16,"Helen en gemengde getallen",mix(g("h1"),g("h2"),g("h3"))],[17,"Deelbaarheid",g("db",[2,3,4,5,9,10])],[18,"Oppervlaktematen omrekenen",g("cv",OPP)],[19,"Alles door elkaar",mix(g("h2"),g("db",[3,4,9]),g("cv",OPP))]],"Deelbaar? Sta op!"],
 ["Tafels en deeltafels op tempo",[[1,"Tafels van 6, 7, 8 en 9",g("t",[6,7,8,9])],[2,"Deeltafels van 6, 7, 8 en 9",g("d",[6,7,8,9])],[3,"Tafelsommen aanvullen",g("ta")],[4,"Keer en delen door elkaar",mix(g("t",[6,7,8,9]),g("d",[6,7,8,9]))]],"Tafelbingo"],
-["Kwadraten t/m 12² (optioneel)",[[6,"Kwadraten van 1 t/m 6",g("kw",[1,6])],[7,"Kwadraten van 7 t/m 10",g("kw",[7,10])],[8,"11², 12² en terugrekenen met de wortel",g("kw",[2,12,1])],[9,"Door elkaar",g("kw",[1,12,1])]],"Tafelbingo"],
+["Kwadraten t/m 12² (optioneel)",[[6,"Kwadraten van 1 t/m 6",g("kw",[1,6,2])],[7,"Kwadraten van 5 t/m 10",g("kw",[5,10,2])],[8,"11², 12² en terugrekenen met de wortel",g("kw",[2,12,1])],[9,"Door elkaar",g("kw",[1,12,1])]],"Tafelbingo"],
 ["Inhoudsmaten omrekenen",[[11,"Liter, deciliter, centiliter en milliliter",g("cv",INH.slice(0,4))],[12,"Inhoudsmaten met kommagetallen",g("cv",INH.slice(4))],[13,"Kubieke maten en liter",g("cv",KUB)],[14,"Door elkaar",g("cv",[...INH,...KUB])]],"Tafel van 1"],
 ["Herhalen",[[16,"Tafels en deeltafels",mix(g("t",[6,7,8,9]),g("d",[6,7,8,9]))],[17,"Kwadraten (optioneel)",g("kw",[1,12,1])],[18,"Inhoudsmaten omrekenen",g("cv",[...INH,...KUB])],[19,"Alles door elkaar",mix(g("ta"),g("kw",[1,12]),g("cv",INH))]],"Tafelbingo"],
 ["Optellen en aftrekken met kommagetallen",[[1,"Tienden optellen",g("k1")],[2,"Tienden aftrekken",g("k2")],[3,"Tienden en honderdsten samen",g("k3")],[4,"Aanvullen tot een heel getal",g("k4")]],"Kommaballen"],
@@ -1511,6 +1511,7 @@ function manier_(q,a){
   if(d===4)return`Laatste twee cijfers: ${c.slice(-2)}. Dat zit in de tafel van 4.`;const t=[...c].reduce((x,y)=>x+ +y,0);return`${[...c].join(" + ")} = ${t}. Dat zit in de tafel van ${d}.`}
  if(m=/priemgetal: (\d+), (\d+) of (\d+)\?/i.exec(q))return m.slice(1).filter(x=>x!==a).map(x=>{let d=2;while(x%d)d++;return`${x} = ${d} × ${x/d}`}).join(". ")+`. In ${a} past niets.`;
  if(m=/^(\d+) = … \(priemgetallen\)/.exec(q)){const n=+m[1];let d=2;while(n%d)d++;return`Begin met het kleinste priemgetal: ${n} : ${d} = ${n/d}. Dan verder met ${n/d}.`}
+ if(m=/^…² = (\d+)/.exec(q))return`Welk getal keer zichzelf is ${m[1]}? ${a} × ${a} = ${m[1]}`;
  if(m=/^(\d+)² = …/.exec(q))return`${m[1]}² betekent ${m[1]} × ${m[1]} = ${a}`;
  if(m=/^√(\d+)/.exec(q))return`Welk getal keer zichzelf is ${m[1]}? ${a} × ${a} = ${m[1]}`;
  if(m=/^(het dubbele|de helft) van ([\d.,]+)/.exec(q)){const x=P(m[2]),D2=m[1]!=="de helft",f=v=>D2?v*2:v/2,t=D2?" × 2 = ":" : 2 = ";
@@ -1583,7 +1584,8 @@ function groeiView(){const o=leesJ("rs-tempo",{}),t=leesTerug(),r=Object.entries
 function build(w,l,deel=0){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||[];if(!gen)return[];const toets=act==="toets";const S=[];DAGEXTRA=dagExtra(w,l);const K=`Lesweek ${w} · les ${nr}`;
  const N=flitsN(gen,act);S.push({k:K,start:1,html:()=>`<h2 class="aH">${esc(flits)}</h2><ol class="aRules stapL"><li><b>Snelle start.</b> Zet 1 t/m ${STARTN} op je wisbordje. Schrijf alleen de antwoorden op.</li><li><b>Kijk zelf na.</b> Schrijf je score en één lastige som in je schrift.</li><li><b>Flitsen.</b> Dan één som tegelijk. Balk leeg? Alle bordjes omhoog.${PLUS&&!toets?` Kies ★ basis of ★★ plus.`:""}</li></ol><p class="drieW"><b>Deze week extra:</b> ${drieTekst(w)}</p>`});if(deel===2)S.length=0;else{
  startSteps(S,K,w,l,N,flits);muurSteps(S,K);
- const tr=TRUC[w+"-"+l],uit=tr?tr[1]:"",M=tr?N-1:N;let paren=[];for(let t=0;t<20&&paren.length<M;t++)for(const x of reeks(gen,N))if(paren.length<M&&!paren.includes(x)&&x.every(y=>!y||y.q!==uit&&(t>15||!paren.some(z=>z.some(v=>v&&v.q===y.q)))))paren.push(x);if(tr)trucSom(S,`${K} · som 1 van ${N}`,w,l,gen);
+ const tr=TRUC[w+"-"+l],uit=tr?tr[1]:"",M=tr?N-1:N;let paren=[];// eerst helemaal verschillende sommen; lukt dat niet, dan minstens steeds een andere plus-som
+ for(let t=0;t<24&&paren.length<M;t++)for(const x of reeks(gen,N)){if(paren.length>=M||paren.includes(x))continue;const al=q=>q===uit||paren.some(z=>z.some(v=>v&&v.q===q)),ok=t<8?x.every(y=>!y||!al(y.q)):t<20?x[1].q!==uit&&!paren.some(z=>z[1].q===x[1].q):true;if(ok)paren.push(x)}if(tr)trucSom(S,`${K} · som 1 van ${N}`,w,l,gen);
  paren.forEach(([b_,p_],j)=>{const i=tr?j+1:j,k=`${K} · som ${i+1} van ${N}`,kop=!i;
   const slot=j===paren.length-1;S.push({k:slot?k+" · laatste som":k,som:1,dur:denkTijd(gen,b_,p_),html:()=>somHtml(b_,p_,false,kop)});
   S.push({k,dur:3,html:()=>`<p class="cue">Bordjes omhoog!</p>`+somHtml(b_,p_,false,false)});
@@ -3608,6 +3610,12 @@ button.wkRij{width:100%;text-align:left;background:none;border-left:0;border-rig
 
 body.autoOn .drieW{text-align:center;font-size:clamp(22px,2.1vw,40px);margin:22px auto 0;color:#5b4a3c}.drieW b{color:var(--blue)}
 .eigenS{color:#a04a26;font-weight:700}
+
+@media(min-width:1000px) and (min-height:821px) and (max-height:960px){body.autoOn .rast .aCard{padding-top:2vh!important;padding-bottom:2vh!important}body.autoOn .snelKl{margin-top:10px}}
+@media(min-width:1000px) and (max-height:705px){body.autoOn #p-auto{zoom:.84}body:not(.playing) #vHome{zoom:.86}}
+@media(min-width:1000px) and (max-height:650px){body.autoOn #p-auto{zoom:.81}body:not(.playing) #vHome{zoom:.8}}
+@media(min-width:1000px) and (max-height:600px){body.autoOn #p-auto{zoom:.76}body:not(.playing) #vHome{zoom:.74}}
+@media(min-width:1000px) and (max-width:1100px){body.autoOn .rast.r4 .aCard{font-size:19px!important}}
 </style>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
