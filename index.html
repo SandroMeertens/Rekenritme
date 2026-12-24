@@ -1339,7 +1339,7 @@ const WVT={sprint:"Twee keer dezelfde sommen, zo snel als je kunt. Hoeveel heb j
 const D=s=>esc(s).replace(/(\d+|…)\/(\d+|…)/g,(m,a,b)=>fr(a,b));
 const KZ=/^(Welk getal is .+|Deelbaar door \d+|Priemgetal): (\d+), (\d+) of (\d+)\?$/;
 const keuzeHtml=(m,a,na="")=>{const n=m.slice(2).map(x=>a===null?x:x===a?`<span class="red">${x}</span>`:`<span class="kzNiet">${x}</span>`),r=`${n[0]}, ${n[1]} of ${n[2]}`;return /^Welk/.test(m[1])?`<span class="kzQ">${m[1]}?</span><span class="kzN">${r}${na}</span>`:`<span class="kzK">${m[1]}:</span> ${r}${na}`};
-const vol=(s,red=true)=>{{const m=KZ.exec(s.q);if(m)return red?keuzeHtml(m,String(s.a)):keuzeHtml(m,null," &nbsp;→&nbsp; "+D(s.a))}{const m=/… ?([a-zA-Z²³]+)$/.exec(s.q);if(m&&new RegExp("[ \\d]"+m[1]+"$").test(String(s.a)))s={q:s.q.slice(0,m.index+1),a:s.a}}const A_=red?`<span class="red">${D(s.a)}</span>`:D(s.a);if(s.q.includes("…"))return /…\/\d+/.test(s.q)&&String(s.a).includes("/")?D(s.q.replace(/…\/\d+/,"\u0001")).replace("\u0001",A_):D(s.q).replace("…",A_);if(s.q.trim().endsWith("?"))return `${D(s.q)} ${A_}`;return `${D(s.q)} = ${A_}`};
+const vol=(s,red=true)=>{{const m=KZ.exec(s.q);if(m)return red?keuzeHtml(m,String(s.a)):keuzeHtml(m,null," &nbsp;→&nbsp; "+D(s.a))}{const m=/… ?([a-zA-Z²³]+|%)$/.exec(s.q);if(m&&(m[1]==="%"?/%$/:new RegExp("[ \\d]"+m[1]+"$")).test(String(s.a)))s={q:s.q.slice(0,m.index+1),a:s.a}}const A_=red?`<span class="red">${D(s.a)}</span>`:D(s.a);if(s.q.includes("…"))return /…\/\d+/.test(s.q)&&String(s.a).includes("/")?D(s.q.replace(/…\/\d+/,"\u0001")).replace("\u0001",A_):D(s.q).replace("…",A_);if(s.q.trim().endsWith("?"))return `${D(s.q)} ${A_}`;return `${D(s.q)} = ${A_}`};
 const zonder=s=>KZ.test(s.q)?keuzeHtml(KZ.exec(s.q),null):s.q.includes("…")||s.q.trim().endsWith("?")?D(s.q):`${D(s.q)} = …`;
 function fouten(s){const A=String(s.a),out=[],k3=/: (\d+), (\d+) of (\d+)\?$/.exec(s.q);if(k3)return shuffle(k3.slice(1).filter(x=>x!==A));const num=A.match(/-?\d[\d.]*(?:,\d+)?/);
  const zet=v=>{if(v===null||!isFinite(v)||v<0)return null;const dec=(A.split(",")[1]||"").length;
@@ -1540,7 +1540,7 @@ const feit=q=>{const p=feitPaar(q);return p?[...p].sort().join("x"):q};
 const keerSom=x=>{const[a,b]=shuffle(x);return{q:`${a} × ${b}`,a:String(a*b),fam:"t"}},deelSom=x=>{const[a,b]=shuffle(x);return{q:`${a*b} : ${a}`,a:String(b),fam:"d"}};
 const STARTN=20,startTijd=()=>[110,90,75][NIV-1];
 // raster met genummerde sommen: overal even grote letters, langere sommen iets kleiner
-const raster=(r,toon,c)=>`<div class="rast r${c}">${grid(r,(s0,i)=>{const s={...s0,q:s0.q.replace(/^(het|de) (?=dubbele|helft)/,"")},n=(s.q+s.a).replace(/\d+\/\d+/g,"xx").length;return `<span class="aN">${i+1}.</span> <span class="${s.eigen?"eigenS":n>30?"aXL":n>22?"aL3":n>16?"aL2":n>12?"aL1":""}">${s.eigen||(toon?vol(s):zonder(s))}</span>`},c)}</div>`;
+const raster=(r,toon,c)=>`<div class="rast r${c}${r.length/c>4?" hoog":""}">${grid(r,(s0,i)=>{const s={...s0,q:s0.q.replace(/^(het|de) (?=dubbele|helft)/,"")},n=(s.q+s.a).replace(/\d+\/\d+/g,"xx").length;return `<span class="aN">${i+1}.</span> <span class="${s.eigen?"eigenS":n>30?"aXL":n>22?"aL3":n>16?"aL2":n>12?"aL1":""}">${s.eigen||(toon?vol(s):zonder(s))}</span>`},c)}</div>`;
 function snelleStart(w,l){const pos=(w-1)*5+(l-1)%5+36,drie=DRIE(w),dag=(l-1)%5,keer=rouleer(w,pos,drie),deel=rouleer(w,pos-1,[...drie,...keer]);
  const tafels=shuffle([...drie.map(dag%2?deelSom:keerSom),...keer.map(keerSom),...deel.map(deelSom)]);
  // twee sommen van de vorige les en twee van langer geleden, alleen als ze kort en snel te maken zijn; de rest is optellen, aftrekken, verdubbelen of keer een tiental
@@ -2124,7 +2124,7 @@ $("nSound").textContent=SND?"Geluid aan":"Geluid uit";$("nSound").setAttribute("
 $("gSet").onclick=()=>{const d=document.querySelector(".stage:not([hidden]) > details.set");$("gOpt").open=false;if(d){d.open=!d.open}};
 $("gOpt").addEventListener("toggle",()=>{$("gSet").hidden=!document.querySelector(".stage:not([hidden]) > details.set")});
 document.addEventListener("click",e=>{const g=$("gOpt");if(g.open&&(!g.contains(e.target)||e.target.closest(".gOptM button")))g.open=false});
-function sndUI(){$("nSound").textContent=SND?"Geluid aan":"Geluid uit";$("nSound").setAttribute("aria-pressed",SND);$("gSnd").innerHTML=SND?"🔊 Geluid aan":"🔇 Geluid uit";$("gSnd").setAttribute("aria-pressed",SND)}
+function sndUI(){$("nSound").textContent=SND?"Geluid aan":"Geluid uit";$("nSound").setAttribute("aria-pressed",SND);$("gSnd").innerHTML=SND?"Geluid aan":"Geluid uit";$("gSnd").setAttribute("aria-pressed",SND)}
 $("nSound").onclick=$("gSnd").onclick=()=>{SND=!SND;store.set("rs-snd",SND?"1":"0");sndUI();if(SND)sfx("ding")};sndUI();
 // ---------- confetti
 const cv=$("fx")||document.body.appendChild(Object.assign(document.createElement("canvas"),{id:"fx"})),cx=cv.getContext("2d");let parts=[],fxOn=false;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2196,7 +2196,7 @@ const _renderDay=renderDay;renderDay=function(){_renderDay();const[b,n]=dagBL(),
  const d=zwakste();if(d&&lis[0])lis[0].querySelector("p").insertAdjacentHTML("afterend",`<span class="mbadge">+ muurtje-ronde ${esc(d[0])}: ${esc(d[1])}</span>`);seasonDraw()};
 
 function stil(){parts.length=0;try{cx.clearRect(0,0,cv.width,cv.height)}catch(e){}}
-const _rs3=runStep;runStep=function(){_rs3();const st=RS[ri];if(!st)return;const h_=$("arStage").innerHTML;
+const _rs3=runStep;runStep=function(){_rs3();const st=RS[ri];if(!st)return;$("p-auto").classList.toggle("loopt",!!st.dur&&!st.start);const h_=$("arStage").innerHTML;
  if(h_.includes('class="cue"')){stil();sfx("gong");say((h_.match(/class="cue">([^<]*)/)||[])[1]||"Bordjes omhoog!")}
  else if(st.dur&&st.dur!==5)stil()};
 // ---------- uitleg
@@ -3589,9 +3589,9 @@ body.autoOn .trucKl b{color:var(--blue)}
 .rast{width:100%}
 @media(min-width:1000px) and (max-height:820px){body.autoOn .aRules+.aGrid{gap:10px!important}body.autoOn .aRules+.aGrid .aCard{padding:8px 12px!important;font-size:20px!important}}
 @media(min-width:1000px){body.autoOn .rast .aCard{font-weight:700;padding-top:clamp(12px,2.3vh,28px)!important;padding-bottom:clamp(12px,2.3vh,28px)!important}
-body.autoOn .rast.r4 .aCard{font-size:clamp(20px,2.05vw,40px)!important}body.autoOn .rast.r3 .aCard{font-size:clamp(22px,2.4vw,46px)!important}
-body.autoOn .r4 .aL1{font-size:.84em}body.autoOn .r4 .aL2{font-size:.72em}body.autoOn .r4 .aL3{font-size:.54em}
-body.autoOn .r3 .aL2{font-size:.84em}body.autoOn .r3 .aL3{font-size:.62em}body.autoOn .rast .aCard .aXL{font-size:.84em}}
+body.autoOn .rast.r4 .aCard{font-size:clamp(21px,2.25vw,48px)!important}body.autoOn .rast.r3 .aGrid .aCard.aCard:has(.aN){font-size:clamp(23px,2.7vw,56px)!important;padding-top:clamp(12px,2.8vh,38px)!important;padding-bottom:clamp(12px,2.8vh,38px)!important}body.autoOn .rast .aCard .aN{font-size:.68em!important}
+body.autoOn .r4 .aL1{font-size:.73em}body.autoOn .r4 .aL2{font-size:.61em}body.autoOn .r4 .aL3{font-size:.47em}
+body.autoOn .r3 .aL1{font-size:.88em}body.autoOn .r3 .aL2{font-size:.68em}body.autoOn .r3 .aL3{font-size:.5em}body.autoOn .rast .aCard .aXL{font-size:.68em}}
 body.autoOn .trucKl{text-wrap:balance}
 body.autoOn .sprintNa{font-size:clamp(24px,2.3vw,44px)!important;line-height:1.4;color:#5b4a3c;margin:14px auto 0!important;max-width:26em;text-align:center;text-wrap:balance}
 body.autoOn .aBig+.sprintNa,body.autoOn .sprintNa:first-of-type{margin-top:34px!important}
@@ -3615,7 +3615,30 @@ body.autoOn .drieW{text-align:center;font-size:clamp(22px,2.1vw,40px);margin:22p
 @media(min-width:1000px) and (max-height:705px){body.autoOn #p-auto{zoom:.84}body:not(.playing) #vHome{zoom:.86}}
 @media(min-width:1000px) and (max-height:650px){body.autoOn #p-auto{zoom:.81}body:not(.playing) #vHome{zoom:.8}}
 @media(min-width:1000px) and (max-height:600px){body.autoOn #p-auto{zoom:.76}body:not(.playing) #vHome{zoom:.74}}
-@media(min-width:1000px) and (max-width:1100px){body.autoOn .rast.r4 .aCard{font-size:19px!important}}
+@media(min-width:1000px) and (max-width:1100px){body.autoOn .rast.r4 .aCard{font-size:22px!important}}
+
+/* rustige lesknoppen: loopt het bord vanzelf, dan drie gelijke knoppen naast elkaar */
+@media(min-width:1000px){
+#p-auto.loopt .row.center{display:flex!important;justify-content:center!important;gap:16px!important}
+#p-auto.loopt .row.center>#arPrev,#p-auto.loopt .row.center>#arPause{position:static!important;left:auto!important;bottom:auto!important;margin:0!important}
+#p-auto.loopt .row.center>button{min-width:clamp(150px,11vw,220px)!important;min-height:clamp(48px,5.6vh,64px)!important;font-size:clamp(18px,1.3vw,25px)!important;border-radius:16px!important;margin:0!important;background:#ffffff!important;color:var(--ink)!important;border:1px solid var(--rand)!important;box-shadow:none!important;font-weight:600!important}
+#p-auto.loopt .row.center>#arPause{border:2px solid var(--blue)!important;color:var(--blue)!important}
+#p-auto.loopt .row.center>#arPause.verder,#p-auto.loopt .row.center>button:hover{background:#faf4ea!important}
+body.paused #p-auto.loopt .row.center>#arPause{background:var(--blue)!important;color:#ffffff!important}
+body.paused #p-auto.loopt .row.center>#arPause{position:relative!important;z-index:60!important}body.paused #p-auto.loopt .row.center>#arPrev,body.paused #p-auto.loopt .row.center>#arNext{visibility:hidden}
+body.autoOn .paar.pop{animation:popRustig .3s ease-out}@keyframes popRustig{from{opacity:.3;transform:scale(.97)}to{opacity:1;transform:none}}
+body.autoOn .paar .kolom{padding-top:clamp(24px,6.5vh,84px)!important;padding-bottom:clamp(24px,6.5vh,84px)!important}
+body.autoOn .aRules{font-size:clamp(20px,2.2vw,46px)!important;max-width:25em!important;line-height:1.4}
+body.autoOn #gRule{font-size:clamp(17px,1.35vw,28px)!important;color:var(--blue)!important}body.autoOn #gRule::first-letter{text-transform:uppercase}
+body.autoOn .aGrid[style*="--c:1"] .aCard{font-size:clamp(26px,3.4vw,68px)!important}
+}
+@media(min-width:1000px){body.autoOn .rast.r3.hoog .aGrid .aCard.aCard:has(.aN){font-size:clamp(20px,2.1vw,42px)!important;padding-top:clamp(8px,1.7vh,24px)!important;padding-bottom:clamp(8px,1.7vh,24px)!important}body.autoOn .rast.r3 .eigenS{font-size:.8em}}
+@media(min-width:1000px) and (max-height:820px){body.autoOn .aRules{font-size:clamp(19px,2vw,30px)!important;line-height:1.35}body.autoOn .aRules li{margin:7px 0!important}body.autoOn .drieW{margin-top:14px}}
+body.paused #arPause{position:relative!important;left:auto!important;bottom:auto!important;z-index:60!important}
+#p-auto.hurry .tbar i{animation:none;background:#c2691f}
+body.playing #gNext{background:#ffffff!important;color:var(--blue)!important;border:1px solid var(--rand)!important;box-shadow:none!important}
+@media(min-width:1600px){body.playing .gHead button,body.playing .gHead summary{font-size:21px!important}}
+@media(min-width:1600px) and (min-height:900px){body:not(.playing) #plan .pc .pcMin{font-size:21px!important}body:not(.playing) #plan .pc p{font-size:25px!important}body:not(.playing) #plan .pc .go{font-size:25px!important;min-height:72px!important}.podIn{zoom:1.25}}
 </style>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
