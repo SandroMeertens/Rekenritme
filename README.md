@@ -16,6 +16,8 @@ Een les duurt ongeveer 8 minuten en past aan het begin van de rekenles.
 
 Na één klik op *Start* lopen de snelle start en het flitsen vanzelf door naar de spelregels. Iedereen kijkt zelf na.
 
+Gaat het te snel of te langzaam? Klik tijdens de les op **Opties** en kies *Rustig*, *Gewoon* of *Pittig*. Dat werkt meteen.
+
 De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes en een schrift nodig. Onder **Hulp** staat in vier stappen hoe het werkt, met een briefje om te printen.
 
 ## Het weekritme

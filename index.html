@@ -218,13 +218,13 @@ p.bonus{display:table}
     <button class="nb" id="nStand" aria-pressed="false">Standen &amp; seizoen</button>
   </div></section>
   <section class="mGroep"><h3>Instellingen</h3><div class="mLijst">
-    <div class="mNiv"><span class="mLab">Niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button data-n="1">Rustig</button><button data-n="2">Groep 8</button><button data-n="3">Pittig</button></div></div>
+    <div class="mNiv"><span class="mLab">Niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button data-n="1">Rustig</button><button data-n="2">Gewoon</button><button data-n="3">Pittig</button></div></div>
     <button class="nb" id="nPlus" aria-pressed="true">Plus-som aan</button>
     <button class="nb" id="nSound" aria-pressed="true">Geluid aan</button>
     <button class="nb" id="nFull">Groot scherm</button>
     <button class="nb go" id="nApp" hidden></button>
   </div></section>
-  <details class="mRest"><summary>Meer instellingen</summary><div class="mLijst"><button class="nb" id="nScore" aria-pressed="false">Teamspel</button>
+  <details class="mRest"><summary>Meer instellingen</summary><div class="mLijst"><button class="nb" id="nScore" aria-pressed="false" hidden>Teamspel</button>
     <label class="veld vSmal"><span>Kinderen in de klas</span><input type="number" id="setAantal" min="1" max="40"></label>
     <button class="nb" id="nBewaar">Gegevens bewaren</button>
     <button class="nb" id="nTerug">Gegevens terugzetten</button>
@@ -263,7 +263,7 @@ p.bonus{display:table}
     </div>
     <div id="vMuur" hidden>
       <div class="dayHead"><div><p class="kick2">Bareka · rekenmuurtje van de klas</p><h1>Hoe stevig is onze muur?</h1></div></div>
-      <p class="mtext">Tik op een steen om de kleur uit het Bareka-groepsoverzicht te kiezen. Bij rood of oranje zet de app elke dag een muurtje-ronde van 1 minuut vóór het automatiseren.</p>
+      <p class="mtext">Tik op een steen om de kleur uit het Bareka-groepsoverzicht te kiezen. Bij rood of oranje zet de app elke dag een extra ronde van 1 minuut na de snelle start.</p>
       <div class="mleg"><span><i style="background:#3a3560"></i>Nog niet gemeten</span><span><i style="background:#e0384f"></i>Rood: nog niet</span><span><i style="background:#f39a2b"></i>Oranje: rekent, niet vlot</span><span><i style="background:#8fd46a"></i>Lichtgroen: goed (power)</span><span><i style="background:#1f9a55"></i>Donkergroen: vlot (speed)</span></div>
       <div class="row muurKn"><button id="muAlles">Alles lichtgroen</button><button id="muLeeg">Alles op nog niet gemeten</button></div>
       <div class="muur" id="muur"></div>
@@ -378,7 +378,7 @@ body.scoreOn main{padding-bottom:120px}
 @media(max-width:700px){.aGrid{grid-template-columns:repeat(min(var(--c),2),minmax(0,1fr))}}
 </style>
 <main class="wrap">
-  <div class="gHead"><button class="ghost" id="gBack">← Vandaag</button><div class="stap" id="stap" role="group" aria-label="Stappen van de les" hidden><button id="stap1"><b>1</b>Flitsen</button><button id="stap2"><b>2</b><span id="stap2n"></span></button></div><span class="gIcon" id="gIcon" aria-hidden="true"></span><h2 id="gTitle"></h2><button class="go" id="gNext" hidden></button><button class="ghost" id="gReg" hidden>Spelregels</button><details class="gOpt" id="gOpt"><summary>Opties</summary><div class="gOptM"><button id="gBeurt">Wie legt het uit?</button><button id="gSet">Instellingen van dit spel</button><button class="gSnd" id="gSnd" aria-label="Geluid aan of uit"></button></div></details><span id="beurtNaam"></span></div><p id="gRule"></p><div class="regels" id="gRegels" hidden></div>
+  <div class="gHead"><button class="ghost" id="gBack">← Vandaag</button><div class="stap" id="stap" role="group" aria-label="Stappen van de les" hidden><button id="stap1"><b>1</b>Flitsen</button><button id="stap2"><b>2</b><span id="stap2n"></span></button></div><span class="gIcon" id="gIcon" aria-hidden="true"></span><h2 id="gTitle"></h2><button class="go" id="gNext" hidden></button><button class="ghost" id="gReg" hidden>Spelregels</button><details class="gOpt" id="gOpt"><summary>Opties</summary><div class="gOptM"><div class="gTempo" id="gTempo" role="group" aria-label="Tempo"><span>Tempo</span><button data-t="1">Rustig</button><button data-t="2">Gewoon</button><button data-t="3">Pittig</button></div><button id="gBeurt">Wie legt het uit?</button><button id="gSet">Instellingen van dit spel</button><button class="gSnd" id="gSnd" aria-label="Geluid aan of uit"></button></div></details><span id="beurtNaam"></span></div><p id="gRule"></p><div class="regels" id="gRegels" hidden></div>
   <p class="keys keysOnder"><kbd>spatie</kbd> volgende · <kbd>←</kbd> terug · <kbd>F</kbd> volledig scherm · <kbd>Esc</kbd> stoppen</p></div>
   <div class="tabs" role="tablist" id="tabs">
     <button role="tab" data-t="tel" aria-selected="true">Doortellen</button>
@@ -1551,7 +1551,7 @@ function startSteps(S,K,w,l,N,flits){const ss=snelleStart(w,l),k=K+" · snelle s
   {k,dur:14,html:()=>big("Hoeveel goed?")+`<p class="sprintNa">Schrijf je score achter in je schrift. Heb je er meer dan de vorige keer?</p><p class="sprintNa">Veeg daarna je bordje schoon.</p>`})}
 // eerste flitssom met de truc van vandaag erboven
 function trucSom(S,k,w,l,gen){const[zin,q,a,st]=TRUC[w+"-"+l],s={q,a},h=`<p class="trucKl"><b>Truc:</b> ${D(zin)}</p>`;
- S.push({k,dur:denkTijd(gen,s)+4,html:()=>h+big(zonder(s))},{k,dur:3,html:()=>`<p class="cue">Bordjes omhoog!</p>`+h+big(zonder(s))},{k,dur:KIJK+2,kijk:1,tel:1,html:()=>h+`<div class="pop">${big(vol(s))}</div><p class="manier">${st.map(D).join(" &nbsp;·&nbsp; ")}</p>`+NAKIJK})}
+ S.push({k,som:1,dur:denkTijd(gen,s)+4,html:()=>h+big(zonder(s))},{k,dur:3,html:()=>`<p class="cue">Bordjes omhoog!</p>`+h+big(zonder(s))},{k,dur:KIJK+2,kijk:1,tel:1,html:()=>h+`<div class="pop">${big(vol(s))}</div><p class="manier">${st.map(D).join(" &nbsp;·&nbsp; ")}</p>`+NAKIJK})}
 // ---------- tempo en groei per doel
 // Het tempo hoort bij een onderdeel (tafels, breuken, ...) en verandert alleen tussen twee rondes:
 // 80% goed = 1 seconde sneller, minder dan de helft goed = 2 seconden erbij.
@@ -1573,7 +1573,7 @@ function build(w,l,deel=0){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||
  startSteps(S,K,w,l,N,flits);muurSteps(S,K);
  const tr=TRUC[w+"-"+l],uit=tr?tr[1]:"",M=tr?N-1:N;let paren=[];for(let t=0;t<20&&paren.length<M;t++)for(const x of reeks(gen,N))if(paren.length<M&&!paren.includes(x)&&x.every(y=>!y||y.q!==uit&&(t>15||!paren.some(z=>z.some(v=>v&&v.q===y.q)))))paren.push(x);if(tr)trucSom(S,`${K} · som 1 van ${N}`,w,l,gen);
  paren.forEach(([b_,p_],j)=>{const i=tr?j+1:j,k=`${K} · som ${i+1} van ${N}`,kop=!i;
-  const slot=j===paren.length-1;S.push({k:slot?k+" · laatste som":k,dur:denkTijd(gen,b_,p_),html:()=>somHtml(b_,p_,false,kop)});
+  const slot=j===paren.length-1;S.push({k:slot?k+" · laatste som":k,som:1,dur:denkTijd(gen,b_,p_),html:()=>somHtml(b_,p_,false,kop)});
   S.push({k,dur:3,html:()=>`<p class="cue">Bordjes omhoog!</p>`+somHtml(b_,p_,false,false)});
   S.push({k,dur:KIJK,kijk:1,tel:1,html:()=>somHtml(b_,p_,true)+(kop?NAKIJK:"")});
   if(slot)S.push({k:K+" · uitslag",stop:1,eind:1,html:()=>""});
@@ -1583,13 +1583,13 @@ function build(w,l,deel=0){const[nr,flits,gen,act]=A[w-1][1].find(x=>x[0]===l)||
  const c=deel===1?"":act,KA=`${K} · ${wvName(act)}`;
  if(c==="soz"){const N2=Math.max(8,Math.min(12,Math.floor(180/(denkTijd(gen)+4+KIJK))));S.push({k:KA,html:()=>regels_("Staan of zitten","Klopt de som? Ga staan. Klopt hij niet? Blijf zitten. Schrijf altijd het goede antwoord op.",["Er komt een som met een antwoord. Reken zelf na en schrijf het goede antwoord op.","Balk leeg? Klopt de som: ga staan. Klopt hij niet: blijf zitten.","Laat je bordje zien. Zo ziet iedereen dat je zelf gerekend hebt."])});
   const ss=uniq(gen,N2),w2=new Set([...Array(N2).keys()].sort(()=>Math.random()-.5).slice(0,Math.floor(N2/2)));ss.forEach((s,i)=>{const f=w2.has(i)?(fouten(s)[0]||wrong(s.a)):null,k=`${KA} · ${i+1} van ${N2}`,h=()=>big(vol({q:s.q,a:f||s.a},false));
-   S.push({k,dur:denkTijd(gen,s)+1,html:h},nu(k,"Staan of zitten!",h),{k,dur:KIJK,kijk:1,html:()=>h()+`<p class="sub ${f?"red":"okT"}" style="font-size:clamp(24px,4vw,44px)">${f?"\u2718 Klopt niet. Het is "+D(s.a):"\u2714 Klopt: staan!"}</p>`})})}
- if(c==="bingo"){const ss=uniq(gen,12,9);S.push({k:KA,html:()=>regels_("Bingo","Teken een rooster van 3 bij 3 en vul 9 van deze 12 antwoorden in.",["Teken een rooster van 3 bij 3 op je wisbordje.","Kies 9 van deze 12 antwoorden en zet ze in je rooster.","Zie je de som? Kruis het antwoord aan. Drie op een rij is bingo!"])+grid([...ss].sort((p,q)=>p.a.localeCompare(q.a,"nl",{numeric:true})),s=>`<b>${D(s.a)}</b>`,6)});ss.forEach((s,i)=>{const k=`${KA} · som ${i+1} van 12`;S.push({k,dur:Math.min(12,denkTijd(gen,s)+2),html:()=>big(zonder(s))+`<p class="sub">Reken uit. Staat het antwoord in je rooster? Streep het door.</p>`},{k,dur:3,kijk:1,html:()=>`<div class="pop">${big(vol(s))}</div>`})});S.push({k:`${KA} · antwoorden`,dur:12,html:()=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${vol(s)}</span>`,3)})}
+   S.push({k,som:1,dur:denkTijd(gen,s)+1,html:h},nu(k,"Staan of zitten!",h),{k,dur:KIJK,kijk:1,html:()=>h()+`<p class="sub ${f?"red":"okT"}" style="font-size:clamp(24px,4vw,44px)">${f?"\u2718 Klopt niet. Het is "+D(s.a):"\u2714 Klopt: staan!"}</p>`})})}
+ if(c==="bingo"){const ss=uniq(gen,12,9);S.push({k:KA,html:()=>regels_("Bingo","Teken een rooster van 3 bij 3 en vul 9 van deze 12 antwoorden in.",["Teken een rooster van 3 bij 3 op je wisbordje.","Kies 9 van deze 12 antwoorden en zet ze in je rooster.","Zie je de som? Kruis het antwoord aan. Drie op een rij is bingo!"])+grid([...ss].sort((p,q)=>p.a.localeCompare(q.a,"nl",{numeric:true})),s=>`<b>${D(s.a)}</b>`,6)});ss.forEach((s,i)=>{const k=`${KA} · som ${i+1} van 12`;S.push({k,som:1,dur:Math.min(12,denkTijd(gen,s)+2),html:()=>big(zonder(s))+`<p class="sub">Reken uit. Staat het antwoord in je rooster? Streep het door.</p>`},{k,dur:3,kijk:1,html:()=>`<div class="pop">${big(vol(s))}</div>`})});S.push({k:`${KA} · antwoorden`,dur:12,html:()=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${vol(s)}</span>`,3)})}
  if(c==="zdf"){const N2=Math.max(4,Math.min(7,Math.floor(185/(denkTijd(gen)*2+10+KIJK))));S.push({k:KA,html:()=>regels_("Zoek de fout","Eén van de drie sommen is fout. Schrijf het nummer en het goede antwoord op.",["Er staan drie sommen op het bord. Eén is fout.","Reken ze alle drie na. Schrijf het nummer van de foute som en het goede antwoord op.","Balk leeg? Alle bordjes tegelijk omhoog."])});
   for(let r=0;r<N2;r++){const ss=uniq(gen,3).map(kortQ),f=rnd(0,2),fa=(fouten(ss[f])[0]||wrong(ss[f].a)),k=`${KA} · ronde ${r+1} van ${N2}`,h=rv=>grid(ss,(s,i)=>`<b class="aL">${i+1}</b> ${vol({q:s.q,a:i===f?fa:s.a},false)}${rv?`<div class="${i===f?"red":"okT"}">${i===f?"\u2718 Fout. Goed is: "+D(s.a):"\u2714 Klopt"}</div>`:""}`,1);
-   S.push({k,dur:denkTijd(gen,...ss)*2+4,html:()=>h(false)},nu(k,"Bordjes omhoog!",()=>h(false)),{k,dur:KIJK+3,kijk:1,html:()=>h(true)})}}
+   S.push({k,som:1,dur:denkTijd(gen,...ss)*2+4,html:()=>h(false)},nu(k,"Bordjes omhoog!",()=>h(false)),{k,dur:KIJK+3,kijk:1,html:()=>h(true)})}}
  if(c==="duo"){const ss=uniq(gen,12).map(kortQ),DT=70;const g12=a=>grid(ss,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${a?vol(s):zonder(s)}</span>`,3);S.push({k:KA,html:()=>regels_("Flitsduo","Kies samen een som. Schrijf allebei het antwoord op en laat het tegelijk zien.",["Werk in tweetallen. Wijs samen een som aan.","Schrijf allebei het antwoord op en laat het tegelijk zien.","Hetzelfde? Volgende som. Verschillend? Reken samen na."])});S.push({k:`${KA} · ronde 1`,dur:DT,html:()=>g12(false)});S.push({k:KA,dur:7,html:()=>big("Nog een keer!")+`<p class="sprintNa">Nu van achter naar voren. Hoeveel sommen halen jullie?</p>`});S.push({k:`${KA} · ronde 2`,dur:DT,html:()=>g12(false)});S.push({k:`${KA} · kijk zelf na`,dur:25,html:()=>g12(true)})}
- if(c==="dictee"){const N2=Math.max(10,Math.min(15,Math.floor(150/(denkTijd(gen)+2)))),ss=uniq(gen,N2);S.push({k:KA,html:()=>regels_("Sommendictee",`Zet 1 t/m ${N2} onder elkaar. Schrijf alleen de antwoorden op.`,[`Zet de nummers 1 t/m ${N2} onder elkaar.`,"Schrijf alleen het antwoord op.","Weet je er één niet? Zet een streepje en ga door."])});ss.forEach((s,i)=>S.push({k:`${KA} · som ${i+1} van ${N2}`,dur:denkTijd(gen,s)+2,html:()=>big(zonder(s))}));S.push({k:`${KA} · kijk zelf na`,dur:25,html:()=>grid(ss.map(kortQ),(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${vol(s)}</span>`,3)})}
+ if(c==="dictee"){const N2=Math.max(10,Math.min(15,Math.floor(150/(denkTijd(gen)+2)))),ss=uniq(gen,N2);S.push({k:KA,html:()=>regels_("Sommendictee",`Zet 1 t/m ${N2} onder elkaar. Schrijf alleen de antwoorden op.`,[`Zet de nummers 1 t/m ${N2} onder elkaar.`,"Schrijf alleen het antwoord op.","Weet je er één niet? Zet een streepje en ga door."])});ss.forEach((s,i)=>S.push({k:`${KA} · som ${i+1} van ${N2}`,som:1,dur:denkTijd(gen,s)+2,html:()=>big(zonder(s))}));S.push({k:`${KA} · kijk zelf na`,dur:25,html:()=>grid(ss.map(kortQ),(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${vol(s)}</span>`,3)})}
  if(c==="sprint"){const TN=toetsN(gen),ss=uniq(gen,TN).map(kortQ),tw=shuffle([...ss]),SD=basisTijd(gen)<=6?60:90,wat=SD===60?"1 minuut":"anderhalve minuut",ND=Math.max(24,TN*2);
   const g_=(r,v)=>grid(r,(s,i)=>`<span class="aN">${i+1}.</span> <span class="${(s.q+s.a).length>30?"aXL":(s.q+s.a).length>22?"aLang":""}">${v?vol(s):zonder(s)}</span>`,TN>15?4:3);
   S.push({k:KA,html:()=>rules("Sprint tegen jezelf",[`Maak zoveel mogelijk sommen in ${wat}. Schrijf het nummer en het antwoord op.`,"Weet je er één niet? Sla hem over.","Kijk na en schrijf je score op. Daarna mag je het nog een keer proberen."])});
@@ -1684,13 +1684,13 @@ function pcVersier(){const lis=[...document.querySelectorAll("#plan .pc")];let v
   for(const t of [...n.childNodes])if(t.nodeType===3){const m=t.textContent.match(/^(.*?)\s*·\s*(±?\s*\d+\s*min)\s*$/);
    if(m){t.textContent=m[1];n.insertAdjacentHTML("beforeend",`<span class="pcMin">${m[2]}</span>`)}}
   if(!volg&&!li.classList.contains("done")&&!li.classList.contains("off")){li.classList.add("volgende");volg=true}})}
+const lesDuur=(p,d)=>Math.ceil(build(p.lw,p.al[0],d).reduce((t,x)=>t+(x.dur||0),0)/60);
 function renderDay(){const[b,n]=dagBL(),p=planVoor(b,n);$("dWhen").title=`Blok ${b}, week ${Math.ceil(n/5)}, les ${n}`;$("dWhen").textContent=`B${b} · W${Math.ceil(n/5)} · L${n}`;{$("dDoel").textContent=(p.doel||p.al[1]).replace(/^./,c=>c.toUpperCase());passDoel()}
  const dn=gedaan();
  const card=(i,kop,tit,txt,btn,id,off,extra,nodig)=>{const d=dn.has(i);return `<li class="pc${off?" off":""}${d?" done":""}" data-i="${i}"><div class="pcT"><b class="pcNr">${d?"✓":i}</b><h3>${D(tit)}</h3><span class="pcMin">${esc(kop.split("·")[1].trim())}</span></div><span class="n" hidden><b>${i}</b></span><p>${esc(txt)}</p><div class="pcFoot"><div class="acts">${btn?`<button class="go${d?" again":""}" id="${id}">${esc(d?"Nog een keer":btn)}</button>`:`<span class="geenKn">${off?"Niet van toepassing":"Op papier \u00b7 geen bord nodig"}</span>`}${extra||""}${d?'<span class="ok">gedaan</span>':""}</div></div></li>`};
  const N=flitsN(p.al[2],p.al[3]);
- const duur=d=>Math.ceil(build(p.lw,p.al[0],d).reduce((t,x)=>t+(x.dur||0),0)/60);
- let h=card(1,`Stap 1 · ± ${duur(1)} min`,"Flitsen",`Eerst ${STARTN} basissommen op tempo, dan ${N} sommen van vandaag. Iedereen schrijft en kijkt zelf na. Het loopt vanzelf door.`,"Start","pc1",0);
- h+=card(2,`Stap 2 · ± ${duur(2)} min`,p.naam,p.al[3]==="toets"?WVT.toets.replace("Zoveel mogelijk",toetsN(p.al[2])):WVT[p.al[3]],"Start","pc2",0);
+ let h=card(1,`Stap 1 · ± ${lesDuur(p,1)} min`,"Flitsen",`Eerst ${STARTN} basissommen op tempo, dan ${N} sommen van vandaag. Iedereen schrijft en kijkt zelf na. Het loopt vanzelf door.`,"Start","pc1",0);
+ h+=card(2,`Stap 2 · ± ${lesDuur(p,2)} min`,p.naam,p.al[3]==="toets"?WVT.toets.replace("Zoveel mogelijk",toetsN(p.al[2])):WVT[p.al[3]],"Start","pc2",0);
  $("plan").innerHTML=h;pcVersier();{const l=[...$("plan").querySelectorAll(".pc")];l[0].insertAdjacentHTML("afterbegin",schetsSom(p));l[1].insertAdjacentHTML("afterbegin",schetsSpel(p))}
  $("pc1").onclick=()=>{autoSel(p.lw,p.al[0]);lastMode="home";flow=1;startAuto(1)};
  $("pc2").onclick=startDagSpel;
@@ -1719,6 +1719,13 @@ function schetsSpel(p){return `<div class="teken" aria-hidden="true"><svg viewBo
 function startDagSpel(){const p=planVoor(...dagBL());autoSel(p.lw,p.al[0]);lastMode="home";flow=2;startAuto(2)}
 function volgendeStap(){if(flow===1){markeer(1);startDagSpel();return}if(flow===2){markeer(2);podium();return}flow=0;setMode(lastMode||"home")}
 $("gNext").onclick=()=>volgendeStap();
+// tempo aanpassen tijdens de les: geldt meteen voor de som van nu en voor alles wat nog komt
+const tempoTeken=()=>{for(const b of $("gTempo").querySelectorAll("button"))b.setAttribute("aria-pressed",+b.dataset.t===NIV)};
+$("gOpt").addEventListener("toggle",tempoTeken);
+$("gTempo").onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=+b.dataset.t;if(t===NIV)return;
+ const st0=startTijd(),v0=[2,0,-2][NIV-1];setNiv(t);const ds=startTijd()-st0,dv=[2,0,-2][NIV-1]-v0;
+ RS.forEach((st,i)=>{if(i<ri||!st.dur||st.kijk||st.tel)return;const oud=st.dur;if(st.snel)st.dur+=ds;else if(st.som)st.dur=Math.max(4,st.dur+dv);
+  if(i===ri&&st.dur!==oud){aLeft=Math.max(1,aLeft+st.dur-oud);aDur=Math.max(aDur+st.dur-oud,aLeft)}});tempoTeken()};
 const vandaagStr=()=>new Date().toISOString().slice(0,10);
 function zetDag(d){dag=d;OPEN=0;store.set("rs-dag",dag);store.set("rs-datum",vandaagStr());renderDay()}
 const stap=(d,s)=>{let[b,n]=[Math.floor(d/100),d%100];n+=s;if(n>20){b++;n=1}if(n<1){b--;n=20}b=Math.max(1,Math.min(9,b));return b*100+n};
@@ -2161,9 +2168,9 @@ if($("muAlles"))$("muAlles").onclick=()=>{DR.forEach(d=>MU[d[0]]=3);store.set("r
 if($("muLeeg"))$("muLeeg").onclick=()=>{DR.forEach(d=>MU[d[0]]=0);store.set("rs-muur",JSON.stringify(MU));muurDraw();sfx("tik")};
 $("nMuur").onclick=()=>{setMode("muur");muurDraw()};$("mDone").onclick=()=>setMode("home");
 function muurSteps(S,K){const d=zwakste();if(!d)return;const g=DG[d[0]],ss=uniq(g,10);
- S.push({k:`${K} · muurtje-ronde`,html:()=>`<h2 class="aH">Muurtje-ronde</h2><p class="sub">Bareka drempel ${d[0]}: ${esc(d[1])} · 10 sommen, 4 sec per som</p><p class="hint" style="text-align:center">Schrijf alleen de antwoorden op. Zo snel als je kunt!</p>`});
+ S.push({k:`${K} · muurtje-ronde`,dur:8,html:()=>`<h2 class="aH">Muurtje-ronde</h2><p class="sub">Bareka drempel ${d[0]}: ${esc(d[1])} · 10 sommen, 4 sec per som</p><p class="hint" style="text-align:center">Schrijf alleen de antwoorden op. Zo snel als je kunt!</p>`});
  ss.forEach((s,i)=>S.push({k:`${K} · muurtje ${i+1} van 10`,dur:4,html:()=>big(zonder(s))}));
- S.push({k:`${K} · muurtje-ronde: antwoorden`,html:()=>grid(ss,(s,i)=>`${i+1}. ${vol(s)}`,2)})}
+ S.push({k:`${K} · muurtje-ronde: antwoorden`,dur:15,kijk:1,html:()=>grid(ss,(s,i)=>`${i+1}. ${vol(s)}`,2)})}
 // ---------- vandaag: illustraties, muurtje en seizoen
 const BEKER=(on)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6h16v8a8 8 0 0 1-16 0z" fill="${on?"#dda34b":"rgba(255,255,255,.15)"}" stroke="${on?"#0c0806":"rgba(255,255,255,.3)"}" stroke-width="2"/><path d="M12 9H7a5 5 0 0 0 5 7M28 9h5a5 5 0 0 1-5 7" fill="none" stroke="${on?"#dda34b":"rgba(255,255,255,.3)"}" stroke-width="2.5"/><path d="M20 22v6M14 34h12l-2-6h-8z" fill="${on?"#d6912a":"rgba(255,255,255,.15)"}" stroke="${on?"#0c0806":"rgba(255,255,255,.3)"}" stroke-width="2"/></svg>`;
 function seasonDraw(){const[b,n]=dagBL(),lw=(b-1)*4+Math.ceil(n/5),wk=((lw-1)%4)+1;let h="";
@@ -2178,17 +2185,12 @@ const _rs3=runStep;runStep=function(){_rs3();const st=RS[ri];if(!st)return;const
  if(h_.includes('class="cue"')){stil();sfx("gong");say((h_.match(/class="cue">([^<]*)/)||[])[1]||"Bordjes omhoog!")}
  else if(st.dur&&st.dur!==5)stil()};
 // ---------- uitleg en spelkaarten
-const TEAMUIT=[
- ["Teams aanzetten","Onder <b>Meer \u2192 Teamspel</b>. Er verschijnt een balk onderaan met de teams."],
- ["Punten geven","Tik op <b>+1</b>, of druk op de cijfertoets van dat team. Een punt geef je als het hele team de som goed heeft."],
- ["Eindstand","Tik op <b>Eindstand</b> aan het eind van de ronde. Daar sla je de punten op voor de ranglijst van het jaar."]];
 const HELP=[
- ["Te moeilijk of te makkelijk","Kies onder <b>Meer</b> het niveau Rustig, Groep 8 of Pittig."],
- ["Gaat het te snel?","Klik op <b>Pauze</b>. Kies onder <b>Meer</b> het niveau Rustig: dan krijgt de klas 2 seconden meer per som. Elke soort som heeft al een eigen tijd: tafels kort, omrekenen langer."],
+ ["Te snel of te langzaam","Klik tijdens de les op <b>Opties</b> en kies Rustig, Gewoon of Pittig. Dat werkt meteen en blijft zo staan."],
+ ["Even stoppen","Klik op <b>Pauze</b>. Met <b>Vorige</b> ga je een som terug, met <b>← Vandaag</b> stop je de les."],
  ["Maar vijf minuten","Doe alleen stap 1, het flitsen."],
- ["Niet de goede les","Blader op het startscherm met de pijltjes, of kies onder <b>Meer → Weekoverzicht</b>."],
- ["Een som overslaan of teruggaan","Klik bij het flitsen op <b>Vorige</b> of <b>Pauze</b>. Met <b>← Vandaag</b> stop je."],
- ["Klas te druk","Zet tijdens een spel het geluid uit onder <b>Opties</b>."]];
+ ["Niet de goede les","Blader op het startscherm met de pijltjes, of tik op de les onder <b>Meer → Weekoverzicht</b>."],
+ ["Geen geluid","Zet het geluid uit onder <b>Opties</b>."]];
 const kaartLijst=(arr,kop)=>`${kop?`<h2 class="uitKop">${esc(kop)}</h2>`:""}<ol class="plan uitPlan">${arr.map((u,i)=>`<li class="pc"><span class="n"><b>${i+1}</b>${esc(u[0])}${u.length>2?" \u00b7 "+esc(u[1]):""}</span><p>${u.length>2?u[2]:u[1]}</p></li>`).join("")}</ol>`;
 const BRIEF=[["Klaarzetten","Iedereen heeft een wisbordje, een stift en een schrift. Kijk of de les klopt: B1 · W1 · L1 is blok 1, week 1, les 1."],
  ["Flitsen","Klik op Start. Eerst maakt iedereen 20 basissommen op tempo. De kinderen kijken zelf na en schrijven hun score achter in hun schrift. Jij houdt niets bij. Dan komen de sommen van vandaag, één voor één. Balk leeg? Alle bordjes tegelijk omhoog. Het bord gaat vanzelf door naar het spel."],
@@ -2203,8 +2205,7 @@ ${BRIEF.map((x,i)=>`<div class="k"><b>${i+1}. ${esc(x[0])}</b>${esc(x[1])}</div>
 function uitView(){$("uitBody").innerHTML=`<p class="mtext">Acht minuten automatiseren aan het begin van de rekenles, met de hele klas. Voorbereiden hoeft niet.</p>
  <div class="row"><button class="go" id="bDown">Briefje voor de vervanger (A4)</button><span class="mtext" id="bMeld"></span></div>
  ${kaartLijst(BRIEF,"")}
- <details class="uitMeer"><summary>Als er iets niet lukt</summary>${kaartLijst(HELP,"")}</details>
- <details class="uitMeer"><summary>Werken met teams</summary>${kaartLijst(TEAMUIT,"")}</details>`}
+ <details class="uitMeer"><summary>Als er iets niet lukt</summary>${kaartLijst(HELP,"")}</details>`}
 $("nGroei").onclick=()=>{meerDicht();groeiView()};
 function klaarWeg(o){const uit=o.querySelector(".klaarK.uit");o.remove();if(uit&&document.body.classList.contains("playing"))$("gBack").click()}
 // één stap terug: eerst wat er bovenop ligt sluiten, dan pas het scherm verlaten
@@ -2300,18 +2301,18 @@ async function bewaarBestand(naam,inhoud,type){
   const a=document.createElement("a");a.href=u;a.download=naam;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);return "browser"}catch(e){}
  return null}
-function weekNodig(){return "Een wisbordje en een stift voor ieder kind."}
+function weekNodig(){return "Een wisbordje, een stift en een schrift voor ieder kind."}
 function weekView(){const{b,w,out}=weekLessen();
  $("wkKick").textContent=`Blok ${b} · week ${w} · les ${out[0].n} t/m ${out[out.length-1].n} · uitgedraaid op ${datumTekst(vandaagStr())}`;
  $("wkTitel").textContent="Automatiseren: "+A[out[0].p.lw-1][0].replace(/^./,c=>c.toLowerCase());
- $("weekBody").innerHTML=`<p class="mtext">Wat jullie deze week automatiseren, en welk spel daarbij hoort.</p>
+ $("weekBody").innerHTML=`<p class="mtext">Dit automatiseren jullie deze week. Tik op een les om hem te openen.</p>
  <div class="row"><button class="go" id="wkDown">Download om te printen</button><button id="wkCopy">Kopieer als tekst</button><span id="wkMeld" class="mtext"></span></div>
  <div class="wkLijst">${wkGroep(out).map(o=>{const p=o.p;
-  return `<div class="wkRij"><b>${esc(o.lab)}</b><span>${esc(p.doel)}</span><em>${esc(p.naam)}</em></div>`}).join("")}</div>`;
- $("wkDown").onclick=weekDownload;$("wkCopy").onclick=weekKopie}
+  return `<button class="wkRij" data-l="${o.van}"><b>${esc(o.lab)}</b><span>${esc(p.doel)}</span><em>${esc(p.naam)}</em></button>`}).join("")}</div>`;
+ for(const r of document.querySelectorAll(".wkRij"))r.onclick=()=>{zetDag(b*100+ +r.dataset.l);setMode("home")};$("wkDown").onclick=weekDownload;$("wkCopy").onclick=weekKopie}
 function weekTekst(){const{b,w,out}=weekLessen();
  return `Rekenen groep 8 · blok ${b} week ${w} · automatiseren: ${A[out[0].p.lw-1][0].toLowerCase()}\n\n`+out.map(o=>{const p=o.p;
-  return `Les ${o.n}${p.soort?" ("+p.soort+")":""} — ${p.doel||p.al[1]}\n  5 min: flitsen\n  ± 8 min: ${p.naam}\n`}).join("\n")}
+  return `Les ${o.n}${p.soort?" ("+p.soort+")":""} — ${p.doel||p.al[1]}\n  ± ${lesDuur(p,1)} min: flitsen\n  ± ${lesDuur(p,2)} min: ${p.naam}\n`}).join("\n")}
 function weekKopie(){try{navigator.clipboard.writeText(weekTekst()).then(()=>{$("wkMeld").textContent="Gekopieerd. Plak het in Word en print het.";sfx("ding")},()=>{$("wkMeld").textContent="Kopiëren lukte niet."})}catch(e){$("wkMeld").textContent="Kopiëren lukte niet."}}
 async function weekDownload(){const{b,w,out}=weekLessen();
  const doc=`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Rekenen groep 8 - blok ${b} week ${w}</title>
@@ -2323,8 +2324,8 @@ async function weekDownload(){const{b,w,out}=weekLessen();
 <p class="nodig"><b>Nodig deze week:</b> ${esc(weekNodig(out))}</p>
 ${wkGroep(out).map(o=>{const p=o.p;
  return `<div class="l"><h3>${esc(o.lab)}${p.soort?" &middot; "+esc(p.soort):""} &mdash; ${esc(p.doel||p.al[1])}</h3><ol>
- <li><em>5 min</em> Flitsen</li>
- <li><em>&plusmn; 8 min</em> ${esc(p.naam)}</li></ol></div>`}).join("")}
+ <li><em>&plusmn; ${lesDuur(p,1)} min</em> Flitsen</li>
+ <li><em>&plusmn; ${lesDuur(p,2)} min</em> ${esc(p.naam)}</li></ol></div>`}).join("")}
 </body></html>`;
  const hoe=await bewaarBestand(`Rekenen groep 8 - blok ${b} week ${w}.html`,doc);
  $("wkMeld").textContent=hoe?"Opgeslagen. Open het bestand en druk op Ctrl+P.":"Opslaan lukte niet. Gebruik Kopieer als tekst.";if(hoe)sfx("ding")}
@@ -3608,6 +3609,11 @@ body.autoOn .aCard .aXL{font-size:.84em;white-space:normal;line-height:1.3}.aXL 
 .kzQ{display:block;font-size:.5em;line-height:1.25;margin-bottom:.35em}.kzN{display:block;white-space:nowrap}.kzNiet{opacity:.42}.kSom .kzK{display:block;font-size:.68em;line-height:1.3}.kSom:has(.kzK){line-height:1.3}
 @media(min-width:1000px) and (max-height:820px){body.autoOn .snelG .aGrid{gap:12px!important;margin:4px 0!important}body.autoOn .snelG .aCard{padding-top:11px!important;padding-bottom:11px!important}body.autoOn .snelKl{margin-top:12px}body.autoOn .spelKort{margin:2px auto 10px}}
 body.autoOn .spelKort{text-align:center;font-size:clamp(26px,2.7vw,52px);line-height:1.4;margin:10px auto 26px;max-width:24em;text-wrap:balance}
+
+.gOptM{min-width:310px}.gTempo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 6px 12px;border-bottom:1px solid #efe2ce;margin-bottom:4px}.gTempo span{grid-column:1/-1;font-size:14px;color:#806956;padding:4px 8px 2px}
+.gOptM .gTempo button{text-align:center;padding:12px 10px;background:#f7f0e5}.gOptM .gTempo button[aria-pressed=true]{background:#a04a26;color:#ffffff}
+body:not(.autoOn) .gTempo{display:none}
+button.wkRij{width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;border-radius:0;cursor:pointer;color:inherit;font-family:inherit}button.wkRij:hover,button.wkRij:focus-visible{background:#faf4ea}
 </style>
 <script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
