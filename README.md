@@ -10,8 +10,8 @@ Een digibord-app om elke rekenles te beginnen met acht minuten automatiseren in 
 
 Een les duurt ongeveer 8 minuten en past aan het begin van de rekenles.
 
-1. **Snelle start.** Twintig basissommen op tempo, vooral tafels en deeltafels, met een paar sommen van vroeger. Elke week staan drie lastige tafelsommen centraal: die komen elke les terug. Ook komen er sommen van gisteren en van langer geleden langs. Alle antwoorden komen aan het eind in één keer. Kinderen schrijven hun score en één lastige som in hun eigen schrift. Wie eerder klaar is, krijgt een extra opdracht.
-2. **Flitsen.** Acht sommen van vandaag, één voor één op het wisbordje. Bij nieuwe stof staat de truc boven de eerste som.
+1. **Snelle start.** Twintig basissommen op tempo, vooral tafels en deeltafels, met een paar sommen van vroeger. Elke week staan drie lastige tafelsommen centraal: die komen elke les terug. Ook komen er sommen van gisteren en van langer geleden langs. Alle antwoorden komen aan het eind in één keer. Kinderen schrijven op hun weekblad: de antwoorden, hun score en één lastige som. Wie eerder klaar is, krijgt een extra opdracht.
+2. **Flitsen.** Acht sommen van vandaag, één voor één op het wisbordje. Iedereen begint met ★ en doet daarna ★★. Bij nieuwe stof staat de truc boven de eerste som.
 3. **Spel.** Drie minuten oefenen met dezelfde vaardigheid. Iedereen rekent en schrijft tegelijk.
 4. **Weet je het nog?** Zes sommen uit het hoofd: de drie van de week, twee van vandaag en de eigen lastige som.
 
@@ -19,7 +19,7 @@ Na één klik op *Start* lopen de snelle start en het flitsen vanzelf door naar 
 
 Gaat het te snel of te langzaam? Klik tijdens de les op **Opties** en kies *Rustig*, *Gewoon* of *Pittig*. Dat werkt meteen.
 
-De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt alleen wisbordjes en een schrift nodig. Onder **Hulp** staat in vier stappen hoe het werkt, met een briefje om te printen.
+De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. Je hebt wisbordjes en het weekblad nodig: één A4 per kind per week, te printen via **Meer → Weekblad printen**. Een schrift kan ook. Onder **Hulp** staat in vier stappen hoe het werkt, met een briefje om te printen.
 
 ## Het weekritme
 
@@ -29,7 +29,7 @@ De app zet de les van vandaag klaar, voor alle lessen van blok 1 tot en met 9. J
 | 4 | Sprint tegen jezelf: twee keer dezelfde sommen op tijd. |
 | 5 | Tempotoets. |
 
-Bij nieuwe stof is er in les 1 en 2 wat extra denktijd. De laatste week wijkt af: daar staan twee tempotoetsen in. De bordspellen vind je onder **Meer → Zelf een spel kiezen**.
+Bij nieuwe stof is er in les 1 en 2 wat extra denktijd. Is de app langer dan een week niet gebruikt, zoals na een vakantie, dan is de eerste les vanzelf rustiger. De laatste week wijkt af: daar staan twee tempotoetsen in. De bordspellen vind je onder **Meer → Zelf een spel kiezen**.
 
 ## Op het digibord
 
